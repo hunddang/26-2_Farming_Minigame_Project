@@ -87,12 +87,16 @@ namespace NightCafe
             if (room == 8) Fourth.Return();
             previousRoom = room;
         }
+        private bool HunterInSprayRange()
+        {
+            Vector2 delta = (Vector2)story.hunter.position - World.Player.PlanPosition;
+            return delta.magnitude <= tuning.sprayRange && Vector2.Dot(World.Player.Facing, delta.normalized) > 0.12f;
+        }
+
         private void UseSpray()
         {
             if (Fourth == null || !Fourth.Chasing) return;
-            Vector2 delta = (Vector2)story.hunter.position - World.Player.PlanPosition;
-            bool valid = delta.magnitude <= tuning.sprayRange && Vector2.Dot(World.Player.Facing, delta.normalized) > 0.12f;
-            if (!Fourth.Spray(valid)) { Toast("가까운 괴물의 정면을 향해야 한다. 분말은 소모되지 않았다."); return; }
+            if (!Fourth.Spray(HunterInSprayRange())) { Toast("가까운 괴물의 정면을 향해야 한다. 분말은 소모되지 않았다."); return; }
             story.powder.transform.position = story.hunter.position; SetLayer(story.powder.transform, CafeWorld.RoomLayer(World.Player.PlanPosition));
             powderUntil = Time.time + 1.2f; story.powder.SetActive(true); story.hunter.gameObject.SetActive(false);
             sound.PlayOneShot(clatter, 0.35f);
@@ -102,7 +106,7 @@ namespace NightCafe
                 return;
             }
             string noteHint = ownsRuleBook
-                ? "인벤토리에서 전임자의 노트를 우클릭해 다시 읽자."
+                ? "인벤토리에서 전임자의 노트를 선택하고 E를 눌러 다시 읽자."
                 : "감시실에서 전임자의 노트를 챙기자.";
             Toast("낙하자가 천장으로 물러났다. " + noteHint, 6);
         }

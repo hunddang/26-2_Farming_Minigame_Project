@@ -8,6 +8,8 @@ using UnityEngine.UI;
 
 public static class NightCampaignAuthoring
 {
+    internal const string CleaningNote = "마른 행주로 문지르면 얼룩이 번진다.\n\nTab 인벤토리에서 마른 행주나 데운 물이 든 컵을 골라 E로 이동을 선택한다. 다른 재료 칸에 놓고 E를 누르면 젖은 행주가 된다. 젖은 행주를 장착하고 게시판 앞에서 E로 닦자.";
+
     public static void InstallValidateAndBuild()
     {
         var scene = EditorSceneManager.OpenScene("Assets/Scenes/InGame.unity");
@@ -39,20 +41,25 @@ public static class NightCampaignAuthoring
         game.view.GetComponent<CafeFont>().Refresh();
     }
 
-    private static void CreateDetourGrid(NightContent content, NightGameView view)
+    internal static void CreateDetourGrid(NightContent content, NightGameView view)
     {
         var grid = CafeUiAuthoring.Rect(view.readingBody.transform.parent, "Waste disposal puzzle", 64, 190, 932, 565);
         content.detourGrid = grid.gameObject;
         CafeUiAuthoring.Label(grid, "봉투를 밀어 처리 칸에 놓으세요.", 0, 0, 932, 36, 27);
-        CafeUiAuthoring.Label(grid, "WASD / 방향키   이동     R   초기화", 0, 43, 932, 36, 22, CafeUi.Muted);
-        content.detourTiles = new Image[36];
-        content.detourSymbols = new Text[36];
-        CafeUiAuthoring.Panel(grid, "Grid backing", 232, 89, 468, 438, CafeUi.Ink);
-        for (int i = 0; i < 36; i++)
+        CafeUiAuthoring.Label(grid, "방향키 이동     R 초기화     Esc 닫기", 0, 43, 932, 36, 22, CafeUi.Muted);
+        content.detourTiles = new Image[DetourPuzzle.Width * DetourPuzzle.Height];
+        content.detourSymbols = new Text[content.detourTiles.Length];
+        const int pitch = 60, tileSize = 56;
+        int inset = (932 - DetourPuzzle.Width * pitch) / 2;
+        CafeUiAuthoring.Panel(grid, "Grid backing", inset - 10, 88, DetourPuzzle.Width * pitch + 16, DetourPuzzle.Height * pitch + 16, CafeUi.Ink);
+        for (int i = 0; i < content.detourTiles.Length; i++)
         {
-            var tile = CafeUiAuthoring.Panel(grid, $"Tile {i / 6 + 1},{i % 6 + 1}", 246 + i % 6 * 74, 103 + i / 6 * 69, 70, 65, CafeUi.Ink);
+            int row = i / DetourPuzzle.Width;
+            int column = i % DetourPuzzle.Width;
+            var tile = CafeUiAuthoring.Panel(grid, $"Tile {row + 1},{column + 1}",
+                inset + column * pitch, 98 + row * pitch, tileSize, tileSize, CafeUi.Ink);
             content.detourTiles[i] = tile;
-            content.detourSymbols[i] = CafeUiAuthoring.Label(tile.transform, "", 0, 0, 70, 65, 33, CafeUi.Paper, TextAnchor.MiddleCenter);
+            content.detourSymbols[i] = CafeUiAuthoring.Label(tile.transform, "", 0, 0, tileSize, tileSize, 30, CafeUi.Paper, TextAnchor.MiddleCenter);
         }
         CafeUiAuthoring.Label(grid, "●  플레이어       <color=#EBBB64>◆</color>  쓰레기봉투       <color=#66C8AD>○</color>  처리 칸",
             0, 534, 932, 30, 22, CafeUi.Paper, TextAnchor.MiddleCenter);
@@ -91,7 +98,7 @@ public static class NightCampaignAuthoring
         }
 
         var hint = Notice(root, "게시판 옆 메모", CafeWorld.PlanPoint(9, 10.75f, 1.18f), 9,
-            "마른 행주로 문지르면 얼룩이 번진다.\n\nTab 인벤토리를 열고 데운 물이 든 컵과 마른 행주를 겹쳐 놓자. 젖은 행주를 우클릭해 손에 든 뒤 게시판을 닦으면 된다.");
+            CleaningNote);
         var cup = Task(root, "빈 컵", CafeWorld.PlanPoint(13, 5.2f, 1.6f), 13, NightAction.EmptyCup);
         AddTaskArt(cup, "cup", new Vector2(0.66f, 0.66f));
         content.cupPickup = cup.gameObject;
@@ -308,7 +315,6 @@ public static class NightCampaignAuthoring
     internal static void DressShortcutCorridors(NightRoutes routes)
     {
         var guideLight = new Color32(176, 187, 206, 255);
-        var guideMark = new Color32(89, 99, 124, 255);
         var lightSpill = new Color(.40f, .46f, .64f, .12f);
         foreach (int layer in new[] { NightRoutes.TentacleCorridor, NightRoutes.PursuitCorridor })
         {
@@ -331,10 +337,7 @@ public static class NightCampaignAuthoring
                         graphic.color = guideLight;
                     }
                     else if (graphic.name is "Hazard Stripe" or "Floor Marker")
-                    {
-                        graphic.name = "Floor Marker";
-                        graphic.color = guideMark;
-                    }
+                        UnityEngine.Object.DestroyImmediate(graphic.gameObject);
                     else if (graphic.name == "Light Spill") graphic.color = lightSpill;
                 }
                 continue;
@@ -348,9 +351,6 @@ public static class NightCampaignAuthoring
                     new Vector3(end, size.y / 2 - 0.72f, 0));
                 Sprite(sign, "Signboard", Vector2.zero, new Vector2(2.9f, .72f), new Color32(40, 27, 44, 255), 5);
                 Sprite(sign, "Guide Lamp", new Vector2(-1.22f, 0), new Vector2(.14f, .31f), guideLight, 6);
-                for (int stripe = 0; stripe < 4; stripe++)
-                    Sprite(props, "Floor Marker", new Vector2(end, (stripe - 1.5f) * .58f),
-                        new Vector2(.24f, .26f), guideMark, -8);
             }
             for (int offset = -1; offset <= 1; offset++)
             {

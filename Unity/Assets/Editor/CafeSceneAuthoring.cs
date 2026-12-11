@@ -15,6 +15,9 @@ public static class CafeSceneAuthoring
     private const string Art = "Assets/Art/NightCafe/";
     private const string PlayerArt = Art + "Player/";
     private const string Prefabs = "Assets/Prefabs/";
+    internal const string StartControls = "↑↓ 선택    → 실행";
+    internal const string StartHelp = "WASD     이동\n방향키     CCTV · 퍼즐 · 메뉴 선택\nE     조사 · 획득 · 선택 확정\nTab     인벤토리 열기 / 닫기\nE     아이템 메뉴에서 장착 · 읽기 · 이동 · 해제\nShift     달리기      F     장비한 손전등 전원\nR     우회문 퍼즐 초기화\nEsc     닫기 · 뒤로가기 · 일시정지";
+    internal const string StartBack = "돌아가기  [← / Esc]";
     public static Sprite Sprite(string name) => AssetDatabase.LoadAssetAtPath<Sprite>(Art + name + ".png");
 
     [MenuItem("Night Cafe/Rebuild Authored Scenes")]
@@ -306,7 +309,7 @@ public static class CafeSceneAuthoring
 
     private static void BuildStart()
     {
-            var root = CafeUiAuthoring.Canvas("Start Screen UI").transform;
+            var root = CafeUiAuthoring.Canvas("Start Screen UI", mouseEnabled: true).transform;
             root.gameObject.AddComponent<CafeFont>();
             var start = root.gameObject.AddComponent<StartScreen>();
             ArtImage(root, "Cafe illustration", "title-cafe", 0, 0, 1920, 1080);
@@ -319,7 +322,7 @@ public static class CafeSceneAuthoring
                 CafeUiAuthoring.Button(root, "01     근무 시작", 87, 694, 590, 82, null),
                 CafeUiAuthoring.Button(root, "02     조작 안내", 87, 796, 590, 70, null),
                 CafeUiAuthoring.Button(root, "03     게임 종료", 87, 884, 590, 70, null) };
-            CafeUiAuthoring.Label(root, "W/S 선택    Space / Enter 실행", 87, 1002, 650, 40, 19, CafeUi.Muted);
+            CafeUiAuthoring.Label(root, StartControls, 87, 1002, 650, 40, 19, CafeUi.Muted);
             CafeUiAuthoring.Label(root, "CCTV NETWORK", 860, 104, 880, 46, 24, CafeUi.Green);
             CafeUiAuthoring.Label(root, "●  야간 모니터링", 1420, 104, 400, 46, 24, CafeUi.Amber, TextAnchor.UpperRight);
             CafeUiAuthoring.Panel(root, "Frame top", 828, 173, 1015, 2, CafeUi.Muted);
@@ -330,9 +333,9 @@ public static class CafeSceneAuthoring
             var shade = CafeUiAuthoring.Panel(root, "Help", 0, 0, 1920, 1080, new Color(0.02f, 0.04f, 0.05f, 0.96f));
             shade.raycastTarget = true; start.helpPanel = shade.gameObject;
             CafeUiAuthoring.Label(shade.transform, "근무 조작 안내", 400, 175, 1120, 80, 46, CafeUi.Amber);
-            CafeUiAuthoring.Label(shade.transform, "WASD / 방향키     이동 · CCTV 카메라 전환\nSpace                    조사 · 상호작용 · 선택\nShift                      달리기\nF                            장비한 손전등 전원\nTab                        인벤토리 열기 / 닫기\n우클릭                   아이템 장착 · 문서 읽기 · 손/장비 칸에서 해제\nE                           의자 빼 주기\nR                           우회문 퍼즐 초기화\nEsc                        문서 닫기 · 뒤로 · 일시정지\n좌클릭 드래그      인벤토리 아이템 이동", 400, 300, 1120, 430, 29);
+            CafeUiAuthoring.Label(shade.transform, StartHelp, 400, 300, 1120, 430, 29);
             CafeUiAuthoring.Label(shade.transform, "규칙서와 메모를 읽는 동안에도 시간은 흐릅니다.\nTab 인벤토리와 Esc 일시정지 메뉴에서는 시간이 멈춥니다.", 400, 762, 1120, 90, 24, CafeUi.Muted);
-            start.closeHelpButton = CafeUiAuthoring.Button(shade.transform, "돌아가기  [Space / Esc]", 1060, 890, 460, 74, null);
+            start.closeHelpButton = CafeUiAuthoring.Button(shade.transform, StartBack, 1060, 890, 460, 74, null);
 
             start.helpPanel.SetActive(false);
             StyleUi(root);
@@ -360,11 +363,6 @@ public static class CafeSceneAuthoring
         view.pause = BuildPause(overlays, view);
         view.failure = BuildResult(overlays, view, false);
         view.complete = BuildResult(overlays, view, true);
-        view.closeButtons = new[] {
-            view.rules.GetComponentInChildren<Button>(true),
-            view.reading.GetComponentInChildren<Button>(true),
-            view.cctv.GetComponentsInChildren<Button>(true).Last()
-        };
         StyleUi(root);
         CafeInventoryAuthoring.Build(view);
         SavePrefab(canvas.gameObject, "NightGameUI");
@@ -383,7 +381,7 @@ public static class CafeSceneAuthoring
             CafeUiAuthoring.Label(body, "카페모카는 너무 끈적해서 목이 막힌다.", 150, 380, 800, 70, 30);
             CafeUiAuthoring.Label(body, "관찰한 것을 기억할 것.\n레시피는 카페에 보관한다.", 64, 520, 900, 100, 23, CafeUi.Muted);
             CafeUiAuthoring.Label(body, "Tab 인벤토리   ·   읽는 동안에도 사건은 계속됩니다.", 64, 676, 680, 40, 21, CafeUi.Amber);
-            CafeUiAuthoring.Button(body, "덮기  [Esc]", 580, 714, 416, 60, null);
+            CafeUiAuthoring.Label(body, "Esc 덮기", 580, 714, 416, 60, 21, CafeUi.Muted, TextAnchor.MiddleRight);
 
             panel.SetActive(false);
             return panel;
@@ -394,7 +392,7 @@ public static class CafeSceneAuthoring
             CafeUiAuthoring.Label(body, "현장 기록", 64, 40, 900, 40, 21, CafeUi.Amber);
             view.readingTitle = CafeUiAuthoring.Label(body, "문서 제목", 64, 100, 932, 65, 38);
             view.readingBody = CafeUiAuthoring.Label(body, "문서 내용", 64, 200, 932, 550, 25);
-            CafeUiAuthoring.Button(body, "닫기  [Esc]", 650, 770, 346, 60, null);
+            CafeUiAuthoring.Label(body, "Esc 닫기", 650, 770, 346, 60, 21, CafeUi.Muted, TextAnchor.MiddleRight);
 
             panel.SetActive(false);
             return panel;
@@ -417,7 +415,7 @@ public static class CafeSceneAuthoring
                 CafeUiAuthoring.Button(body, "시작 화면으로", 60, 360, 640, 76, null),
                 CafeUiAuthoring.Button(body, "게임 종료", 60, 460, 640, 76, null) };
 
-            CafeUiAuthoring.Label(body, "W/S 선택 · Space 실행 · Esc 계속", 60, 580, 640, 50, 21, CafeUi.Muted);
+            CafeUiAuthoring.Label(body, "↑↓ 선택 · E 확인 · Esc 계속", 60, 580, 640, 50, 21, CafeUi.Muted);
 
             panel.SetActive(false);
             return panel;
@@ -437,6 +435,7 @@ public static class CafeSceneAuthoring
 
             if (success) { view.completeButtons = menuButtons; view.completeBody = resultBody; }
             else view.failureButtons = menuButtons;
+            CafeUiAuthoring.Label(body, "↑↓ 선택 · E 확인 · Esc 시작 화면", 60, 695, 840, 36, 20, CafeUi.Muted);
 
             panel.SetActive(false);
             return panel;

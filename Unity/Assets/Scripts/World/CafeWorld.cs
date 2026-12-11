@@ -47,7 +47,43 @@ namespace NightCafe
         public const float RearWallDepth = .98f;
         public const int BlackoutChannels = 4;
         public static readonly int[] CameraRooms = { 10, 13, 11, 12, 8, 9, 16, 15, 14, 17, 18 };
+        // Top-left coordinates in the CCTV schematic, in channel order.
+        public static readonly Vector2[] CameraMapPositions =
+        {
+            new(399, 334), new(399, 64), new(154, 64), new(154, 334),
+            new(51, 199), new(154, 199), new(516, 199), new(282, 153),
+            new(282, 245), new(282, 64), new(282, 334)
+        };
+
         public static int CameraChannel(int room) => System.Array.IndexOf(CameraRooms, room);
+
+        internal static int AdjacentCamera(int current, Vector2Int direction)
+        {
+            if (direction == Vector2Int.zero) return current;
+            int room = CameraRooms[current];
+            // Follow the doors visually connected to the main shortcuts.
+            if (direction == Vector2Int.right && room == 9 ||
+                direction == Vector2Int.up && room == NightRoutes.TentacleCorridor)
+                return CameraChannel(NightRoutes.PursuitCorridor);
+            if (direction == Vector2Int.right && room == NightRoutes.PursuitCorridor) return CameraChannel(13);
+            if (direction == Vector2Int.down && room == 13) return CameraChannel(16);
+
+            int nearest = current;
+            float bestScore = float.PositiveInfinity;
+            Vector2 axis = new Vector2(direction.x, -direction.y);
+            for (int i = 0; i < CameraMapPositions.Length; i++)
+            {
+                Vector2 delta = CameraMapPositions[i] - CameraMapPositions[current];
+                float forward = Vector2.Dot(delta, axis);
+                float sideways = Mathf.Abs(Vector2.Dot(delta, Vector2.Perpendicular(axis)));
+                if (forward <= 0 || sideways > forward * 1.25f) continue;
+                float score = forward + sideways * 1.5f;
+                if (score >= bestScore) continue;
+                bestScore = score;
+                nearest = i;
+            }
+            return nearest;
+        }
         public static readonly Vector2[] Centers = {
             new Vector2(-14,6), new Vector2(-14,-7), new Vector2(3,-8), new Vector2(20,7),
             new Vector2(20,-7), new Vector2(3,10), new Vector2(42,0), new Vector2(90,0),

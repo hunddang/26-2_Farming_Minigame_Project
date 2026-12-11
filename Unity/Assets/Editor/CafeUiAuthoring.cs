@@ -27,15 +27,17 @@ namespace NightCafe
             }
         }
 
-        public static Canvas Canvas(string name)
+        public static Canvas Canvas(string name, bool mouseEnabled = false)
         {
-            var go = new GameObject(name, typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            var go = new GameObject(name, typeof(Canvas), typeof(CanvasScaler));
             var canvas = go.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             var scaler = go.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920, 1080);
             scaler.matchWidthOrHeight = 0.5f;
+            if (!mouseEnabled) return canvas;
+            go.AddComponent<GraphicRaycaster>();
             if (Object.FindFirstObjectByType<EventSystem>() == null)
             {
                 var events = new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));

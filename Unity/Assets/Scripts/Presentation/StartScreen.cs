@@ -1,7 +1,9 @@
 using System;
 using System.Collections;
+using System.IO;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -16,6 +18,7 @@ namespace NightCafe
         [SerializeField] private string gameScene = "InGame";
         private int selected;
         private bool loading;
+        private Keyboard smokeKeyboard;
 
         private void Start()
         {
@@ -31,10 +34,42 @@ namespace NightCafe
 
         private IEnumerator SmokeStart()
         {
-            yield return new WaitForSeconds(1);
-            ScreenCapture.CaptureScreenshot(FoundationSmokeTest.OutputPath("01-start.png"));
-            yield return new WaitForSeconds(0.5f);
-            Begin();
+            InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+#if UNITY_EDITOR
+            InputSystem.settings.editorInputBehaviorInPlayMode =
+                InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+#endif
+            smokeKeyboard = InputSystem.AddDevice<Keyboard>();
+            IEnumerator Tap(Key key)
+            {
+                InputSystem.QueueStateEvent(smokeKeyboard, new KeyboardState(key));
+                yield return null; yield return null;
+                InputSystem.QueueStateEvent(smokeKeyboard, new KeyboardState());
+                yield return null; yield return null;
+            }
+            yield return new WaitForSeconds(.5f);
+            yield return Tap(Key.DownArrow);
+            yield return Tap(Key.RightArrow);
+            bool opened = helpPanel.activeSelf;
+            yield return Tap(Key.LeftArrow);
+            bool closed = !helpPanel.activeSelf;
+            bool mouseEnabled = GetComponent<GraphicRaycaster>() != null &&
+                UnityEngine.EventSystems.EventSystem.current != null &&
+                buttons[0].targetGraphic.raycastTarget && closeHelpButton.targetGraphic.raycastTarget;
+            if (!opened || !closed || !mouseEnabled)
+            {
+                File.WriteAllText(FoundationSmokeTest.OutputPath("player-smoke-test.txt"),
+                    $"Start scene input failed: help opened with arrows={opened}, closed with Left={closed}, mouse options={mouseEnabled}.");
+                yield break;
+            }
+            if (!Application.isBatchMode) ScreenCapture.CaptureScreenshot(FoundationSmokeTest.OutputPath("01-start.png"));
+            yield return Tap(Key.UpArrow);
+            yield return Tap(Key.RightArrow);
+        }
+
+        private void OnDestroy()
+        {
+            if (smokeKeyboard != null && smokeKeyboard.added) InputSystem.RemoveDevice(smokeKeyboard);
         }
 
         private void Update()
@@ -43,13 +78,13 @@ namespace NightCafe
             if (keys == null || loading) return;
             if (helpPanel.activeSelf)
             {
-                if (keys.escapeKey.wasPressedThisFrame || keys.spaceKey.wasPressedThisFrame) CloseHelp();
+                if (keys.escapeKey.wasPressedThisFrame || keys.leftArrowKey.wasPressedThisFrame) CloseHelp();
                 return;
             }
-            if (keys.wKey.wasPressedThisFrame || keys.upArrowKey.wasPressedThisFrame) selected = (selected + buttons.Length - 1) % buttons.Length;
-            if (keys.sKey.wasPressedThisFrame || keys.downArrowKey.wasPressedThisFrame) selected = (selected + 1) % buttons.Length;
+            if (keys.upArrowKey.wasPressedThisFrame) selected = (selected + buttons.Length - 1) % buttons.Length;
+            if (keys.downArrowKey.wasPressedThisFrame) selected = (selected + 1) % buttons.Length;
             MarkSelection();
-            if (keys.spaceKey.wasPressedThisFrame || keys.enterKey.wasPressedThisFrame) buttons[selected].onClick.Invoke();
+            if (keys.rightArrowKey.wasPressedThisFrame || keys.eKey.wasPressedThisFrame) buttons[selected].onClick.Invoke();
         }
         private void MarkSelection()
         {

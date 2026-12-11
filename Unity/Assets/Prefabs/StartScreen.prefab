@@ -78,7 +78,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "W/S \uC120\uD0DD    Space / Enter \uC2E4\uD589"
+  m_Text: "\u2191\u2193 \uC120\uD0DD    \u2192 \uC2E4\uD589"
 --- !u!1 &59735389585591427
 GameObject:
   m_ObjectHideFlags: 0
@@ -447,7 +447,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\uB3CC\uC544\uAC00\uAE30  [Space / Esc]"
+  m_Text: "\uB3CC\uC544\uAC00\uAE30  [\u2190 / Esc]"
 --- !u!1 &1590833665406980300
 GameObject:
   m_ObjectHideFlags: 0
@@ -1088,7 +1088,13 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "WASD / \uBC29\uD5A5\uD0A4     \uC774\uB3D9 \xB7 CCTV \uCE74\uBA54\uB77C \uC804\uD658\nSpace                    \uC870\uC0AC \xB7 \uC0C1\uD638\uC791\uC6A9 \xB7 \uC120\uD0DD\nShift                      \uB2EC\uB9AC\uAE30\nF                            \uC7A5\uBE44\uD55C \uC190\uC804\uB4F1 \uC804\uC6D0\nTab                        \uC778\uBCA4\uD1A0\uB9AC \uC5F4\uAE30 / \uB2EB\uAE30\n\uC6B0\uD074\uB9AD                   \uC544\uC774\uD15C \uC7A5\uCC29 \xB7 \uBB38\uC11C \uC77D\uAE30 \xB7 \uC190/\uC7A5\uBE44 \uCE78\uC5D0\uC11C \uD574\uC81C\nE                           \uC758\uC790 \uBE7C \uC8FC\uAE30\nR                           \uC6B0\uD68C\uBB38 \uD37C\uC990 \uCD08\uAE30\uD654\nEsc                        \uBB38\uC11C \uB2EB\uAE30 \xB7 \uB4A4\uB85C \xB7 \uC77C\uC2DC\uC815\uC9C0\n\uC88C\uD074\uB9AD \uB4DC\uB798\uADF8      \uC778\uBCA4\uD1A0\uB9AC \uC544\uC774\uD15C \uC774\uB3D9"
+  m_Text: "WASD     \uC774\uB3D9\n\uBC29\uD5A5\uD0A4     CCTV \xB7 \uD37C\uC990 \xB7
+    \uBA54\uB274 \uC120\uD0DD\nE     \uC870\uC0AC \xB7 \uD68D\uB4DD \xB7 \uC120\uD0DD
+    \uD655\uC815\nTab     \uC778\uBCA4\uD1A0\uB9AC \uC5F4\uAE30 / \uB2EB\uAE30\nE
+    \uC544\uC774\uD15C \uBA54\uB274\uC5D0\uC11C \uC7A5\uCC29 \xB7 \uC77D\uAE30 \xB7
+    \uC774\uB3D9 \xB7 \uD574\uC81C\nShift     \uB2EC\uB9AC\uAE30      F     \uC7A5\uBE44\uD55C
+    \uC190\uC804\uB4F1 \uC804\uC6D0\nR     \uC6B0\uD68C\uBB38 \uD37C\uC990 \uCD08\uAE30\uD654\nEsc
+    \uB2EB\uAE30 \xB7 \uB4A4\uB85C\uAC00\uAE30 \xB7 \uC77C\uC2DC\uC815\uC9C0"
 --- !u!1 &4059316475766019643
 GameObject:
   m_ObjectHideFlags: 0

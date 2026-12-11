@@ -10,7 +10,8 @@ namespace NightCafe
         private Action<int> formChoice;
         private Action<string> formSubmit;
         private int formIndex, formCount;
-        private string formValue = "";
+        private int[] formDigits;
+        private int digitIndex;
 
         private void Choices(string title, string body, string[] options, Action<int> selected)
         {
@@ -23,15 +24,19 @@ namespace NightCafe
             }
             MarkForm();
         }
-        private void Numeric(string title, string body, Action<string> submitted)
+        private void Numeric(string title, string body, int digits, Action<string> submitted)
         {
-            Choices(title, body + "\n숫자 키로 입력 · Backspace 지우기", new[] { "입력 확정" }, _ => { });
-            formChoice = null; formSubmit = submitted; formValue = ""; story.input.text = "＿  ＿  ＿  ＿";
+            Choices(title, body + "\n←→ 자리 선택 · ↑↓ 숫자 변경", new[] { "입력 확정" }, null);
+            formSubmit = submitted;
+            digitIndex = 0;
+            formDigits = new int[digits];
+            ShowFormDigits();
         }
         private void ConfirmForm(int index)
         {
             if (overlay != Overlay.StoryForm || index < 0 || index >= formCount) return;
-            var choose = formChoice; var submit = formSubmit; string value = formValue;
+            var choose = formChoice; var submit = formSubmit;
+            string value = submit == null ? null : string.Concat(formDigits);
             CloseOverlay();
             if (submit != null) submit(value); else choose?.Invoke(index);
         }
@@ -41,23 +46,33 @@ namespace NightCafe
         }
         private void HandleStoryForm(Keyboard keys)
         {
+            Vector2Int direction = CafeUi.Arrow(keys);
             if (formSubmit != null)
             {
+                digitIndex = Mathf.Clamp(digitIndex + direction.x, 0, formDigits.Length - 1);
+                formDigits[digitIndex] = (formDigits[digitIndex] + direction.y + 10) % 10;
                 for (int i = 0; i < 10; i++)
                 {
                     Key key = i == 0 ? Key.Digit0 : (Key)((int)Key.Digit1 + i - 1);
-                    if (keys[key].wasPressedThisFrame && formValue.Length < 8) formValue += i.ToString();
+                    if (!keys[key].wasPressedThisFrame) continue;
+                    formDigits[digitIndex] = i;
+                    digitIndex = Mathf.Min(digitIndex + 1, formDigits.Length - 1);
                 }
-                if (keys.backspaceKey.wasPressedThisFrame && formValue.Length > 0) formValue = formValue.Substring(0, formValue.Length - 1);
-                story.input.text = formValue.Length == 0 ? "＿  ＿  ＿  ＿" : formValue;
+                ShowFormDigits();
             }
             else
             {
-                if (keys.wKey.wasPressedThisFrame || keys.upArrowKey.wasPressedThisFrame) formIndex = (formIndex + formCount - 1) % formCount;
-                if (keys.sKey.wasPressedThisFrame || keys.downArrowKey.wasPressedThisFrame) formIndex = (formIndex + 1) % formCount;
+                formIndex = (formIndex + formCount - direction.y) % formCount;
                 MarkForm();
             }
-            if (keys.spaceKey.wasPressedThisFrame || keys.enterKey.wasPressedThisFrame) ConfirmForm(formIndex);
+            if (keys.eKey.wasPressedThisFrame) ConfirmForm(formIndex);
+        }
+
+        private void ShowFormDigits()
+        {
+            var digits = Array.ConvertAll(formDigits, digit => digit.ToString());
+            digits[digitIndex] = "[" + digits[digitIndex] + "]";
+            story.input.text = string.Join("   ", digits);
         }
         private IEnumerator Movie(string caption, float seconds, Action<float> animate = null, bool cctv = false)
         {

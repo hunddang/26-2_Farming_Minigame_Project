@@ -141,6 +141,7 @@ internal static class CafeMapArt
                     Patch(structure, layer, "Service entrance tiles", "counter-tile", 1.25f, 6.42f, 2.15f, 5.15f, -9, true);
                     TileExisting(furniture, "Back bar", "back-bar-face");
                     TileExisting(furniture, "Bar counter", "counter-face");
+                    KeepCounterFixtureBehindPlayer(furniture);
                     Patch(furniture, layer, "Espresso machine", "espresso-machine", 5.62f, .68f, 1.23f, .9f, 2);
                     Patch(furniture, layer, "Pastry display", "pastry-case", 11.75f, 4.21f, 2.45f, 1f, 2);
                     break;
@@ -170,7 +171,27 @@ internal static class CafeMapArt
             Patch(room, layer, "Occupied bay B", "parking-bay", 13, 2, 2.85f, 4.7f, -8, false, 90);
             Patch(room, layer, "Open bay A", "parking-bay", 8.7f, 8.3f, 2.35f, 2.15f, -8);
             Patch(room, layer, "Open bay B", "parking-bay", 11.1f, 8.3f, 2.35f, 2.15f, -8);
+            AddParkingDivider(room);
         }
+    }
+
+    internal static void KeepCounterFixtureBehindPlayer(Transform furniture)
+    {
+        // The wall-side sink cabinet has a walkable aisle above its footprint.
+        furniture.Find("Sink unit").GetComponent<SpriteRenderer>().sortingOrder = -1;
+    }
+
+    internal static void AddParkingDivider(Transform parking)
+    {
+        const float width = 11.4f;
+        const float row = 5.75f;
+        const string name = "Parking divider planter";
+        Patch(parking, 16, name, "parking-flowers", width / 2, row, width, 1.6f, 2, true);
+        var divider = parking.Find(name).gameObject;
+        var collider = divider.GetComponent<BoxCollider2D>();
+        if (collider == null) collider = divider.AddComponent<BoxCollider2D>();
+        collider.size = new Vector2(width, 1.24f);
+        Patch(divider.transform, 16, "Divider curb", "steel-rail", width / 2, row + .69f, width, .23f, 3, true);
     }
 
     private static void OrganizeWalls(CafeWorld world)

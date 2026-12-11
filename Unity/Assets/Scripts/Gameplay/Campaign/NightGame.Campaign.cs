@@ -135,16 +135,13 @@ namespace NightCafe
 
         private void HandleDetourInput(Keyboard keys)
         {
-            if (keys.spaceKey.wasPressedThisFrame)
-            {
-                CloseOverlay();
-                return;
-            }
             if (keys.rKey.wasPressedThisFrame) Routes.Puzzle.Reset();
-            else if (keys.wKey.wasPressedThisFrame || keys.upArrowKey.wasPressedThisFrame) Routes.Puzzle.Move(Vector2Int.down);
-            else if (keys.sKey.wasPressedThisFrame || keys.downArrowKey.wasPressedThisFrame) Routes.Puzzle.Move(Vector2Int.up);
-            else if (keys.aKey.wasPressedThisFrame || keys.leftArrowKey.wasPressedThisFrame) Routes.Puzzle.Move(Vector2Int.left);
-            else if (keys.dKey.wasPressedThisFrame || keys.rightArrowKey.wasPressedThisFrame) Routes.Puzzle.Move(Vector2Int.right);
+            else
+            {
+                Vector2Int direction = CafeUi.Arrow(keys);
+                if (direction == Vector2Int.zero) return;
+                Routes.Puzzle.Move(new Vector2Int(direction.x, -direction.y));
+            }
             if (Routes.Puzzle.Solved)
             {
                 Routes.UnlockDetour();
@@ -158,7 +155,7 @@ namespace NightCafe
         {
             for (int i = 0; i < nightContent.detourTiles.Length; i++)
             {
-                var cell = Routes.Puzzle.CellAt(i % 6, i / 6);
+                var cell = Routes.Puzzle.CellAt(i % DetourPuzzle.Width, i / DetourPuzzle.Width);
                 var tile = nightContent.detourTiles[i];
                 var symbol = nightContent.detourSymbols[i];
                 (tile.color, symbol.color, symbol.text) = cell switch

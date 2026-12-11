@@ -25,7 +25,7 @@ namespace NightCafe
         public Camera[] roomCameras;
         public Camera ActiveRoomCamera { get; private set; }
         public Camera mapCamera;
-        public const string DeskNote = "이상한 게 보이면 직접 확인해 주세요.\n감시실에서만 CCTV를 볼 수 있어요.\n\nWASD · 지도 클릭  카메라 선택\nSpace  조사     Shift  달리기\nTab  인벤토리     Esc  닫기\nF  장비한 손전등 전원";
+        public const string DeskNote = "이상한 게 보이면 직접 확인해 주세요.\n감시실에서만 CCTV를 볼 수 있어요.\n\n방향키  카메라 선택     Esc  닫기\nWASD  이동     E  조사\nTab  인벤토리     Shift  달리기\nF  장비한 손전등 전원";
         private RenderTexture feed;
         private Text prompt, toast;
         private Image floodWarning;
@@ -44,6 +44,7 @@ namespace NightCafe
         private void Start()
         {
             CafeUi.ConfigureWindow();
+            Cursor.visible = false;
             if (tuning == null || world == null || view == null || view.inventory == null || mapCamera == null || feedCamera == null ||
                 roomCameras == null || roomCameras.Length != CafeWorld.CameraRooms.Length || sound == null)
             {
@@ -125,15 +126,19 @@ namespace NightCafe
             if (keys.escapeKey.wasPressedThisFrame)
             {
                 if (overlay == Overlay.None) Pause();
-                else if (overlay == Overlay.Pause || overlay == Overlay.Reading || overlay == Overlay.Rules || overlay == Overlay.Cctv || overlay == Overlay.Detour || overlay == Overlay.StoryForm) CloseOverlay();
+                else if (overlay is Overlay.Failure or Overlay.Complete) ReturnToLobby();
+                else
+                {
+                    bool reopenInventory = returnToInventory;
+                    CloseOverlay();
+                    if (reopenInventory) OpenInventory();
+                }
                 return;
             }
             if (overlay == Overlay.Cctv)
             {
-                int count = roomCameras.Length;
-                if (keys.aKey.wasPressedThisFrame || keys.leftArrowKey.wasPressedThisFrame || keys.wKey.wasPressedThisFrame || keys.upArrowKey.wasPressedThisFrame) SelectCamera((cameraIndex + count - 1) % count);
-                if (keys.dKey.wasPressedThisFrame || keys.rightArrowKey.wasPressedThisFrame || keys.sKey.wasPressedThisFrame || keys.downArrowKey.wasPressedThisFrame) SelectCamera((cameraIndex + 1) % count);
-                if (keys.spaceKey.wasPressedThisFrame) CloseOverlay();
+                int next = CafeWorld.AdjacentCamera(cameraIndex, CafeUi.Arrow(keys));
+                if (next != cameraIndex) SelectCamera(next);
                 return;
             }
             if (overlay == Overlay.Pause || overlay == Overlay.Failure || overlay == Overlay.Complete)
@@ -147,10 +152,14 @@ namespace NightCafe
                 HandleDetourInput(keys);
                 return;
             }
-            if (Day == 4 && keys.eKey.wasPressedThisFrame && Fourth.Chasing) { UseSpray(); return; }
-            if (keys.spaceKey.wasPressedThisFrame && nearest != null) Interact(nearest);
-            else if (keys.eKey.wasPressedThisFrame && nearest != null && nearest.nightAction == NightAction.Chair)
-                UseNightTask(nearest, true);
+            if (!keys.eKey.wasPressedThisFrame) return;
+            if (SprayTakesPriority) UseSpray();
+            else if (nearest != null && nearest.nightAction == NightAction.Chair)
+            {
+                var chair = nearest;
+                Choices(chair.title, "", new[] { "의자 정리", "의자 빼 주기" }, choice => UseNightTask(chair, choice == 1));
+            }
+            else Interact(nearest);
         }
 
         private void FindNearest()
@@ -203,11 +212,11 @@ namespace NightCafe
                     if (TryPickUp(item, InventoryItem.Flashlight))
                     {
                         ownsFlashlight = true;
-                        Toast("손전등을 챙겼다. Tab을 눌러 인벤토리에서 우클릭해 장비하자.");
+                        Toast("손전등을 챙겼다. Tab 인벤토리에서 손전등을 선택하고 E로 장착하자.");
                     }
                     break;
                 case InteractionKind.Ingredient:
-                    if (Session.Collect(item.ingredient)) Toast(item.title + " 획득. Tab으로 인벤토리를 열고 우클릭해 손에 들 수 있다.");
+                    if (Session.Collect(item.ingredient)) Toast(item.title + " 획득. Tab 인벤토리에서 장착하면 손에 들 수 있다.");
                     else Toast(Session.Phase == ShiftPhase.Incident ? "이미 가지고 있는 재료다." : "지금은 재료가 필요하지 않다.");
                     break;
                 case InteractionKind.Cup:
@@ -288,6 +297,7 @@ namespace NightCafe
 
         public void CloseOverlay()
         {
+            returnToInventory = false;
             CloseInventory();
             if(story != null && story.form != null) story.form.SetActive(false);
             if (overlay == Overlay.Detour)
@@ -351,7 +361,7 @@ namespace NightCafe
                 laterShift.Viewed = true;
         }
 
-        private string CameraHeading() => $"CAM {cameraIndex + 1:00}  /  {CafeWorld.RoomNames[CafeWorld.CameraRooms[cameraIndex] - 8]}";
+        private string CameraHeading() => CafeWorld.RoomNames[CafeWorld.CameraRooms[cameraIndex] - 8];
 
         private void StopRoomCamera()
         {
@@ -393,7 +403,9 @@ namespace NightCafe
             World.Player.Reach(0);
             CloseOverlay(); Session.RetryIncident(); World.Player.Teleport(CafeWorld.IncidentSpawn);
             cupAnimationTime = 0;
-            foreach (var item in World.Interactables) if (item.kind == InteractionKind.Door) item.SetDoor(true);
+            foreach (var item in World.Interactables)
+                if (item.kind == InteractionKind.Door && (Routes == null || !Routes.IsDetourDoor(item)))
+                    item.SetDoor(true);
             Toast("사건 시작 시점으로 돌아왔다. 재료와 컵, 커피 수위가 초기화됐다.", 5);
         }
 
@@ -401,10 +413,9 @@ namespace NightCafe
         {
             var keys = Keyboard.current;
             if (menuButtons == null) return;
-            if (keys.wKey.wasPressedThisFrame || keys.upArrowKey.wasPressedThisFrame) menuIndex = (menuIndex + menuButtons.Length - 1) % menuButtons.Length;
-            if (keys.sKey.wasPressedThisFrame || keys.downArrowKey.wasPressedThisFrame) menuIndex = (menuIndex + 1) % menuButtons.Length;
+            menuIndex = (menuIndex + menuButtons.Length - CafeUi.Arrow(keys).y) % menuButtons.Length;
             MarkMenu();
-            if (keys.spaceKey.wasPressedThisFrame || keys.enterKey.wasPressedThisFrame) menuButtons[menuIndex].onClick.Invoke();
+            if (keys.eKey.wasPressedThisFrame) menuButtons[menuIndex].onClick.Invoke();
         }
         private void MarkMenu()
         {
@@ -461,11 +472,14 @@ namespace NightCafe
 
         private void RefreshPrompt()
         {
-            prompt.text = !InputBlocked && nearest != null ? "[Space]  " + nearest.title + (nearest.kind == InteractionKind.Cup && Session.SelectedSlot >= 0 ? "  ·  선택 재료 사용" : "") : "";
-            if (!InputBlocked && nearest != null && nearest.nightAction == NightAction.Chair)
-                prompt.text = "[Space] 의자 정리   /   [E] 의자 빼 주기";
+            prompt.text = !InputBlocked && nearest != null ? "[E]  " + nearest.title + (nearest.kind == InteractionKind.Cup && Session.SelectedSlot >= 0 ? "  ·  선택 재료 사용" : "") : "";
+            if (!InputBlocked && SprayTakesPriority)
+                prompt.text = "[E]  소화기 분사";
             if (Time.unscaledTime > toastUntil) toast.text = "";
         }
+
+        private bool SprayTakesPriority =>
+            Fourth != null && Fourth.CanSpray && (nearest == null || HunterInSprayRange());
 
         private void Toast(string text, float duration = 4) { toast.text = text; toastUntil = Time.unscaledTime + duration; }
         private static AudioClip MakeClatter()

@@ -1,39 +1,28 @@
 using UnityEngine;
-using UnityEngine.EventSystems;
 
 namespace NightCafe
 {
-    public sealed class InventoryCell : MonoBehaviour, IPointerClickHandler, IBeginDragHandler,
-        IDragHandler, IDropHandler, IEndDragHandler
+    public sealed class InventoryCell : MonoBehaviour
     {
+        public const float RestingBorderWidth = 2f;
+        private const float FocusBorderWidth = 7f;
+        private static readonly Color FocusColor = new Color32(117, 247, 219, 255);
+
         public UnityEngine.UI.Image frame, icon;
+        public RectTransform interior;
         public UnityEngine.UI.Text label;
-        internal InventoryView View { get; set; }
-        internal int Index { get; set; }
 
-        public void OnPointerClick(PointerEventData input)
-        {
-            if (input.button == PointerEventData.InputButton.Right) View?.RightClick(this);
-        }
+        internal bool Focused { get; private set; }
 
-        public void OnBeginDrag(PointerEventData input)
+        internal void PaintFrame(bool focused, bool accented)
         {
-            if (input.button == PointerEventData.InputButton.Left) View?.BeginDrag(this, input);
-        }
+            frame.color = focused ? FocusColor : accented ? CafeUi.Amber : CafeUi.Muted;
+            if (Focused == focused) return;
 
-        public void OnDrag(PointerEventData input)
-        {
-            if (input.button == PointerEventData.InputButton.Left) View?.Drag(input);
-        }
-
-        public void OnDrop(PointerEventData input)
-        {
-            if (input.button == PointerEventData.InputButton.Left) View?.Drop(this);
-        }
-
-        public void OnEndDrag(PointerEventData input)
-        {
-            if (input.button == PointerEventData.InputButton.Left) View?.EndDrag();
+            Focused = focused;
+            Vector2 inset = Vector2.one * (focused ? FocusBorderWidth : RestingBorderWidth);
+            interior.offsetMin = inset;
+            interior.offsetMax = -inset;
         }
     }
 }

@@ -60,10 +60,10 @@ namespace NightCafe
             movement = Vector2.zero;
             var keys = Keyboard.current;
             if (Game == null || Game.InputBlocked || keys == null) return;
-            if (keys.wKey.isPressed || keys.upArrowKey.isPressed) movement.y++;
-            if (keys.sKey.isPressed || keys.downArrowKey.isPressed) movement.y--;
-            if (keys.aKey.isPressed || keys.leftArrowKey.isPressed) movement.x--;
-            if (keys.dKey.isPressed || keys.rightArrowKey.isPressed) movement.x++;
+            if (keys.wKey.isPressed) movement.y++;
+            if (keys.sKey.isPressed) movement.y--;
+            if (keys.aKey.isPressed) movement.x--;
+            if (keys.dKey.isPressed) movement.x++;
             movement = Game.FilterDirection(movement, Facing);
             if (movement.sqrMagnitude > 0) Facing = movement;
             if (keys.fKey.wasPressedThisFrame && Game.FlashlightEquipped) SetFlashlightPower(!flashlightPower);
@@ -94,7 +94,7 @@ namespace NightCafe
                 foreach (var sprite in sprites)
                 {
                     if (!sprite.enabled || !sprite.gameObject.activeInHierarchy ||
-                        sprite.sortingLayerID != appearance.sortingLayerID) continue;
+                        sprite.sortingLayerID != appearance.sortingLayerID || sprite.sortingOrder < 0) continue;
                     var bounds = sprite.bounds;
                     if (bounds.min.x > playerBounds.max.x || bounds.max.x < playerBounds.min.x ||
                         bounds.min.y > playerBounds.max.y || bounds.max.y < playerBounds.min.y) continue;

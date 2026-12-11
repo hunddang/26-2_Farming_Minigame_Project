@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.IO;
 using NightCafe;
 using UnityEngine;
@@ -122,27 +121,25 @@ public static class UpdatedDesignValidation
         final = new FifthShift(tuning); for (int i = 0; i < 4; i++) final.ReadDigit(i); final.RestoreCameras(tuning.cameraPassword); final.Freeze();
         final.CrossThreshold(); Check(final.Phase == ShiftPhase.Failed, "Confirming an unresolved exit gives the capture ending");
 
-        for (int layout = 0; layout < DetourPuzzle.LayoutCount; layout++) Check(PuzzleHasSolution(layout), "Detour layout " + layout + " has a solution");
+        for (int layout = 0; layout < DetourPuzzle.LayoutCount; layout++)
+            for (int mirror = 0; mirror < 4; mirror++)
+            {
+                var puzzle = new DetourPuzzle(layout, (mirror & 1) != 0, (mirror & 2) != 0);
+                var solution = FoundationSmokeTest.FindDetourSolution(puzzle);
+                Check(solution != null && solution.Length >= 24, $"Detour layout {layout}, orientation {mirror}, has a solution of at least 24 moves");
+                foreach (var key in solution)
+                    puzzle.Move(key switch
+                    {
+                        UnityEngine.InputSystem.Key.UpArrow => Vector2Int.down,
+                        UnityEngine.InputSystem.Key.DownArrow => Vector2Int.up,
+                        UnityEngine.InputSystem.Key.LeftArrow => Vector2Int.left,
+                        _ => Vector2Int.right
+                    });
+                Check(puzzle.Solved, $"Detour layout {layout}, orientation {mirror}, unlocks after its solution");
+            }
         UnityEngine.Object.DestroyImmediate(tuning);
         string path = Path.GetFullPath(Path.Combine(Application.dataPath, "../../Artifacts/rule-tests.txt"));
         Directory.CreateDirectory(Path.GetDirectoryName(path)); File.WriteAllText(path, $"PASS: {checks} revised five-night rule and branch checks.\n");
         Debug.Log("NIGHT_CAFE_RULE_TESTS_PASS: " + checks);
-    }
-    private static bool PuzzleHasSolution(int index)
-    {
-        var queue = new Queue<string>(); var visited = new HashSet<string>();
-        queue.Enqueue("");
-        Vector2Int[] directions = { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };
-        while (queue.Count > 0 && visited.Count < 30000)
-        {
-            string moves = queue.Dequeue(); var puzzle = new DetourPuzzle(index);
-            foreach (char move in moves) puzzle.Move(directions[move - '0']);
-            if (puzzle.Solved) return true;
-            string key = "";
-            for (int y = 0; y < 6; y++) for (int x = 0; x < 6; x++) key += (int)puzzle.CellAt(x, y);
-            if (!visited.Add(key)) continue;
-            for (int i = 0; i < 4; i++) queue.Enqueue(moves + i);
-        }
-        return false;
     }
 }

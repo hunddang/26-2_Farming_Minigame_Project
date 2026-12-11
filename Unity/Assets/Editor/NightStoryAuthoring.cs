@@ -122,7 +122,7 @@ public static class NightStoryAuthoring
             var style=content.choices[i].gameObject.AddComponent<CafeButtonStyle>();
             style.idleSprite=CafeSceneAuthoring.Sprite("button");style.selectedSprite=CafeSceneAuthoring.Sprite("button-selected");
         }
-        CafeUiAuthoring.Label(panel.transform,"W/S 선택 · Space/Enter 확인 · Esc 닫기",48,850,1184,45,21,CafeUi.Muted);
+        CafeUiAuthoring.Label(panel.transform,"방향키 선택 · E 확인 · Esc 닫기",48,850,1184,45,21,CafeUi.Muted);
         panel.gameObject.SetActive(false);
 
         var movie=CafeUiAuthoring.Panel(root,"Memory and ending",0,108,1490,849,new Color(0.01f,0.02f,0.025f,0.58f));

@@ -28,6 +28,7 @@ namespace NightCafe
         public bool CorridorScenePlayed { get; private set; }
         public string Failure { get; private set; }
         public bool Chasing => Stage == HuntStage.FirstChase || Stage == HuntStage.SecondChase || Stage == HuntStage.ThirdChase;
+        internal bool CanSpray => (Stage is HuntStage.FirstChase or HuntStage.SecondChase) && HasExtinguisher && Charges > 0;
         public ShiftPhase Phase => Stage == HuntStage.Complete ? ShiftPhase.Complete : Stage == HuntStage.Failed ? ShiftPhase.Failed : Stage == HuntStage.Captured ? ShiftPhase.Resolved : ShiftPhase.Incident;
 
         public FourthShift(float seconds) { Remaining = seconds; }
@@ -50,8 +51,7 @@ namespace NightCafe
         public void CollectExtinguisher() { if (Stage == HuntStage.FirstChase) HasExtinguisher = true; }
         public bool Spray(bool inRangeAndFacing)
         {
-            if (!Chasing || !HasExtinguisher || Charges == 0 || !inRangeAndFacing) return false;
-            if (Stage == HuntStage.ThirdChase) return false;
+            if (!CanSpray || !inRangeAndFacing) return false;
             Charges--;
             Stage = Stage == HuntStage.FirstChase ? HuntStage.ReadNotes : HuntStage.InstallTrap;
             return true;

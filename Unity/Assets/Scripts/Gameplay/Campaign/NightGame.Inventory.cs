@@ -24,16 +24,26 @@ namespace NightCafe
         private float beforeInventoryTimeScale, inventoryOpenedAt;
         private bool beforeInventoryAudioPause;
         private bool InventoryOpen { get; set; }
+        private bool returnToInventory;
 
         internal InventoryItem InventoryItemAt(int index) => inventory[index];
+        internal bool CanCombineInventoryItems(int source, int destination) =>
+            Day == 2 && laterShift.Water == WaterState.Hot &&
+            (inventory[source], inventory[destination]) is (InventoryItem.WaterCup, InventoryItem.Cloth)
+                or (InventoryItem.Cloth, InventoryItem.WaterCup);
 
         private bool HandleInventoryInput()
         {
             var keys = Keyboard.current;
             if (InventoryOpen)
             {
-                if (keys != null && (keys.tabKey.wasPressedThisFrame || keys.escapeKey.wasPressedThisFrame))
-                    CloseInventory();
+                if (keys == null) return true;
+                if (keys.tabKey.wasPressedThisFrame) CloseInventory();
+                else if (keys.escapeKey.wasPressedThisFrame)
+                {
+                    if (!view.inventory.CancelSelection()) CloseInventory();
+                }
+                else view.inventory.HandleInput(keys);
                 return true;
             }
 
@@ -41,6 +51,12 @@ namespace NightCafe
                 Phase == ShiftPhase.Failed || Phase == ShiftPhase.Complete || overlay == Overlay.Pause)
                 return false;
 
+            OpenInventory();
+            return true;
+        }
+
+        private void OpenInventory()
+        {
             beforeInventoryTimeScale = Time.timeScale;
             beforeInventoryAudioPause = AudioListener.pause;
             inventoryOpenedAt = Time.unscaledTime;
@@ -49,7 +65,6 @@ namespace NightCafe
             InventoryOpen = true;
             view.inventory.SetOpen(true);
             RefreshInventory();
-            return true;
         }
 
         private void CloseInventory()
@@ -67,16 +82,21 @@ namespace NightCafe
         {
             if (!InventoryOpen || source == destination || inventory[source] == InventoryItem.None) return;
             var from = inventory[source];
-            var to = inventory[destination];
-            bool wetClothPair = (from, to) is (InventoryItem.WaterCup, InventoryItem.Cloth)
-                or (InventoryItem.Cloth, InventoryItem.WaterCup);
-            if (Day == 2 && wetClothPair && laterShift.TryMakeWetCloth())
+            if (CanCombineInventoryItems(source, destination) && laterShift.TryMakeWetCloth())
             {
                 inventory[source] = InventoryItem.None;
                 inventory[destination] = InventoryItem.WetCloth;
-                Toast("젖은 행주를 만들었다. 우클릭해서 손에 들자.");
+                Toast("젖은 행주를 만들었다. 인벤토리에서 장착하자.");
             }
-            else (inventory[destination], inventory[source]) = (from, to);
+            else
+            {
+                if (inventory[destination] == InventoryItem.None) inventory[source] = InventoryItem.None;
+                else if (source < destination)
+                    System.Array.Copy(inventory, source + 1, inventory, source, destination - source);
+                else
+                    System.Array.Copy(inventory, destination, inventory, destination + 1, source - destination);
+                inventory[destination] = from;
+            }
             view.inventory.Refresh();
         }
 
@@ -151,7 +171,7 @@ namespace NightCafe
             UpdateSight();
         }
 
-        private static InventoryItemKind ItemKind(InventoryItem item) => item switch
+        internal static InventoryItemKind ItemKind(InventoryItem item) => item switch
         {
             InventoryItem.Flashlight => InventoryItemKind.Equipment,
             InventoryItem.Recipe or InventoryItem.RuleBook or InventoryItem.Roster or InventoryItem.Accident or
@@ -249,6 +269,7 @@ namespace NightCafe
             if (item == InventoryItem.RuleBook) OpenRules();
             else if (item == InventoryItem.Recipe) OpenRecipe();
             else ReadEvidence(item);
+            returnToInventory = true;
         }
     }
 }

@@ -26,7 +26,7 @@ namespace NightCafe
                         Read("자신과 같은 얼굴", $"왼손은 붕대로 감겨 있다. 근무복에는 오래된 번호가 붙어 있다.\n\n직원번호  {tuning.victimNumber}\n\n쓰레기통에서 찾은 근무표와 대조해야 한다.");
                     }
                     else if (Fifth.SelectedBadge < 0) Toast("창고에서 번호와 일치하는 직원 이름 명찰을 찾아오자.");
-                    else if (HeldItem != InventoryItem.Badge) Toast("Tab으로 인벤토리를 열고 명찰을 우클릭해 손에 들자.");
+                    else if (HeldItem != InventoryItem.Badge) Toast("Tab 인벤토리에서 명찰을 선택하고 E로 장착하자.");
                     else
                     {
                         bool correct = Fifth.GiveBadge(); RefreshCracks();
@@ -156,7 +156,7 @@ namespace NightCafe
         {
             if (Fifth.Stage == FinaleStage.Blackout)
             {
-                Numeric("카메라 복구 암호", "꺼진 네 곳에서 찾은 숫자를 근무 서열 순으로 입력한다.\n손님 → 사장님 → 카운터 알바생 → 창고 알바생", value =>
+                Numeric("카메라 복구 암호", "꺼진 네 곳에서 찾은 숫자를 근무 서열 순으로 입력한다.\n손님 → 사장님 → 카운터 알바생 → 창고 알바생", 4, value =>
                 {
                     bool success = Fifth.RestoreCameras(value);
                     Toast(success ? "카메라가 돌아왔다. 감시실로 복귀하자." : "암호가 맞지 않거나 네 곳의 숫자를 아직 찾지 못했다. 이 입력은 균열에 누적되지 않는다.");
@@ -183,7 +183,7 @@ namespace NightCafe
         {
             if (!Fifth.ControlUnlocked)
             {
-                Numeric("냉장 설비 제어함", "촉수 표면의 전선 피복과 잠금장치 번호를 대조한다.", value =>
+                Numeric("냉장 설비 제어함", "촉수 표면의 전선 피복과 잠금장치 번호를 대조한다.", 4, value =>
                 {
                     bool correct = Fifth.UnlockControl(value); RefreshCracks(); Toast(correct ? "제어함이 열렸다. 안쪽 도면을 확인할 수 있다." : "잠금장치가 열리지 않는다.");
                 }); return;
@@ -212,7 +212,7 @@ namespace NightCafe
             {
                 if (choice == 4) { Read("원본 영상과 수리 요청", RepairText() + "\n\n머신 전원은 사고 전에 꺼졌다. 손상된 냉장 설비의 자동 운전 직후 불꽃이 튀었다."); return; }
                 recordCause = choice;
-                Numeric("사고 기록 정정 · 잔류 인원", "사고 당시 건물 안에 남은 사람 수를 숫자로 입력한다.\n현재 주인공이 아닌 사고 당일 직원 근무표를 확인한다.", value =>
+                Numeric("사고 기록 정정 · 잔류 인원", "사고 당시 건물 안에 남은 사람 수를 숫자로 입력한다.\n현재 주인공이 아닌 사고 당일 직원 근무표를 확인한다.", 1, value =>
                 {
                     recordPeople = value;
                     Choices("사고 기록 정정 · 퇴실 확인", "영상에서 A가 건물을 빠져나간 장면이 있는지 확인한다.",

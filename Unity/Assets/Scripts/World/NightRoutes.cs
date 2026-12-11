@@ -39,8 +39,10 @@ namespace NightCafe
 
         public void Activate(CafeWorld world,int day)
         {
-            upper=new DetourPuzzle((day-1)%DetourPuzzle.LayoutCount);
-            lower=new DetourPuzzle((day+1)%DetourPuzzle.LayoutCount);
+            int upperLayout = UnityEngine.Random.Range(0, DetourPuzzle.LayoutCount);
+            int lowerLayout = (upperLayout + UnityEngine.Random.Range(1, DetourPuzzle.LayoutCount)) % DetourPuzzle.LayoutCount;
+            upper = CreatePuzzle(upperLayout);
+            lower = CreatePuzzle(lowerLayout);
             Puzzle=upper; hazards=day>=3;
             routeObjects.SetActive(true);
             foreach (var arm in tentacles) arm.gameObject.SetActive(hazards);
@@ -48,6 +50,8 @@ namespace NightCafe
             pursuer.gameObject.SetActive(false);
             world.Interactables.AddRange(entrances);
         }
+        private static DetourPuzzle CreatePuzzle(int layout) =>
+            new DetourPuzzle(layout, UnityEngine.Random.value < .5f, UnityEngine.Random.value < .5f);
         public bool IsDetourDoor(CafeInteractable item) => portals.Any(p=>p.item==item && p.puzzle && !p.item.isOpen);
         public void PreparePuzzle(CafeInteractable item)
         {

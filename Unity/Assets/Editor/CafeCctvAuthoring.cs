@@ -3,13 +3,7 @@ using UnityEngine;
 
 internal static class CafeCctvAuthoring
 {
-    // Schematic of the plan's connections. The nodes keep the plan's room proportions.
-    private static readonly Vector2[] Positions =
-    {
-        new(399, 334), new(399, 64), new(154, 64), new(154, 334),
-        new(51, 199), new(154, 199), new(516, 199), new(282, 153),
-        new(282, 245), new(282, 64), new(282, 334)
-    };
+    internal const string Controls = "방향키  카메라 전환     ·     Esc  닫기";
 
     public static void Build(Transform body, NightGameView view)
     {
@@ -31,8 +25,8 @@ internal static class CafeCctvAuthoring
             Vector2 roomSize = CafeWorld.Sizes[room - 8];
             float width = Mathf.Clamp(roomSize.x * 6, 94, 124);
             float height = 56 + (roomSize.y - 6) * 1.8f;
-            Vector2 pos = Positions[i];
-            string title = $"{i + 1:00}\n{CafeWorld.RoomNames[room - 8]}";
+            Vector2 pos = CafeWorld.CameraMapPositions[i];
+            string title = CafeWorld.RoomNames[room - 8];
             var button = CafeUiAuthoring.Button(map, title, pos.x - width / 2, pos.y - height / 2, width, height, null);
             button.name = $"Map Camera {i + 1:00}";
             var label = button.GetComponentInChildren<UnityEngine.UI.Text>();
@@ -43,7 +37,7 @@ internal static class CafeCctvAuthoring
             view.cameraButtons[i] = button;
         }
 
-        CafeUiAuthoring.Label(body, "지도 클릭 또는 WASD로 카메라 선택", 1168, 501, 568, 32, 20, CafeUi.Muted);
+        CafeUiAuthoring.Label(body, Controls, 1168, 501, 568, 32, 20, CafeUi.Muted);
         var note = FlatPanel(body, "Desk Post-it", 1170, 554, 538, 265, new Color32(227, 205, 144, 255));
         note.rectTransform.localRotation = Quaternion.Euler(0, 0, -1.6f);
         FlatPanel(note.transform, "Tape", 194, -8, 150, 16, new Color32(240, 230, 187, 220));
@@ -51,7 +45,6 @@ internal static class CafeCctvAuthoring
         CafeUiAuthoring.Label(note.transform, NightGame.DeskNote, 25, 62, 490, 180, 20, CafeUi.Ink);
 
         CafeUiAuthoring.Label(body, "감시실 단말기  /  외부에서는 열람할 수 없습니다.", 40, 755, 1090, 52, 22, CafeUi.Muted);
-        CafeUiAuthoring.Button(body, "단말기 닫기  [Space / Esc]", 1168, 872, 570, 62, null);
     }
 
     private static UnityEngine.UI.Image FlatPanel(Transform parent, string name, float x, float y, float width, float height, Color color)
@@ -69,8 +62,8 @@ internal static class CafeCctvAuthoring
             var link = portals[i];
             int first = CafeWorld.CameraChannel(link.item.gameObject.layer);
             int second = CafeWorld.CameraChannel(link.paired.gameObject.layer);
-            Vector2 start = Positions[first];
-            Vector2 end = Positions[second];
+            Vector2 start = CafeWorld.CameraMapPositions[first];
+            Vector2 end = CafeWorld.CameraMapPositions[second];
             Vector2 delta = end - start;
             var line = CafeUiAuthoring.Panel(map, "Passage Link", start.x, start.y, delta.magnitude, 2,
                 link.puzzle ? new Color32(173, 151, 111, 255) : new Color32(120, 145, 166, 255));

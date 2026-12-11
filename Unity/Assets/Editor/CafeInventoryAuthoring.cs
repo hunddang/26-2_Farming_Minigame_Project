@@ -1,5 +1,4 @@
 using System;
-using System.Linq;
 using NightCafe;
 using UnityEngine;
 
@@ -37,13 +36,7 @@ internal static class CafeInventoryAuthoring
         for (int index = 0; index < inventory.cells.Length; index++)
             inventory.cells[index] = Slot(grid, $"Slot {index + 1}", CellSize, true);
 
-        CafeUiAuthoring.Label(panel.transform, "우클릭 장착·문서 읽기   ·   좌클릭 드래그 이동",
-            24, 369, 576, 28, 17, CafeUi.Muted, TextAnchor.MiddleCenter);
-
-        inventory.dragIcon = CafeUiAuthoring.Panel(shade.transform, "Drag Icon", 0, 0, 68, 68, Color.white);
-        inventory.dragIcon.rectTransform.pivot = Vector2.one * .5f;
-        inventory.dragIcon.preserveAspect = true;
-        inventory.dragIcon.enabled = false;
+        ConfigureKeyboard(inventory);
         inventory.icons = new Sprite[Enum.GetValues(typeof(InventoryItem)).Length];
         void Icon(InventoryItem item, string asset) => inventory.icons[(int)item] = CafeSceneAuthoring.Sprite(asset);
         Icon(InventoryItem.Milk, "milk"); Icon(InventoryItem.Chocolate, "chocolate"); Icon(InventoryItem.Almond, "almond");
@@ -74,14 +67,29 @@ internal static class CafeInventoryAuthoring
 
         Array.Resize(ref inventory.icons, Enum.GetValues(typeof(InventoryItem)).Length);
         inventory.icons[(int)InventoryItem.Flashlight] = CafeSceneAuthoring.Sprite("flashlight-item");
+    }
+
+    internal static void ConfigureKeyboard(InventoryView inventory)
+    {
         var panel = (RectTransform)inventory.transform.Find("Inventory Panel");
-        panel.sizeDelta = new Vector2(panel.sizeDelta.x, 432);
-        var help = panel.GetComponentsInChildren<UnityEngine.UI.Text>(true)
-            .Single(text => text.text.StartsWith("우클릭 "));
-        help.name = "Inventory Controls";
-        help.text = "우클릭 장착·문서 읽기 · 손/장비 칸 우클릭 해제\n좌클릭 드래그 이동·조합 · Esc 문서 닫기";
-        help.rectTransform.anchoredPosition = new Vector2(24, -361);
-        help.rectTransform.sizeDelta = new Vector2(576, 52);
+        panel.sizeDelta = new Vector2(panel.sizeDelta.x, 418);
+        var oldHelp = panel.Find("Inventory Controls");
+        if (oldHelp != null) UnityEngine.Object.DestroyImmediate(oldHelp.gameObject);
+        var oldDragIcon = inventory.transform.Find("Drag Icon");
+        if (oldDragIcon != null) UnityEngine.Object.DestroyImmediate(oldDragIcon.gameObject);
+        inventory.controls = CafeUiAuthoring.Label(panel, "방향키 선택 · E 메뉴 · ↓ 손/장비 칸",
+            24, 362, 576, 38, 19, CafeUi.Muted, TextAnchor.MiddleCenter);
+        inventory.controls.name = "Inventory Controls";
+        var popup = CafeUiAuthoring.Panel(panel, "Item Actions", 640, 82, 250, 186, CafeUi.Ink);
+        CafeUiAuthoring.Label(popup.transform, "아이템 조작", 20, 14, 210, 32, 22, CafeUi.Amber);
+        inventory.actionPopup = popup.gameObject;
+        inventory.actionLabels = new[]
+        {
+            CafeUiAuthoring.Label(popup.transform, "장착", 20, 52, 210, 39, 24),
+            CafeUiAuthoring.Label(popup.transform, "이동", 20, 92, 210, 39, 24)
+        };
+        CafeUiAuthoring.Label(popup.transform, "E 확인 · Esc 뒤로", 20, 144, 210, 28, 18, CafeUi.Muted);
+        popup.gameObject.SetActive(false);
     }
 
     private static void PositionHudSlot(InventoryCell cell, float x, string title)
@@ -96,10 +104,13 @@ internal static class CafeInventoryAuthoring
     private static InventoryCell Slot(Transform parent, string name, float size, bool interactive)
     {
         var frame = CafeUiAuthoring.Panel(parent, name, 0, 0, size, size, CafeUi.Muted);
-        frame.raycastTarget = interactive;
         var cell = frame.gameObject.AddComponent<InventoryCell>();
         cell.frame = frame;
-        CafeUiAuthoring.Panel(frame.transform, "Interior", 2, 2, size - 4, size - 4, new Color32(24, 26, 42, 255));
+        cell.interior = CafeUiAuthoring.Panel(frame.transform, "Interior", 0, 0, size, size, new Color32(24, 26, 42, 255)).rectTransform;
+        Stretch(cell.interior);
+        var inset = Vector2.one * InventoryCell.RestingBorderWidth;
+        cell.interior.offsetMin = inset;
+        cell.interior.offsetMax = -inset;
         cell.icon = CafeUiAuthoring.Panel(frame.transform, "Item Icon", size * .2f, 11, size * .6f, size - 42, Color.white);
         cell.icon.preserveAspect = true;
         cell.icon.enabled = false;

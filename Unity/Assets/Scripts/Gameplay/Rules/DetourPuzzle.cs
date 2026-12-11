@@ -11,43 +11,49 @@ namespace NightCafe
         // # wall, . disposal point, $ bag, @ worker. Every layout has a solution.
         private static readonly string[][] Layouts =
         {
-            new[] { "######", "# .  #", "# $  #", "# @  #", "#    #", "######" },
-            new[] { "######", "#   .#", "#  $ #", "#  @ #", "#    #", "######" },
-            new[] { "######", "# . .#", "# $ $#", "#    #", "# @  #", "######" },
-            new[] { "######", "# .  #", "# $  #", "#  # #", "# @  #", "######" },
-            new[] { "######", "#.  .#", "# $ $#", "#    #", "#  @ #", "######" }
+            new[] { "########", "#@     #", "#    $ #", "#    . #", "# $##  #", "#. #.$ #", "########" },
+            new[] { "########", "# $ .# #", "#. .  ##", "#     ##", "# $  $ #", "#  @   #", "########" },
+            new[] { "########", "#    ###", "#$#.   #", "#. ##$ #", "#   $@ #", "#   .  #", "########" },
+            new[] { "########", "#   # @#", "#   $$##", "# $..  #", "# #    #", "# ##.  #", "########" },
+            new[] { "########", "#  @   #", "##  .$.#", "# $ .  #", "#   #$ #", "##  #  #", "########" },
+            new[] { "########", "#  $ ..#", "# $  #.#", "#.  # $#", "#    $@#", "#   # ##", "########" },
+            new[] { "########", "#      #", "#. #  .#", "# $$   #", "#$    ##", "#@$..# #", "########" },
+            new[] { "########", "#. . $ #", "###$   #", "#    # #", "#  . $ #", "# $ .@ #", "########" }
         };
 
-        public const int LayoutCount = 5;
+        public const int Width = 8, Height = 7;
+        public static int LayoutCount => Layouts.Length;
         private readonly HashSet<Vector2Int> walls = new HashSet<Vector2Int>();
         private readonly HashSet<Vector2Int> goals = new HashSet<Vector2Int>();
         private readonly HashSet<Vector2Int> bags = new HashSet<Vector2Int>();
-        private readonly int layout;
+        private readonly HashSet<Vector2Int> initialBags = new HashSet<Vector2Int>();
+        private readonly Vector2Int start;
         private Vector2Int worker;
         public bool Solved => goals.SetEquals(bags);
 
-        public DetourPuzzle(int index)
+        public DetourPuzzle(int index, bool mirrorX = false, bool mirrorY = false)
         {
-            layout = index;
+            var rows = Layouts[index];
+            for (int y = 0; y < rows.Length; y++)
+            for (int x = 0; x < rows[y].Length; x++)
+            {
+                var cell = new Vector2Int(mirrorX ? Width - 1 - x : x, mirrorY ? Height - 1 - y : y);
+                switch (rows[y][x])
+                {
+                    case '#': walls.Add(cell); break;
+                    case '.': goals.Add(cell); break;
+                    case '$': initialBags.Add(cell); break;
+                    case '@': start = cell; break;
+                }
+            }
             Reset();
         }
 
         public void Reset()
         {
             bags.Clear();
-            var rows = Layouts[layout];
-            for (int y = 0; y < rows.Length; y++)
-            for (int x = 0; x < rows[y].Length; x++)
-            {
-                var cell = new Vector2Int(x, y);
-                switch (rows[y][x])
-                {
-                    case '#': walls.Add(cell); break;
-                    case '.': goals.Add(cell); break;
-                    case '$': bags.Add(cell); break;
-                    case '@': worker = cell; break;
-                }
-            }
+            bags.UnionWith(initialBags);
+            worker = start;
         }
 
         public void Move(Vector2Int direction)

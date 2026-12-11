@@ -14,7 +14,6 @@ namespace NightCafe
 
         [Header("Authored overlays (inactive until opened)")]
         public GameObject rules, reading, cctv, pause, failure, complete;
-        public Button[] closeButtons;
         public Text readingTitle, readingBody, completeBody;
         public Text feedTitle;
         public RawImage feedImage;
@@ -23,12 +22,6 @@ namespace NightCafe
         public void Bind(NightGame game)
         {
             inventory.Bind(game);
-            foreach (var button in closeButtons) button.onClick.AddListener(game.CloseOverlay);
-            for (int i = 0; i < cameraButtons.Length; i++)
-            {
-                int camera = i;
-                cameraButtons[i].onClick.AddListener(() => game.SelectCamera(camera));
-            }
             pauseButtons[0].onClick.AddListener(game.CloseOverlay);
             pauseButtons[1].onClick.AddListener(game.ReturnToLobby);
             pauseButtons[2].onClick.AddListener(NightGame.Quit);

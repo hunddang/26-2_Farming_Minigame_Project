@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace NightCafe
 {
@@ -10,6 +11,15 @@ namespace NightCafe
         public static readonly Color Amber = new Color32(225, 177, 159, 255);
         public static readonly Color Green = new Color32(150, 204, 222, 255);
         public static readonly Color Red = new Color32(237, 116, 123, 255);
+
+        internal static Vector2Int Arrow(Keyboard keys)
+        {
+            if (keys.upArrowKey.wasPressedThisFrame) return Vector2Int.up;
+            if (keys.downArrowKey.wasPressedThisFrame) return Vector2Int.down;
+            if (keys.leftArrowKey.wasPressedThisFrame) return Vector2Int.left;
+            if (keys.rightArrowKey.wasPressedThisFrame) return Vector2Int.right;
+            return Vector2Int.zero;
+        }
         private static Font font;
         public static Font Font
         {
