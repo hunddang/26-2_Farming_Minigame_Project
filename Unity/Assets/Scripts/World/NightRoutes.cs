@@ -27,6 +27,8 @@ namespace NightCafe
         public Transform pursuer;
         public Transform[] tentacles;
         public SpriteRenderer[] tentacleWarnings;
+        public SpriteRenderer lowerHatch;
+        public Sprite openHatch;
         public DetourPuzzle Puzzle { get; private set; }
         public int TentacleHits { get; private set; }
         public int LastSafeRoom { get; private set; } = 9;
@@ -63,6 +65,7 @@ namespace NightCafe
             int room = DetourRoom(portals[activeGate.taskIndex]);
             foreach (var link in portals)
                 if (link.puzzle && DetourRoom(link) == room) link.item.SetDoor(true);
+            if (room == 18 && lowerHatch != null) lowerHatch.sprite = openHatch;
         }
         private static int DetourRoom(Portal portal)
             => portal.item.gameObject.layer is 17 or 18 ? portal.item.gameObject.layer : portal.paired.gameObject.layer;

@@ -85,6 +85,8 @@ public static class CafeSceneAuthoring
         CafeInventoryAuthoring.ConfigurePlayViewport(game);
         NightCafeSceneLayout.ApplyLook(game.gameObject.scene.GetRootGameObjects());
         CafeMapArt.ApplyRoutes(UnityEngine.Object.FindFirstObjectByType<NightRoutes>());
+        SuppliedArtAuthoring.Apply(game);
+        CafeStorageAuthoring.Apply(game);
         EditorSceneManager.SaveScene(scene, "Assets/Scenes/InGame.unity");
         EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene("Assets/Scenes/Lobby.unity", true), new EditorBuildSettingsScene("Assets/Scenes/InGame.unity", true) };
         AssetDatabase.SaveAssets();
@@ -320,8 +322,8 @@ public static class CafeSceneAuthoring
             CafeUiAuthoring.Label(root, "카메라로 관찰하고, 현장에서 답을 찾으세요.\n야간 근무 첫날 — 다섯 밤의 야간 근무", 87, 542, 650, 96, 23, CafeUi.Muted);
             start.buttons = new[] {
                 CafeUiAuthoring.Button(root, "01     근무 시작", 87, 694, 590, 82, null),
-                CafeUiAuthoring.Button(root, "02     조작 안내", 87, 796, 590, 70, null),
-                CafeUiAuthoring.Button(root, "03     게임 종료", 87, 884, 590, 70, null) };
+                CafeUiAuthoring.Button(root, "03     조작 안내", 87, 796, 590, 70, null),
+                CafeUiAuthoring.Button(root, "04     게임 종료", 87, 884, 590, 70, null) };
             CafeUiAuthoring.Label(root, StartControls, 87, 1002, 650, 40, 19, CafeUi.Muted);
             CafeUiAuthoring.Label(root, "CCTV NETWORK", 860, 104, 880, 46, 24, CafeUi.Green);
             CafeUiAuthoring.Label(root, "●  야간 모니터링", 1420, 104, 400, 46, 24, CafeUi.Amber, TextAnchor.UpperRight);
@@ -340,9 +342,61 @@ public static class CafeSceneAuthoring
             start.helpPanel.SetActive(false);
             StyleUi(root);
             NightCafeSceneLayout.OrganizeTitle(start);
+            ConfigureContinueButton(start);
             NightCafeSceneLayout.ApplyLook(new[] { root.gameObject });
             start.buttons[0].GetComponent<CafeButtonStyle>().Select(true);
             SavePrefab(root.gameObject, "StartScreen");
+    }
+
+    public static void InstallContinueMenu()
+    {
+        const string path = Prefabs + "StartScreen.prefab";
+        var root = PrefabUtility.LoadPrefabContents(path);
+        try
+        {
+            ConfigureContinueButton(root.GetComponent<StartScreen>());
+            PrefabUtility.SaveAsPrefabAsset(root, path);
+        }
+        finally { PrefabUtility.UnloadPrefabContents(root); }
+        AssetDatabase.SaveAssets();
+        NightCafeBuild.ValidateRules();
+        NightCafeBuild.BuildWindows();
+    }
+
+    private static void ConfigureContinueButton(StartScreen start)
+    {
+        var navigation = start.transform.Find("Navigation");
+        var button = navigation.Find("Continue")?.GetComponent<Button>();
+        if (button == null)
+        {
+            button = CafeUiAuthoring.Button(navigation, "02     이어하기", 87, 745, 590, 62, null);
+            button.name = "Continue";
+            var style = button.gameObject.AddComponent<CafeButtonStyle>();
+            style.idleSprite = Sprite("button");
+            style.selectedSprite = Sprite("button-selected");
+            style.Select(false);
+            button.GetComponent<Image>().type = Image.Type.Sliced;
+            var colors = button.colors;
+            colors.disabledColor = new Color(.58f, .58f, .58f, .65f);
+            button.colors = colors;
+        }
+
+        // Use four equal rows to leave the title, controls and background in place.
+        var ordered = new[] { start.buttons[0], button, start.buttons[1], start.buttons[2] };
+        string[] labels = { "01     근무 시작", "02     이어하기", "03     조작 안내", "04     게임 종료" };
+        for (int i = 0; i < ordered.Length; i++)
+        {
+            var menuButton = ordered[i];
+            var rect = (RectTransform)menuButton.transform;
+            rect.anchoredPosition = new Vector2(87, -673 - i * 72);
+            rect.sizeDelta = new Vector2(590, 62);
+            var label = menuButton.GetComponentInChildren<Text>();
+            label.rectTransform.sizeDelta = new Vector2(554, 62);
+            label.text = labels[i];
+        }
+        var serialized = new SerializedObject(start);
+        serialized.FindProperty("continueButton").objectReferenceValue = button;
+        serialized.ApplyModifiedPropertiesWithoutUndo();
     }
 
     private static NightGameView BuildHud()

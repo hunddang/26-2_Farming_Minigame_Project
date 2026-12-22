@@ -1,0 +1,611 @@
+{
+  "room_id": 7,
+  "display_name": "07 외부",
+  "grid_size_tiles": [
+    18,
+    12
+  ],
+  "tile_px": [
+    32,
+    32
+  ],
+  "floor_origin_px": [
+    16,
+    64
+  ],
+  "canvas_px": [
+    608,
+    464
+  ],
+  "doors": [
+    {
+      "code": "A",
+      "name": "카운터 문",
+      "type": "문",
+      "foot": "(0, 2)–(0, 3)",
+      "access": null,
+      "day": "공통",
+      "note": "출입 / 05 카운터 C",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        0,
+        2,
+        0,
+        3
+      ],
+      "access_tiles": [],
+      "facing": "west",
+      "tiles": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "target_room": 5,
+      "target_code": "C"
+    },
+    {
+      "code": "B",
+      "name": "홀 문",
+      "type": "문",
+      "foot": "(0, 8)–(0, 9)",
+      "access": null,
+      "day": "공통",
+      "note": "출입 / 06 홀 C",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        0,
+        8,
+        0,
+        9
+      ],
+      "access_tiles": [],
+      "facing": "west",
+      "tiles": [
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ]
+      ],
+      "target_room": 6,
+      "target_code": "C"
+    },
+    {
+      "code": "C",
+      "name": "최종 탈출 판정",
+      "type": "문",
+      "foot": "(17, 5)–(17, 6)",
+      "access": null,
+      "day": "공통",
+      "note": "출입 / 종료 이벤트",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        17,
+        5,
+        17,
+        6
+      ],
+      "access_tiles": [],
+      "facing": "east",
+      "tiles": [
+        [
+          17,
+          5
+        ],
+        [
+          17,
+          6
+        ]
+      ],
+      "target_room": null,
+      "target_code": null
+    }
+  ],
+  "placements": [
+    {
+      "code": "F1",
+      "name": "카페 외벽",
+      "type": "가구",
+      "foot": "(1, 0)–(2, 0)",
+      "access": null,
+      "day": "공통",
+      "note": "이동을 막는 구조물",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        1,
+        0,
+        2,
+        0
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "room"
+      ],
+      "built_into_background": true
+    },
+    {
+      "code": "F2",
+      "name": "외벽·창문",
+      "type": "가구",
+      "foot": "(1, 4)–(2, 6)",
+      "access": null,
+      "day": "공통",
+      "note": "이동을 막는 구조물",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        1,
+        4,
+        2,
+        6
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "room"
+      ],
+      "built_into_background": true
+    },
+    {
+      "code": "F3",
+      "name": "주차 차량 1",
+      "type": "가구",
+      "foot": "(5, 1)–(8, 2)",
+      "access": null,
+      "day": "공통",
+      "note": "이동을 막는 구조물",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        5,
+        1,
+        8,
+        2
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "parked-car-1"
+      ]
+    },
+    {
+      "code": "F4",
+      "name": "주차 차량 2",
+      "type": "가구",
+      "foot": "(11, 1)–(14, 2)",
+      "access": null,
+      "day": "공통",
+      "note": "이동을 막는 구조물",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        11,
+        1,
+        14,
+        2
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "parked-car-2"
+      ]
+    },
+    {
+      "code": "F5",
+      "name": "화단 1",
+      "type": "가구",
+      "foot": "(5, 9)–(7, 10)",
+      "access": null,
+      "day": "공통",
+      "note": "이동을 막는 구조물",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        5,
+        9,
+        7,
+        10
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "flowerbed-1"
+      ]
+    },
+    {
+      "code": "F6",
+      "name": "화단 2",
+      "type": "가구",
+      "foot": "(11, 9)–(13, 10)",
+      "access": null,
+      "day": "공통",
+      "note": "이동을 막는 구조물",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        11,
+        9,
+        13,
+        10
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "flowerbed-2"
+      ]
+    },
+    {
+      "code": "E1",
+      "name": "배기구 외부 면",
+      "type": "벽",
+      "foot": "(1, 6)–(2, 6)",
+      "access": null,
+      "day": "5",
+      "note": "외벽 확인용. 실제 장애물 제거는 실내 점검구에서 수행",
+      "basis": "문서 요구 / 좌표 제안",
+      "source": "D5",
+      "occupied": [
+        1,
+        6,
+        2,
+        6
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "external-vent-face"
+      ]
+    },
+    {
+      "code": "E2",
+      "name": "영혼 통과 지점",
+      "type": "칸",
+      "foot": "(1, 8)",
+      "access": null,
+      "day": "5",
+      "note": "홀 문 턱을 영혼이 먼저 통과하는지 확인",
+      "basis": "문서 요구 / 좌표 제안",
+      "source": "D5",
+      "occupied": [
+        1,
+        8,
+        1,
+        8
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": false,
+      "asset_ids": [
+        "doorway-spirit"
+      ]
+    },
+    {
+      "code": "E3",
+      "name": "실제 외부 탈출 경로",
+      "type": "칸",
+      "foot": "(16, 5)",
+      "access": null,
+      "day": "5",
+      "note": "퇴실 확인 후 주인공의 최종 탈출",
+      "basis": "문서 요구 / 좌표 제안",
+      "source": "D5",
+      "occupied": [
+        16,
+        5,
+        16,
+        5
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": false,
+      "asset_ids": []
+    }
+  ],
+  "blocked_tiles": [
+    [
+      1,
+      0
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      6,
+      1
+    ],
+    [
+      7,
+      1
+    ],
+    [
+      8,
+      1
+    ],
+    [
+      11,
+      1
+    ],
+    [
+      12,
+      1
+    ],
+    [
+      13,
+      1
+    ],
+    [
+      14,
+      1
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      6,
+      2
+    ],
+    [
+      7,
+      2
+    ],
+    [
+      8,
+      2
+    ],
+    [
+      11,
+      2
+    ],
+    [
+      12,
+      2
+    ],
+    [
+      13,
+      2
+    ],
+    [
+      14,
+      2
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      1,
+      5
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      5,
+      9
+    ],
+    [
+      6,
+      9
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      11,
+      9
+    ],
+    [
+      12,
+      9
+    ],
+    [
+      13,
+      9
+    ],
+    [
+      5,
+      10
+    ],
+    [
+      6,
+      10
+    ],
+    [
+      7,
+      10
+    ],
+    [
+      11,
+      10
+    ],
+    [
+      12,
+      10
+    ],
+    [
+      13,
+      10
+    ]
+  ],
+  "validation": {
+    "reachable_tile_count": 180,
+    "walkable_tile_count": 180,
+    "all_doors_and_interaction_access_reachable": true,
+    "assumption": "Grid reachability with no active hazards and open doors."
+  },
+  "preview_order_back_to_front": [
+    "room",
+    "contact-shadows",
+    "parked-car-1",
+    "parked-car-2",
+    "flowerbed-1",
+    "flowerbed-2",
+    "external-vent-face"
+  ],
+  "layers": [
+    {
+      "id": "parked-car-1",
+      "kind": "furniture",
+      "source_code": "F3",
+      "file": "furniture/parked-car-1.png",
+      "top_left_px": [
+        182,
+        101
+      ],
+      "size_px": [
+        116,
+        57
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "sort_y_px": 158
+    },
+    {
+      "id": "parked-car-2",
+      "kind": "furniture",
+      "source_code": "F4",
+      "file": "furniture/parked-car-2.png",
+      "top_left_px": [
+        374,
+        101
+      ],
+      "size_px": [
+        116,
+        57
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "sort_y_px": 158
+    },
+    {
+      "id": "flowerbed-1",
+      "kind": "furniture",
+      "source_code": "F5",
+      "file": "furniture/flowerbed-1.png",
+      "top_left_px": [
+        181,
+        358
+      ],
+      "size_px": [
+        86,
+        52
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "sort_y_px": 410
+    },
+    {
+      "id": "flowerbed-2",
+      "kind": "furniture",
+      "source_code": "F6",
+      "file": "furniture/flowerbed-2.png",
+      "top_left_px": [
+        373,
+        358
+      ],
+      "size_px": [
+        86,
+        52
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "sort_y_px": 410
+    },
+    {
+      "id": "external-vent-face",
+      "kind": "interactives",
+      "source_code": "E1",
+      "file": "interactives/external-vent-face.png",
+      "top_left_px": [
+        64,
+        259
+      ],
+      "size_px": [
+        32,
+        18
+      ],
+      "visible_default": true,
+      "preview_state": false
+    },
+    {
+      "id": "doorway-spirit",
+      "kind": "effects",
+      "source_code": "E2",
+      "file": "effects/doorway-spirit.png",
+      "top_left_px": [
+        56,
+        294
+      ],
+      "size_px": [
+        21,
+        52
+      ],
+      "visible_default": false,
+      "preview_state": false,
+      "day": 5
+    },
+    {
+      "id": "contact-shadows",
+      "kind": "effects",
+      "source_code": null,
+      "file": "effects/contact-shadows.png",
+      "top_left_px": [
+        178,
+        150
+      ],
+      "size_px": [
+        316,
+        269
+      ],
+      "visible_default": true,
+      "preview_state": false
+    },
+    {
+      "id": "room",
+      "kind": "background",
+      "source_code": null,
+      "file": "background/room.png",
+      "top_left_px": [
+        0,
+        0
+      ],
+      "size_px": [
+        608,
+        464
+      ],
+      "visible_default": true,
+      "preview_state": false
+    }
+  ]
+}

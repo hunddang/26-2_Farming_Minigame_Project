@@ -1,0 +1,494 @@
+{
+  "room_id": 11,
+  "display_name": "11 하부 우회로",
+  "grid_size_tiles": [
+    18,
+    7
+  ],
+  "tile_px": [
+    32,
+    32
+  ],
+  "floor_origin_px": [
+    16,
+    64
+  ],
+  "canvas_px": [
+    608,
+    304
+  ],
+  "doors": [
+    {
+      "code": "A",
+      "name": "숙직실 쪽",
+      "type": "문",
+      "foot": "(0, 1)–(0, 2)",
+      "access": null,
+      "day": "공통",
+      "note": "출입 / 04 숙직실 B",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "access_tiles": [],
+      "facing": "west",
+      "tiles": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "target_room": 4,
+      "target_code": "B"
+    },
+    {
+      "code": "B",
+      "name": "홀 쪽",
+      "type": "문",
+      "foot": "(17, 1)–(17, 2)",
+      "access": null,
+      "day": "공통",
+      "note": "출입 / 06 홀 A",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        17,
+        1,
+        17,
+        2
+      ],
+      "access_tiles": [],
+      "facing": "east",
+      "tiles": [
+        [
+          17,
+          1
+        ],
+        [
+          17,
+          2
+        ]
+      ],
+      "target_room": 6,
+      "target_code": "A"
+    }
+  ],
+  "placements": [
+    {
+      "code": "F1",
+      "name": "설비·차단 벽",
+      "type": "가구",
+      "foot": "(3, 0)–(14, 4)",
+      "access": null,
+      "day": "공통",
+      "note": "이동을 막는 구조물",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        3,
+        0,
+        14,
+        4
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "room"
+      ],
+      "built_into_background": true
+    },
+    {
+      "code": "P",
+      "name": "하부 우회 퍼즐 장치",
+      "type": "퍼즐",
+      "foot": "(1, 0)",
+      "access": "(1, 1)",
+      "day": "공통",
+      "note": "양방향 개방 공유. 구체 퍼즐 미정",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "access_tiles": [
+        [
+          1,
+          1
+        ]
+      ],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "detour-terminal"
+      ]
+    },
+    {
+      "code": "I1",
+      "name": "실내 배기 점검구",
+      "type": "벽",
+      "foot": "(15, 5)",
+      "access": "(15, 6)",
+      "day": "5",
+      "note": "외부 배기구를 막는 물품을 실내에서 제거. 위치 제안",
+      "basis": "문서 요구 / 좌표 제안",
+      "source": "D5",
+      "occupied": [
+        15,
+        5,
+        15,
+        5
+      ],
+      "access_tiles": [
+        [
+          15,
+          6
+        ]
+      ],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "inspection-hatch-closed",
+        "inspection-hatch-open"
+      ]
+    }
+  ],
+  "blocked_tiles": [
+    [
+      1,
+      0
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      6,
+      0
+    ],
+    [
+      7,
+      0
+    ],
+    [
+      8,
+      0
+    ],
+    [
+      9,
+      0
+    ],
+    [
+      10,
+      0
+    ],
+    [
+      11,
+      0
+    ],
+    [
+      12,
+      0
+    ],
+    [
+      13,
+      0
+    ],
+    [
+      14,
+      0
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      6,
+      1
+    ],
+    [
+      7,
+      1
+    ],
+    [
+      8,
+      1
+    ],
+    [
+      9,
+      1
+    ],
+    [
+      10,
+      1
+    ],
+    [
+      11,
+      1
+    ],
+    [
+      12,
+      1
+    ],
+    [
+      13,
+      1
+    ],
+    [
+      14,
+      1
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      6,
+      2
+    ],
+    [
+      7,
+      2
+    ],
+    [
+      8,
+      2
+    ],
+    [
+      9,
+      2
+    ],
+    [
+      10,
+      2
+    ],
+    [
+      11,
+      2
+    ],
+    [
+      12,
+      2
+    ],
+    [
+      13,
+      2
+    ],
+    [
+      14,
+      2
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      5,
+      3
+    ],
+    [
+      6,
+      3
+    ],
+    [
+      7,
+      3
+    ],
+    [
+      8,
+      3
+    ],
+    [
+      9,
+      3
+    ],
+    [
+      10,
+      3
+    ],
+    [
+      11,
+      3
+    ],
+    [
+      12,
+      3
+    ],
+    [
+      13,
+      3
+    ],
+    [
+      14,
+      3
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      5,
+      4
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      7,
+      4
+    ],
+    [
+      8,
+      4
+    ],
+    [
+      9,
+      4
+    ],
+    [
+      10,
+      4
+    ],
+    [
+      11,
+      4
+    ],
+    [
+      12,
+      4
+    ],
+    [
+      13,
+      4
+    ],
+    [
+      14,
+      4
+    ],
+    [
+      15,
+      5
+    ]
+  ],
+  "validation": {
+    "reachable_tile_count": 64,
+    "walkable_tile_count": 64,
+    "all_doors_and_interaction_access_reachable": true,
+    "assumption": "Grid reachability with no active hazards and open doors."
+  },
+  "preview_order_back_to_front": [
+    "room",
+    "detour-terminal",
+    "inspection-hatch-closed"
+  ],
+  "layers": [
+    {
+      "id": "detour-terminal",
+      "kind": "interactives",
+      "source_code": "P",
+      "file": "interactives/detour-terminal.png",
+      "top_left_px": [
+        52,
+        67
+      ],
+      "size_px": [
+        24,
+        25
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "state": "shared_lower_detour"
+    },
+    {
+      "id": "inspection-hatch-closed",
+      "kind": "interactives",
+      "source_code": "I1",
+      "file": "interactives/inspection-hatch-closed.png",
+      "top_left_px": [
+        499,
+        227
+      ],
+      "size_px": [
+        26,
+        25
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "variant_group": "inspection"
+    },
+    {
+      "id": "inspection-hatch-open",
+      "kind": "interactives",
+      "source_code": "I1",
+      "file": "interactives/inspection-hatch-open.png",
+      "top_left_px": [
+        499,
+        227
+      ],
+      "size_px": [
+        26,
+        25
+      ],
+      "visible_default": false,
+      "preview_state": false,
+      "variant_group": "inspection"
+    },
+    {
+      "id": "room",
+      "kind": "background",
+      "source_code": null,
+      "file": "background/room.png",
+      "top_left_px": [
+        0,
+        0
+      ],
+      "size_px": [
+        608,
+        304
+      ],
+      "visible_default": true,
+      "preview_state": false
+    }
+  ]
+}

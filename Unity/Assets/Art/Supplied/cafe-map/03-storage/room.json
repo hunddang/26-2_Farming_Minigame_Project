@@ -1,0 +1,861 @@
+{
+  "room_id": 3,
+  "display_name": "03 창고",
+  "grid_size_tiles": [
+    12,
+    9
+  ],
+  "tile_px": [
+    32,
+    32
+  ],
+  "floor_origin_px": [
+    16,
+    64
+  ],
+  "canvas_px": [
+    416,
+    368
+  ],
+  "doors": [
+    {
+      "code": "A",
+      "name": "로비 문",
+      "type": "문",
+      "foot": "(4, 8)–(5, 8)",
+      "access": null,
+      "day": "공통",
+      "note": "출입 / 02 로비 B",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        4,
+        8,
+        5,
+        8
+      ],
+      "access_tiles": [],
+      "facing": "south",
+      "tiles": [
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          8
+        ]
+      ],
+      "target_room": 2,
+      "target_code": "B"
+    },
+    {
+      "code": "B",
+      "name": "상부 우회로 문",
+      "type": "문",
+      "foot": "(11, 4)–(11, 5)",
+      "access": null,
+      "day": "공통",
+      "note": "출입 / 10 상부 우회로 A",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        11,
+        4,
+        11,
+        5
+      ],
+      "access_tiles": [],
+      "facing": "east",
+      "tiles": [
+        [
+          11,
+          4
+        ],
+        [
+          11,
+          5
+        ]
+      ],
+      "target_room": 10,
+      "target_code": "A"
+    }
+  ],
+  "placements": [
+    {
+      "code": "F1",
+      "name": "선반 A",
+      "type": "가구",
+      "foot": "(1, 1)–(2, 2)",
+      "access": null,
+      "day": "공통",
+      "note": "이동을 막는 구조물",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "shelf-1"
+      ]
+    },
+    {
+      "code": "F2",
+      "name": "선반 B",
+      "type": "가구",
+      "foot": "(5, 1)–(6, 2)",
+      "access": null,
+      "day": "공통",
+      "note": "이동을 막는 구조물",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        5,
+        1,
+        6,
+        2
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "shelf-2"
+      ]
+    },
+    {
+      "code": "F3",
+      "name": "선반 C",
+      "type": "가구",
+      "foot": "(9, 1)–(10, 2)",
+      "access": null,
+      "day": "공통",
+      "note": "이동을 막는 구조물",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        9,
+        1,
+        10,
+        2
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "shelf-3"
+      ]
+    },
+    {
+      "code": "F4",
+      "name": "예비 상자",
+      "type": "가구",
+      "foot": "(1, 6)–(2, 6)",
+      "access": null,
+      "day": "공통",
+      "note": "이동을 막는 구조물",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        1,
+        6,
+        2,
+        6
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "spare-carton"
+      ]
+    },
+    {
+      "code": "F5",
+      "name": "수납장",
+      "type": "가구",
+      "foot": "(7, 6)–(8, 6)",
+      "access": null,
+      "day": "공통",
+      "note": "이동을 막는 구조물",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        7,
+        6,
+        8,
+        6
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "storage-cabinet"
+      ]
+    },
+    {
+      "code": "P",
+      "name": "우회 퍼즐 장치",
+      "type": "퍼즐",
+      "foot": "(11, 6)",
+      "access": "(10, 6)",
+      "day": "공통·3",
+      "note": "쓰레기 밀기 퍼즐 진입점. 상부 통로와 잠금 상태 공유 제안",
+      "basis": "원도면 배치 활용 / 행동·세부 위치 검토",
+      "source": "M·D3",
+      "occupied": [
+        11,
+        6,
+        11,
+        6
+      ],
+      "access_tiles": [
+        [
+          10,
+          6
+        ]
+      ],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "upper-detour-lock"
+      ]
+    },
+    {
+      "code": "I1",
+      "name": "칠판·분필·지우개·마감 점검표",
+      "type": "벽",
+      "foot": "(4, 0)–(7, 0)",
+      "access": "(4, 1)",
+      "day": "3",
+      "note": "분필이 멈추면 기존 문구를 지우고 ‘마감 완료’ 작성",
+      "basis": "문서 요구 / 좌표 제안",
+      "source": "D3",
+      "occupied": [
+        4,
+        0,
+        7,
+        0
+      ],
+      "access_tiles": [
+        [
+          4,
+          1
+        ]
+      ],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "chalk-board",
+        "chalk-stick",
+        "chalk-hovering",
+        "chalk-eraser",
+        "closing-checklist"
+      ]
+    },
+    {
+      "code": "I2",
+      "name": "그물·작살형 고정구",
+      "type": "집기",
+      "foot": "(5, 1)–(6, 2)",
+      "access": "(5, 3)",
+      "day": "4",
+      "note": "장비 2종 획득. B 선반 사용 제안",
+      "basis": "문서 요구 / 좌표 제안",
+      "source": "D4",
+      "occupied": [
+        5,
+        1,
+        6,
+        2
+      ],
+      "access_tiles": [
+        [
+          5,
+          3
+        ]
+      ],
+      "blocks_movement_in_preview": false,
+      "asset_ids": [
+        "folded-net",
+        "net-anchor-kit"
+      ]
+    },
+    {
+      "code": "I3",
+      "name": "근무표·명찰 보관함",
+      "type": "벽",
+      "foot": "(2, 8)–(3, 8)",
+      "access": "(2, 7)",
+      "day": "5",
+      "note": "직원 번호 확인 후 일치하는 명찰 획득. 창고 입구 옆",
+      "basis": "문서 요구 / 좌표 제안",
+      "source": "D5",
+      "occupied": [
+        2,
+        8,
+        3,
+        8
+      ],
+      "access_tiles": [
+        [
+          2,
+          7
+        ]
+      ],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "staff-roster-and-badges"
+      ]
+    },
+    {
+      "code": "I4",
+      "name": "옛 카메라·원본 카드 / 분리품 상자",
+      "type": "집기",
+      "foot": "(1, 6)–(2, 6)",
+      "access": "(1, 5)",
+      "day": "5",
+      "note": "날짜·카메라 번호를 대조해 원본 카드 확보",
+      "basis": "문서 요구 / 좌표 제안",
+      "source": "D5",
+      "occupied": [
+        1,
+        6,
+        2,
+        6
+      ],
+      "access_tiles": [
+        [
+          1,
+          5
+        ]
+      ],
+      "blocks_movement_in_preview": false,
+      "asset_ids": [
+        "old-camera",
+        "recording-card"
+      ]
+    },
+    {
+      "code": "T",
+      "name": "함정 표식 후보",
+      "type": "칸",
+      "foot": "(6, 5)",
+      "access": "(6, 4)",
+      "day": "4",
+      "note": "장비를 사용해 함정 설치",
+      "basis": "문서 요구 / 좌표 제안",
+      "source": "D4",
+      "occupied": [
+        6,
+        5,
+        6,
+        5
+      ],
+      "access_tiles": [
+        [
+          6,
+          4
+        ]
+      ],
+      "blocks_movement_in_preview": false,
+      "asset_ids": [
+        "trap-marker",
+        "trap-installed"
+      ]
+    },
+    {
+      "code": "N",
+      "name": "CCTV 암호 숫자 ④",
+      "type": "칸",
+      "foot": "(9, 6)",
+      "access": "(9, 7)",
+      "day": "5",
+      "note": "창고 담당 알바생 순서. 단서 위치 제안",
+      "basis": "문서 요구 / 좌표 제안",
+      "source": "D5",
+      "occupied": [
+        9,
+        6,
+        9,
+        6
+      ],
+      "access_tiles": [
+        [
+          9,
+          7
+        ]
+      ],
+      "blocks_movement_in_preview": false,
+      "asset_ids": [
+        "cctv-number"
+      ]
+    }
+  ],
+  "blocked_tiles": [
+    [
+      4,
+      0
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      6,
+      0
+    ],
+    [
+      7,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      6,
+      1
+    ],
+    [
+      9,
+      1
+    ],
+    [
+      10,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      6,
+      2
+    ],
+    [
+      9,
+      2
+    ],
+    [
+      10,
+      2
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      7,
+      6
+    ],
+    [
+      8,
+      6
+    ],
+    [
+      11,
+      6
+    ],
+    [
+      2,
+      8
+    ],
+    [
+      3,
+      8
+    ]
+  ],
+  "validation": {
+    "reachable_tile_count": 85,
+    "walkable_tile_count": 85,
+    "all_doors_and_interaction_access_reachable": true,
+    "assumption": "Grid reachability with no active hazards and open doors."
+  },
+  "preview_order_back_to_front": [
+    "room",
+    "contact-shadows",
+    "shelf-1",
+    "shelf-2",
+    "shelf-3",
+    "spare-carton",
+    "storage-cabinet",
+    "chalk-board",
+    "chalk-stick",
+    "chalk-eraser",
+    "closing-checklist",
+    "folded-net",
+    "net-anchor-kit",
+    "staff-roster-and-badges",
+    "old-camera",
+    "recording-card",
+    "upper-detour-lock"
+  ],
+  "layers": [
+    {
+      "id": "shelf-1",
+      "kind": "furniture",
+      "source_code": "F1",
+      "file": "furniture/shelf-1.png",
+      "top_left_px": [
+        52,
+        98
+      ],
+      "size_px": [
+        56,
+        60
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "sort_y_px": 158
+    },
+    {
+      "id": "shelf-2",
+      "kind": "furniture",
+      "source_code": "F2",
+      "file": "furniture/shelf-2.png",
+      "top_left_px": [
+        180,
+        98
+      ],
+      "size_px": [
+        56,
+        60
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "sort_y_px": 158
+    },
+    {
+      "id": "shelf-3",
+      "kind": "furniture",
+      "source_code": "F3",
+      "file": "furniture/shelf-3.png",
+      "top_left_px": [
+        308,
+        98
+      ],
+      "size_px": [
+        56,
+        60
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "sort_y_px": 158
+    },
+    {
+      "id": "spare-carton",
+      "kind": "furniture",
+      "source_code": "F4",
+      "file": "furniture/spare-carton.png",
+      "top_left_px": [
+        55,
+        259
+      ],
+      "size_px": [
+        50,
+        26
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "sort_y_px": 285
+    },
+    {
+      "id": "storage-cabinet",
+      "kind": "furniture",
+      "source_code": "F5",
+      "file": "furniture/storage-cabinet.png",
+      "top_left_px": [
+        243,
+        259
+      ],
+      "size_px": [
+        58,
+        26
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "sort_y_px": 285
+    },
+    {
+      "id": "chalk-board",
+      "kind": "interactives",
+      "source_code": "I1",
+      "file": "interactives/chalk-board.png",
+      "top_left_px": [
+        148,
+        41
+      ],
+      "size_px": [
+        120,
+        35
+      ],
+      "visible_default": true,
+      "preview_state": false
+    },
+    {
+      "id": "chalk-stick",
+      "kind": "interactives",
+      "source_code": "I1",
+      "file": "interactives/chalk-stick.png",
+      "top_left_px": [
+        168,
+        71
+      ],
+      "size_px": [
+        6,
+        2
+      ],
+      "visible_default": true,
+      "preview_state": false
+    },
+    {
+      "id": "chalk-hovering",
+      "kind": "effects",
+      "source_code": "I1",
+      "file": "effects/chalk-hovering.png",
+      "top_left_px": [
+        185,
+        48
+      ],
+      "size_px": [
+        7,
+        6
+      ],
+      "visible_default": false,
+      "preview_state": false,
+      "day": 3
+    },
+    {
+      "id": "chalk-eraser",
+      "kind": "interactives",
+      "source_code": "I1",
+      "file": "interactives/chalk-eraser.png",
+      "top_left_px": [
+        179,
+        70
+      ],
+      "size_px": [
+        8,
+        3
+      ],
+      "visible_default": true,
+      "preview_state": false
+    },
+    {
+      "id": "closing-checklist",
+      "kind": "interactives",
+      "source_code": "I1",
+      "file": "interactives/closing-checklist.png",
+      "top_left_px": [
+        241,
+        51
+      ],
+      "size_px": [
+        18,
+        20
+      ],
+      "visible_default": true,
+      "preview_state": false
+    },
+    {
+      "id": "folded-net",
+      "kind": "interactives",
+      "source_code": "I2",
+      "file": "interactives/folded-net.png",
+      "top_left_px": [
+        187,
+        129
+      ],
+      "size_px": [
+        22,
+        15
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "day": 4
+    },
+    {
+      "id": "net-anchor-kit",
+      "kind": "interactives",
+      "source_code": "I2",
+      "file": "interactives/net-anchor-kit.png",
+      "top_left_px": [
+        209,
+        130
+      ],
+      "size_px": [
+        18,
+        13
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "day": 4
+    },
+    {
+      "id": "staff-roster-and-badges",
+      "kind": "interactives",
+      "source_code": "I3",
+      "file": "interactives/staff-roster-and-badges.png",
+      "top_left_px": [
+        83,
+        315
+      ],
+      "size_px": [
+        58,
+        23
+      ],
+      "visible_default": true,
+      "preview_state": false
+    },
+    {
+      "id": "old-camera",
+      "kind": "interactives",
+      "source_code": "I4",
+      "file": "interactives/old-camera.png",
+      "top_left_px": [
+        69,
+        258
+      ],
+      "size_px": [
+        24,
+        12
+      ],
+      "visible_default": true,
+      "preview_state": false
+    },
+    {
+      "id": "recording-card",
+      "kind": "interactives",
+      "source_code": "I4",
+      "file": "interactives/recording-card.png",
+      "top_left_px": [
+        68,
+        271
+      ],
+      "size_px": [
+        11,
+        8
+      ],
+      "visible_default": true,
+      "preview_state": false
+    },
+    {
+      "id": "upper-detour-lock",
+      "kind": "interactives",
+      "source_code": "P",
+      "file": "interactives/upper-detour-lock.png",
+      "top_left_px": [
+        372,
+        259
+      ],
+      "size_px": [
+        24,
+        25
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "state": "shared_upper_detour"
+    },
+    {
+      "id": "trap-marker",
+      "kind": "effects",
+      "source_code": "T",
+      "file": "effects/trap-marker.png",
+      "top_left_px": [
+        213,
+        206
+      ],
+      "size_px": [
+        23,
+        44
+      ],
+      "visible_default": false,
+      "preview_state": false,
+      "state": "available"
+    },
+    {
+      "id": "trap-installed",
+      "kind": "effects",
+      "source_code": "T",
+      "file": "effects/trap-installed.png",
+      "top_left_px": [
+        211,
+        236
+      ],
+      "size_px": [
+        26,
+        16
+      ],
+      "visible_default": false,
+      "preview_state": false,
+      "state": "installed"
+    },
+    {
+      "id": "cctv-number",
+      "kind": "effects",
+      "source_code": "N",
+      "file": "effects/cctv-number.png",
+      "top_left_px": [
+        317,
+        267
+      ],
+      "size_px": [
+        6,
+        10
+      ],
+      "visible_default": false,
+      "preview_state": false,
+      "state": "day05_cctv_only"
+    },
+    {
+      "id": "contact-shadows",
+      "kind": "effects",
+      "source_code": null,
+      "file": "effects/contact-shadows.png",
+      "top_left_px": [
+        50,
+        150
+      ],
+      "size_px": [
+        316,
+        141
+      ],
+      "visible_default": true,
+      "preview_state": false
+    },
+    {
+      "id": "room",
+      "kind": "background",
+      "source_code": null,
+      "file": "background/room.png",
+      "top_left_px": [
+        0,
+        0
+      ],
+      "size_px": [
+        416,
+        368
+      ],
+      "visible_default": true,
+      "preview_state": false
+    }
+  ]
+}

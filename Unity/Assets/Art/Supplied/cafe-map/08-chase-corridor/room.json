@@ -1,0 +1,368 @@
+{
+  "room_id": 8,
+  "display_name": "08 추격 복도",
+  "grid_size_tiles": [
+    32,
+    6
+  ],
+  "tile_px": [
+    32,
+    32
+  ],
+  "floor_origin_px": [
+    16,
+    64
+  ],
+  "canvas_px": [
+    1056,
+    272
+  ],
+  "doors": [
+    {
+      "code": "A",
+      "name": "로비 쪽",
+      "type": "문",
+      "foot": "(0, 2)–(0, 3)",
+      "access": null,
+      "day": "공통",
+      "note": "출입 / 02 로비 D",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        0,
+        2,
+        0,
+        3
+      ],
+      "access_tiles": [],
+      "facing": "west",
+      "tiles": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "target_room": 2,
+      "target_code": "D"
+    },
+    {
+      "code": "B",
+      "name": "카운터 쪽",
+      "type": "문",
+      "foot": "(31, 2)–(31, 3)",
+      "access": null,
+      "day": "공통",
+      "note": "출입 / 05 카운터 B",
+      "basis": "원도면 출입구 / 끝 좌표 이동",
+      "source": "M",
+      "occupied": [
+        31,
+        2,
+        31,
+        3
+      ],
+      "access_tiles": [],
+      "facing": "east",
+      "tiles": [
+        [
+          31,
+          2
+        ],
+        [
+          31,
+          3
+        ]
+      ],
+      "target_room": 5,
+      "target_code": "B"
+    }
+  ],
+  "placements": [
+    {
+      "code": "F1",
+      "name": "상단 장애물",
+      "type": "가구",
+      "foot": "(6, 0)–(7, 3)",
+      "access": null,
+      "day": "공통",
+      "note": "이동을 막는 구조물",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        6,
+        0,
+        7,
+        3
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "room"
+      ],
+      "built_into_background": true
+    },
+    {
+      "code": "F2",
+      "name": "하단 장애물",
+      "type": "가구",
+      "foot": "(14, 2)–(15, 5)",
+      "access": null,
+      "day": "공통",
+      "note": "이동을 막는 구조물",
+      "basis": "원도면 장애물 / 간격 조정",
+      "source": "M",
+      "occupied": [
+        14,
+        2,
+        15,
+        5
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "room"
+      ],
+      "built_into_background": true
+    },
+    {
+      "code": "F3",
+      "name": "상단 장애물",
+      "type": "가구",
+      "foot": "(22, 0)–(23, 3)",
+      "access": null,
+      "day": "공통",
+      "note": "이동을 막는 구조물",
+      "basis": "원도면 장애물 / 간격 조정",
+      "source": "M",
+      "occupied": [
+        22,
+        0,
+        23,
+        3
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "room"
+      ],
+      "built_into_background": true
+    },
+    {
+      "code": "E1",
+      "name": "추격 시작 범위",
+      "type": "칸",
+      "foot": "(3, 2)–(3, 3)",
+      "access": null,
+      "day": "공통",
+      "note": "복도 진입 후 추격이 시작되는 기준점",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        3,
+        2,
+        3,
+        3
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": false,
+      "asset_ids": []
+    },
+    {
+      "code": "E2",
+      "name": "낙하자 대치 발동 후보",
+      "type": "칸",
+      "foot": "(1, 2)–(1, 3)",
+      "access": null,
+      "day": "4",
+      "note": "낙하자 추격 중 복도에 들어오면 고정 대치 연출. 반대쪽 입구도 대상으로 검토",
+      "basis": "문서 요구 / 좌표 제안",
+      "source": "D4",
+      "occupied": [
+        1,
+        2,
+        1,
+        3
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": false,
+      "asset_ids": []
+    },
+    {
+      "code": "I1",
+      "name": "정비도",
+      "type": "벽",
+      "foot": "(30, 1)",
+      "access": "(30, 2)",
+      "day": "5",
+      "note": "외부 배기 방향 확인. 안전한 끝방(카운터) 쪽 조사 위치 후보",
+      "basis": "문서 요구 / 좌표 제안",
+      "source": "D5",
+      "occupied": [
+        30,
+        1,
+        30,
+        1
+      ],
+      "access_tiles": [
+        [
+          30,
+          2
+        ]
+      ],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "maintenance-plan"
+      ]
+    }
+  ],
+  "blocked_tiles": [
+    [
+      6,
+      0
+    ],
+    [
+      7,
+      0
+    ],
+    [
+      22,
+      0
+    ],
+    [
+      23,
+      0
+    ],
+    [
+      6,
+      1
+    ],
+    [
+      7,
+      1
+    ],
+    [
+      22,
+      1
+    ],
+    [
+      23,
+      1
+    ],
+    [
+      30,
+      1
+    ],
+    [
+      6,
+      2
+    ],
+    [
+      7,
+      2
+    ],
+    [
+      14,
+      2
+    ],
+    [
+      15,
+      2
+    ],
+    [
+      22,
+      2
+    ],
+    [
+      23,
+      2
+    ],
+    [
+      6,
+      3
+    ],
+    [
+      7,
+      3
+    ],
+    [
+      14,
+      3
+    ],
+    [
+      15,
+      3
+    ],
+    [
+      22,
+      3
+    ],
+    [
+      23,
+      3
+    ],
+    [
+      14,
+      4
+    ],
+    [
+      15,
+      4
+    ],
+    [
+      14,
+      5
+    ],
+    [
+      15,
+      5
+    ]
+  ],
+  "validation": {
+    "reachable_tile_count": 167,
+    "walkable_tile_count": 167,
+    "all_doors_and_interaction_access_reachable": true,
+    "assumption": "Grid reachability with no active hazards and open doors."
+  },
+  "preview_order_back_to_front": [
+    "room",
+    "maintenance-plan"
+  ],
+  "layers": [
+    {
+      "id": "maintenance-plan",
+      "kind": "interactives",
+      "source_code": "I1",
+      "file": "interactives/maintenance-plan.png",
+      "top_left_px": [
+        980,
+        87
+      ],
+      "size_px": [
+        24,
+        28
+      ],
+      "visible_default": true,
+      "preview_state": false
+    },
+    {
+      "id": "room",
+      "kind": "background",
+      "source_code": null,
+      "file": "background/room.png",
+      "top_left_px": [
+        0,
+        0
+      ],
+      "size_px": [
+        1056,
+        272
+      ],
+      "visible_default": true,
+      "preview_state": false
+    }
+  ]
+}

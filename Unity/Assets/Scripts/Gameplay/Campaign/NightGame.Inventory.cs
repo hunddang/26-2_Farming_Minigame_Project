@@ -74,6 +74,8 @@ namespace NightCafe
             Time.timeScale = beforeInventoryTimeScale;
             AudioListener.pause = beforeInventoryAudioPause;
             toastUntil += Time.unscaledTime - inventoryOpenedAt;
+            activeStorage = null;
+            visibleStock.Clear();
             if (view == null || view.inventory == null) return;
             view.inventory.SetOpen(false);
         }
@@ -134,7 +136,11 @@ namespace NightCafe
             }
             else returned = ReturnHeldItem();
 
-            if (!returned) Toast("인벤토리에 빈칸이 없다.");
+            if (!returned)
+            {
+                if (activeStorage != null) view.inventory.ShowStorageFeedback("인벤토리에 빈칸이 없다.");
+                else Toast("인벤토리에 빈칸이 없다.");
+            }
             view.inventory.Refresh();
         }
 
@@ -163,11 +169,14 @@ namespace NightCafe
             Session.HoldIngredient(ingredient);
         }
 
-        private void SetEquippedItem(InventoryItem item, int previousSlot = -1, bool powerOn = true)
+        private void SetEquippedItem(InventoryItem item, int previousSlot = -1, bool powerOn = false)
         {
+            bool wasOn = World.Player.FlashlightOn;
             EquippedItem = item;
             equipmentReturnSlot = previousSlot;
             World.Player.SetFlashlightPower(FlashlightEquipped && powerOn);
+            bool isOn = World.Player.FlashlightOn;
+            if (!restoringEquipment && wasOn != isOn) audioCues?.Flashlight(isOn);
             UpdateSight();
         }
 
@@ -185,6 +194,7 @@ namespace NightCafe
 
         private void SetOwned(InventoryItem item, bool owned)
         {
+            if (deposited.Contains(item)) return;
             int existing = System.Array.IndexOf(inventory, item);
             if (owned)
             {
@@ -225,8 +235,8 @@ namespace NightCafe
             }
             else
             {
-                SetOwned(InventoryItem.Roster, Fifth.RosterRead);
-                SetOwned(InventoryItem.Accident, Fifth.AccidentRead);
+                SetOwned(InventoryItem.Roster, Fifth.RosterRead || collectedDocuments.Contains(InventoryItem.Roster));
+                SetOwned(InventoryItem.Accident, Fifth.AccidentRead || collectedDocuments.Contains(InventoryItem.Accident));
                 SetOwned(InventoryItem.RepairRequest, Fifth.RepairRequestRead);
                 SetOwned(InventoryItem.Diagram, Fifth.DiagramRead);
                 SetOwned(InventoryItem.Note, Fifth.HasNote);
@@ -265,11 +275,13 @@ namespace NightCafe
 
         private void ReadInventoryDocument(InventoryItem item)
         {
+            var storage = activeStorage;
             CloseInventory();
             if (item == InventoryItem.RuleBook) OpenRules();
             else if (item == InventoryItem.Recipe) OpenRecipe();
             else ReadEvidence(item);
             returnToInventory = true;
+            readingStorage = storage;
         }
     }
 }

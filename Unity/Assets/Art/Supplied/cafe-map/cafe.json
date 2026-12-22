@@ -1,0 +1,533 @@
+{
+  "tile_px_authoring": 32,
+  "engine_tile_px_status": "pending_32_or_64",
+  "index_base": 0,
+  "origin": "top-left",
+  "texture_filter": "nearest",
+  "alpha": "straight",
+  "rooms": [
+    {
+      "id": 1,
+      "folder": "01-guard-room",
+      "grid_size_tiles": [
+        9,
+        7
+      ],
+      "manifest": "01-guard-room/room.json",
+      "preview": "01-guard-room/preview.png"
+    },
+    {
+      "id": 2,
+      "folder": "02-lobby",
+      "grid_size_tiles": [
+        14,
+        10
+      ],
+      "manifest": "02-lobby/room.json",
+      "preview": "02-lobby/preview.png"
+    },
+    {
+      "id": 3,
+      "folder": "03-storage",
+      "grid_size_tiles": [
+        12,
+        9
+      ],
+      "manifest": "03-storage/room.json",
+      "preview": "03-storage/preview.png"
+    },
+    {
+      "id": 4,
+      "folder": "04-staff-room",
+      "grid_size_tiles": [
+        12,
+        9
+      ],
+      "manifest": "04-staff-room/room.json",
+      "preview": "04-staff-room/preview.png"
+    },
+    {
+      "id": 5,
+      "folder": "05-counter",
+      "grid_size_tiles": [
+        15,
+        10
+      ],
+      "manifest": "05-counter/room.json",
+      "preview": "05-counter/preview.png"
+    },
+    {
+      "id": 6,
+      "folder": "06-hall",
+      "grid_size_tiles": [
+        20,
+        12
+      ],
+      "manifest": "06-hall/room.json",
+      "preview": "06-hall/preview.png"
+    },
+    {
+      "id": 7,
+      "folder": "07-exterior",
+      "grid_size_tiles": [
+        18,
+        12
+      ],
+      "manifest": "07-exterior/room.json",
+      "preview": "07-exterior/preview.png"
+    },
+    {
+      "id": 8,
+      "folder": "08-chase-corridor",
+      "grid_size_tiles": [
+        32,
+        6
+      ],
+      "manifest": "08-chase-corridor/room.json",
+      "preview": "08-chase-corridor/preview.png"
+    },
+    {
+      "id": 9,
+      "folder": "09-tentacle-corridor",
+      "grid_size_tiles": [
+        18,
+        8
+      ],
+      "manifest": "09-tentacle-corridor/room.json",
+      "preview": "09-tentacle-corridor/preview.png"
+    },
+    {
+      "id": 10,
+      "folder": "10-upper-detour",
+      "grid_size_tiles": [
+        18,
+        6
+      ],
+      "manifest": "10-upper-detour/room.json",
+      "preview": "10-upper-detour/preview.png"
+    },
+    {
+      "id": 11,
+      "folder": "11-lower-detour",
+      "grid_size_tiles": [
+        18,
+        7
+      ],
+      "manifest": "11-lower-detour/room.json",
+      "preview": "11-lower-detour/preview.png"
+    }
+  ],
+  "reciprocal_connections": [
+    {
+      "from": {
+        "room": 1,
+        "door": "A",
+        "tiles": [
+          [
+            8,
+            2
+          ],
+          [
+            8,
+            3
+          ]
+        ]
+      },
+      "to": {
+        "room": 2,
+        "door": "A",
+        "tiles": [
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "from": {
+        "room": 2,
+        "door": "B",
+        "tiles": [
+          [
+            4,
+            0
+          ],
+          [
+            5,
+            0
+          ]
+        ]
+      },
+      "to": {
+        "room": 3,
+        "door": "A",
+        "tiles": [
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "from": {
+        "room": 2,
+        "door": "C",
+        "tiles": [
+          [
+            4,
+            9
+          ],
+          [
+            5,
+            9
+          ]
+        ]
+      },
+      "to": {
+        "room": 4,
+        "door": "A",
+        "tiles": [
+          [
+            4,
+            0
+          ],
+          [
+            5,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "from": {
+        "room": 2,
+        "door": "D",
+        "tiles": [
+          [
+            13,
+            2
+          ],
+          [
+            13,
+            3
+          ]
+        ]
+      },
+      "to": {
+        "room": 8,
+        "door": "A",
+        "tiles": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "from": {
+        "room": 2,
+        "door": "E",
+        "tiles": [
+          [
+            13,
+            6
+          ],
+          [
+            13,
+            7
+          ]
+        ]
+      },
+      "to": {
+        "room": 9,
+        "door": "A",
+        "tiles": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "from": {
+        "room": 3,
+        "door": "B",
+        "tiles": [
+          [
+            11,
+            4
+          ],
+          [
+            11,
+            5
+          ]
+        ]
+      },
+      "to": {
+        "room": 10,
+        "door": "A",
+        "tiles": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "from": {
+        "room": 4,
+        "door": "B",
+        "tiles": [
+          [
+            11,
+            4
+          ],
+          [
+            11,
+            5
+          ]
+        ]
+      },
+      "to": {
+        "room": 11,
+        "door": "A",
+        "tiles": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "from": {
+        "room": 5,
+        "door": "A",
+        "tiles": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "to": {
+        "room": 10,
+        "door": "B",
+        "tiles": [
+          [
+            17,
+            1
+          ],
+          [
+            17,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "from": {
+        "room": 5,
+        "door": "B",
+        "tiles": [
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            9
+          ]
+        ]
+      },
+      "to": {
+        "room": 8,
+        "door": "B",
+        "tiles": [
+          [
+            31,
+            2
+          ],
+          [
+            31,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "from": {
+        "room": 5,
+        "door": "C",
+        "tiles": [
+          [
+            14,
+            7
+          ],
+          [
+            14,
+            8
+          ]
+        ]
+      },
+      "to": {
+        "room": 7,
+        "door": "A",
+        "tiles": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "from": {
+        "room": 6,
+        "door": "A",
+        "tiles": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      "to": {
+        "room": 11,
+        "door": "B",
+        "tiles": [
+          [
+            17,
+            1
+          ],
+          [
+            17,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "from": {
+        "room": 6,
+        "door": "B",
+        "tiles": [
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            8
+          ]
+        ]
+      },
+      "to": {
+        "room": 9,
+        "door": "B",
+        "tiles": [
+          [
+            17,
+            3
+          ],
+          [
+            17,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "from": {
+        "room": 6,
+        "door": "C",
+        "tiles": [
+          [
+            19,
+            5
+          ],
+          [
+            19,
+            6
+          ]
+        ]
+      },
+      "to": {
+        "room": 7,
+        "door": "B",
+        "tiles": [
+          [
+            0,
+            8
+          ],
+          [
+            0,
+            9
+          ]
+        ]
+      }
+    }
+  ],
+  "exit_trigger": {
+    "room": 7,
+    "code": "C",
+    "tiles": [
+      [
+        17,
+        5
+      ],
+      [
+        17,
+        6
+      ]
+    ]
+  },
+  "verification": {
+    "rooms": 11,
+    "reciprocal_links": 13,
+    "room_layers": 144,
+    "included": "Source grids and placements, access connectivity, file transparency and dimensions.",
+    "pending": "Engine import, eventual physics, event states and timing."
+  }
+}

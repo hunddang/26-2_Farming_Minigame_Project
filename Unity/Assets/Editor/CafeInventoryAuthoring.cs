@@ -1,6 +1,7 @@
 using System;
 using NightCafe;
 using UnityEngine;
+using UnityEngine.UI;
 
 internal static class CafeInventoryAuthoring
 {
@@ -26,15 +27,7 @@ internal static class CafeInventoryAuthoring
         CafeUiAuthoring.Label(panel.transform, "인벤토리", 30, 21, 420, 42, 30);
         CafeUiAuthoring.Label(panel.transform, "Tab / Esc", 446, 26, 148, 33, 21, CafeUi.Muted, TextAnchor.MiddleRight);
 
-        var grid = CafeUiAuthoring.Rect(panel.transform, "Slots", 34, 76, 556, 272);
-        var layout = grid.gameObject.AddComponent<UnityEngine.UI.GridLayoutGroup>();
-        layout.cellSize = Vector2.one * CellSize;
-        layout.spacing = Vector2.one * 12;
-        layout.constraint = UnityEngine.UI.GridLayoutGroup.Constraint.FixedColumnCount;
-        layout.constraintCount = 4;
-        inventory.cells = new InventoryCell[NightGame.InventoryCapacity];
-        for (int index = 0; index < inventory.cells.Length; index++)
-            inventory.cells[index] = Slot(grid, $"Slot {index + 1}", CellSize, true);
+        inventory.cells = Grid(panel.transform);
 
         ConfigureKeyboard(inventory);
         inventory.icons = new Sprite[Enum.GetValues(typeof(InventoryItem)).Length];
@@ -48,7 +41,52 @@ internal static class CafeInventoryAuthoring
         Icon(InventoryItem.Badge, "staff-badge"); Icon(InventoryItem.VictimCup, "cup");
         Icon(InventoryItem.WetCloth, "wet-cloth");
         ConfigureEquipmentSlots(inventory);
+        ConfigureStorage(inventory);
         shade.gameObject.SetActive(false);
+    }
+
+    internal static void ConfigureStorage(InventoryView inventory)
+    {
+        CafeStorageAuthoring.ConfigureInventoryArt(inventory);
+        if (inventory.storagePanel != null) return;
+        inventory.personalPanel = (RectTransform)inventory.transform.Find("Inventory Panel");
+        var panel = CafeUiAuthoring.Panel(inventory.transform, "Storage Panel", 0, 0, 624, 418, CafeUi.Ink);
+        panel.rectTransform.anchorMin = panel.rectTransform.anchorMax = panel.rectTransform.pivot = Vector2.one * .5f;
+        panel.rectTransform.anchoredPosition = Vector2.up * 221;
+        inventory.storagePanel = panel.gameObject;
+        inventory.storageTitle = CafeUiAuthoring.Label(panel.transform, "보관함", 30, 21, 420, 42, 30);
+        CafeUiAuthoring.Label(panel.transform, "Tab / Esc", 446, 26, 148, 33, 21, CafeUi.Muted, TextAnchor.MiddleRight);
+        inventory.storageCells = Grid(panel.transform);
+        CafeUiAuthoring.Label(panel.transform, "방향키 선택 · E 꺼내기 · ↓ 아래 인벤토리",
+            24, 350, 576, 28, 19, CafeUi.Muted, TextAnchor.MiddleCenter);
+        inventory.storageFeedback = CafeUiAuthoring.Label(panel.transform, "", 24, 379, 576, 28, 18,
+            CafeUi.Amber, TextAnchor.MiddleCenter);
+        inventory.storageFeedback.name = "Storage Feedback";
+        panel.gameObject.SetActive(false);
+
+        var popup = (RectTransform)inventory.actionPopup.transform;
+        popup.sizeDelta = new Vector2(308, 226);
+        foreach (RectTransform child in popup)
+        {
+            child.sizeDelta = new Vector2(268, child.sizeDelta.y);
+            if (child.GetComponent<Text>()?.text == "E 확인 · Esc 뒤로") child.anchoredPosition = new Vector2(20, -184);
+        }
+        Array.Resize(ref inventory.actionLabels, 3);
+        inventory.actionLabels[2] = CafeUiAuthoring.Label(popup, "보관함에 넣기", 20, 132, 268, 39, 22);
+    }
+
+    private static InventoryCell[] Grid(Transform panel)
+    {
+        var grid = CafeUiAuthoring.Rect(panel, "Slots", 34, 76, 556, 272);
+        var layout = grid.gameObject.AddComponent<GridLayoutGroup>();
+        layout.cellSize = Vector2.one * CellSize;
+        layout.spacing = Vector2.one * 12;
+        layout.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+        layout.constraintCount = 4;
+        var cells = new InventoryCell[NightGame.InventoryCapacity];
+        for (int index = 0; index < cells.Length; index++)
+            cells[index] = Slot(grid, $"Slot {index + 1}", CellSize, true);
+        return cells;
     }
 
     internal static void ConfigureEquipmentSlots(InventoryView inventory)

@@ -1,0 +1,15 @@
+{
+  "source": "attached monster PNG",
+  "facing": "east",
+  "size_px": [
+    350,
+    140
+  ],
+  "frames": 1,
+  "pivot_candidate_px": [
+    175,
+    139
+  ],
+  "sampler": "nearest",
+  "note": "Source sprite without a final visual scale, animation or collider."
+}

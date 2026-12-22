@@ -14,19 +14,29 @@ namespace NightCafe
                     if (Fourth.StartFirst()) StartCoroutine(DropHunter("긁는 소리가 멎었다. 물방울도 멈췄다.\n천장 덮개가 뒤틀리고 무언가 떨어졌다."));
                     break;
                 case StoryAction.Extinguisher:
-                    Fourth.CollectExtinguisher(); Toast("소화기를 챙겼다. 가까이 다가오는 괴물을 향해 E로 분사한다."); break;
+                    bool hadExtinguisher = Fourth.HasExtinguisher;
+                    Fourth.CollectExtinguisher();
+                    if (!hadExtinguisher && Fourth.HasExtinguisher) audioCues?.Play(audioCues.pickup);
+                    Toast("소화기를 챙겼다. 가까이 다가오는 괴물을 향해 E로 분사한다."); break;
                 case StoryAction.Net:
                 case StoryAction.Anchor:
-                    Fourth.Collect(item.storyAction == StoryAction.Net);
+                    bool net = item.storyAction == StoryAction.Net;
+                    bool hadGear = net ? Fourth.HasNet : Fourth.HasAnchor;
+                    Fourth.Collect(net);
+                    if (!hadGear && (net ? Fourth.HasNet : Fourth.HasAnchor)) audioCues?.Play(audioCues.pickup);
                     Toast(Fourth.NotesRead ? "창고의 포획 장비를 챙겼다." : "먼저 전임자의 노트를 확인하자."); break;
                 case StoryAction.Trap:
                     if (Fourth.Stage == HuntStage.Search && Fourth.TrapRoom == item.taskIndex)
                     {
                         if (Fourth.Recover()) Toast("그물과 고정구를 회수했다. 다른 표식에 설치할 수 있다.");
                     }
+                    else if (!HasInInventory(InventoryItem.Net) || !HasInInventory(InventoryItem.Anchor))
+                        Toast("보관함에서 그물과 고정구를 꺼내야 한다.");
                     else if (Fourth.Install(item.taskIndex))
                     {
                         story.trap.position = item.transform.position; SetLayer(story.trap, item.taskIndex);
+                        if (story.installedTrap != null)
+                            story.installedTrap.sprite = story.installedTrapSprites[item.taskIndex - 9];
                         Toast("그물을 고정했다. 감시실 CCTV에서 낙하자의 위치를 찾아야 한다.", 6);
                         int room = item.taskIndex == 9 ? 10 : 9;
                         story.hunter.position = CafeWorld.RoomCenter(room); SetLayer(story.hunter, room);
@@ -44,7 +54,7 @@ namespace NightCafe
                 if (Fourth.StartFirst()) StartCoroutine(DropHunter("누수가 멎는 순간 천장에서 낙하자가 떨어졌다."));
                 return;
             }
-            if (Fourth.StartSecond(room))
+            if (HasInInventory(InventoryItem.Net) && HasInInventory(InventoryItem.Anchor) && Fourth.StartSecond(room))
             {
                 secondChaseStart = player;
                 StartCoroutine(DropHunter("천장 안에서 빠른 발소리가 들렸다.\n장비를 놓치지 말고 방의 반대편이나 출구로 달려야 한다."));
@@ -95,7 +105,7 @@ namespace NightCafe
 
         private void UseSpray()
         {
-            if (Fourth == null || !Fourth.Chasing) return;
+            if (Fourth == null || !Fourth.Chasing || !HasInInventory(InventoryItem.Extinguisher)) return;
             if (!Fourth.Spray(HunterInSprayRange())) { Toast("가까운 괴물의 정면을 향해야 한다. 분말은 소모되지 않았다."); return; }
             story.powder.transform.position = story.hunter.position; SetLayer(story.powder.transform, CafeWorld.RoomLayer(World.Player.PlanPosition));
             powderUntil = Time.time + 1.2f; story.powder.SetActive(true); story.hunter.gameObject.SetActive(false);
@@ -183,7 +193,8 @@ namespace NightCafe
             {
                 int index=0;
                 foreach(Transform drop in story.leak.transform)
-                    drop.localPosition=new Vector2(Mathf.Sin(index)*0.4f,1.5f-Mathf.Repeat(pulseClock*1.6f+index++*0.3f,1.5f));
+                    if (drop.gameObject.activeSelf && drop.name == "Droplet")
+                        drop.localPosition=new Vector2(Mathf.Sin(index)*0.4f,1.5f-Mathf.Repeat(pulseClock*1.6f+index++*0.3f,1.5f));
                 if(Time.time>=clatterAt && (overlay==Overlay.Cctv && CafeWorld.CameraRooms[cameraIndex]==9 || Vector2.Distance(World.Player.PlanPosition,story.leak.transform.position)<9))
                 { sound.PlayOneShot(scratch,0.35f);sound.PlayOneShot(clatter,0.15f);clatterAt=Time.time+2.5f; }
             }

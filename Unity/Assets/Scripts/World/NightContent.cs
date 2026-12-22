@@ -11,6 +11,7 @@ namespace NightCafe
         {
             public CafeInteractable chair;
             public Transform table;
+            public Sprite stackedSprite;
         }
 
         public GameObject menuNight, shadowNight, cupPickup, clothPickup, eraserPickup;
@@ -22,6 +23,9 @@ namespace NightCafe
         public NightRoutes routes;
         public Transform scratchHand;
         public GameObject menuSmear;
+        public SpriteRenderer menuAnomaly, menuSurface;
+        public Sprite chalkAtRest, chalkInAir;
+        public SpriteRenderer hallShadow, storageShadow;
         public GameObject detourGrid;
         public Image[] detourTiles;
         public Text[] detourSymbols;
@@ -30,6 +34,7 @@ namespace NightCafe
         private Transform[] shadowParts;
         private Vector3 chalkHome;
         private Vector3 chalkHomeScale;
+        private SpriteRenderer chalkDisplay;
         private Vector3 chalkboardHome;
         private Vector3 shadowFlashPosition;
         private float flashUntil;
@@ -61,6 +66,7 @@ namespace NightCafe
             shadowParts = shadow.GetComponentsInChildren<Transform>(true);
             chalkHome = chalk.localPosition;
             chalkHomeScale = chalk.localScale;
+            chalkDisplay = chalk.GetComponent<SpriteRenderer>();
             chalkboardHome = chalkboard.localPosition;
             writingBegan = Time.time;
         }
@@ -79,9 +85,15 @@ namespace NightCafe
             var obstacle = chair.GetComponent<Collider2D>();
             if (obstacle != null) obstacle.enabled = false;
             float side = chair.position.x > seat.table.position.x ? 1 : -1;
-            chair.SetPositionAndRotation(seat.table.position + new Vector3(side * 0.48f, 0, 0),
-                Quaternion.Euler(0, 0, side > 0 ? 180 : 0));
-            chair.GetComponent<SpriteRenderer>().sortingOrder = 3;
+            var display = chair.GetComponent<SpriteRenderer>();
+            chair.SetPositionAndRotation(seat.table.position + new Vector3(side * .32f, .1f, 0),
+                Quaternion.Euler(0, 0, seat.stackedSprite == null && side > 0 ? 180 : 0));
+            if (seat.stackedSprite != null)
+            {
+                display.sprite = seat.stackedSprite;
+                display.size = new Vector2(.42f, .65f);
+            }
+            display.sortingOrder = 3;
             seat.chair.enabled = false;
         }
 
@@ -96,6 +108,12 @@ namespace NightCafe
                 bool blurred = !cleared && (remoteMenu || shift.Phase == ShiftPhase.Surveillance);
                 menuSmear.SetActive(blurred);
                 menuWriting.gameObject.SetActive(!cleared && !blurred);
+                if (menuAnomaly != null)
+                {
+                    menuSurface.enabled = cleared;
+                    menuAnomaly.enabled = !cleared;
+                    menuAnomaly.color = new Color(1, 1, 1, blurred ? .47f : 1f);
+                }
                 Color stain = new Color(0.91f, 0.24f, 0.17f);
                 stain.a = Mathf.Lerp(0.5f, 1f, shift.WipesLeft / 4f);
                 menuWriting.color = stain;
@@ -139,6 +157,7 @@ namespace NightCafe
                 chalk.position = chalkboard.TransformPoint(new Vector3(x, line < 1 ? 0.25f : -0.15f, 0));
             }
             else chalk.localPosition = chalkHome;
+            if (chalkAtRest != null) chalkDisplay.sprite = writing ? chalkInAir : chalkAtRest;
             chalk.localScale = chalkHomeScale;
             eraserPickup.SetActive(!shift.HasEraser);
             if (!warehouseSeen && shift.Warehouse && CafeWorld.RoomLayer(player) == 11)
@@ -185,6 +204,8 @@ namespace NightCafe
                 foreach (var part in shadowParts) part.gameObject.layer = layer;
                 shadowLayer = layer;
             }
+            if (hallShadow != null) hallShadow.enabled = layer == 10;
+            if (storageShadow != null) storageShadow.enabled = layer == 11;
             shadow.position = position;
         }
 

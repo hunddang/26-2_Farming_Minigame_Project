@@ -1,0 +1,625 @@
+{
+  "room_id": 2,
+  "display_name": "02 로비",
+  "grid_size_tiles": [
+    14,
+    10
+  ],
+  "tile_px": [
+    32,
+    32
+  ],
+  "floor_origin_px": [
+    16,
+    64
+  ],
+  "canvas_px": [
+    480,
+    400
+  ],
+  "doors": [
+    {
+      "code": "A",
+      "name": "감시실 문",
+      "type": "문",
+      "foot": "(0, 4)–(0, 5)",
+      "access": null,
+      "day": "공통",
+      "note": "출입 / 01 감시실 A",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        0,
+        4,
+        0,
+        5
+      ],
+      "access_tiles": [],
+      "facing": "west",
+      "tiles": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ]
+      ],
+      "target_room": 1,
+      "target_code": "A"
+    },
+    {
+      "code": "B",
+      "name": "창고 문",
+      "type": "문",
+      "foot": "(4, 0)–(5, 0)",
+      "access": null,
+      "day": "공통",
+      "note": "출입 / 03 창고 A",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        4,
+        0,
+        5,
+        0
+      ],
+      "access_tiles": [],
+      "facing": "north",
+      "tiles": [
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ]
+      ],
+      "target_room": 3,
+      "target_code": "A"
+    },
+    {
+      "code": "C",
+      "name": "숙직실 문",
+      "type": "문",
+      "foot": "(4, 9)–(5, 9)",
+      "access": null,
+      "day": "공통",
+      "note": "출입 / 04 숙직실 A",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        4,
+        9,
+        5,
+        9
+      ],
+      "access_tiles": [],
+      "facing": "south",
+      "tiles": [
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          9
+        ]
+      ],
+      "target_room": 4,
+      "target_code": "A"
+    },
+    {
+      "code": "D",
+      "name": "추격 복도 문",
+      "type": "문",
+      "foot": "(13, 2)–(13, 3)",
+      "access": null,
+      "day": "공통",
+      "note": "출입 / 08 추격 복도 A",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        13,
+        2,
+        13,
+        3
+      ],
+      "access_tiles": [],
+      "facing": "east",
+      "tiles": [
+        [
+          13,
+          2
+        ],
+        [
+          13,
+          3
+        ]
+      ],
+      "target_room": 8,
+      "target_code": "A"
+    },
+    {
+      "code": "E",
+      "name": "촉수 복도 문",
+      "type": "문",
+      "foot": "(13, 6)–(13, 7)",
+      "access": null,
+      "day": "공통",
+      "note": "출입 / 09 촉수 복도 A",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        13,
+        6,
+        13,
+        7
+      ],
+      "access_tiles": [],
+      "facing": "east",
+      "tiles": [
+        [
+          13,
+          6
+        ],
+        [
+          13,
+          7
+        ]
+      ],
+      "target_room": 9,
+      "target_code": "A"
+    }
+  ],
+  "placements": [
+    {
+      "code": "F1",
+      "name": "화분",
+      "type": "가구",
+      "foot": "(9, 4)–(10, 5)",
+      "access": null,
+      "day": "공통",
+      "note": "이동을 막는 구조물",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        9,
+        4,
+        10,
+        5
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "potted-plant"
+      ]
+    },
+    {
+      "code": "F2",
+      "name": "벤치",
+      "type": "가구",
+      "foot": "(1, 7)–(2, 7)",
+      "access": null,
+      "day": "공통",
+      "note": "이동을 막는 구조물",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        1,
+        7,
+        2,
+        7
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "bench"
+      ]
+    },
+    {
+      "code": "I1",
+      "name": "사건용 메뉴판·아래 안내문",
+      "type": "벽",
+      "foot": "(7, 1)–(8, 1)",
+      "access": "(7, 2)",
+      "day": "2",
+      "note": "피 글씨 조사 → 따뜻한 물을 묻힌 행주로 닦음. 기존 게시판 자리에 배치 제안",
+      "basis": "원도면 배치 활용 / 행동·세부 위치 검토",
+      "source": "M·D2",
+      "occupied": [
+        7,
+        1,
+        8,
+        1
+      ],
+      "access_tiles": [
+        [
+          7,
+          2
+        ]
+      ],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "menu-board",
+        "menu-board-anomaly",
+        "menu-notice"
+      ]
+    },
+    {
+      "code": "E1",
+      "name": "CCTV 누수·천장 낙하",
+      "type": "칸",
+      "foot": "(9, 2)",
+      "access": "(8, 2)",
+      "day": "4",
+      "note": "CCTV 확인 뒤 접근·조사 → 1차 추격",
+      "basis": "문서 요구 / 좌표 제안",
+      "source": "D4",
+      "occupied": [
+        9,
+        2,
+        9,
+        2
+      ],
+      "access_tiles": [
+        [
+          8,
+          2
+        ]
+      ],
+      "blocks_movement_in_preview": false,
+      "asset_ids": [
+        "ceiling-leak"
+      ]
+    },
+    {
+      "code": "I2",
+      "name": "벽면 소화기",
+      "type": "벽",
+      "foot": "(12, 0)",
+      "access": "(12, 1)",
+      "day": "4",
+      "note": "획득 후 정면 분사. 첫 도주선에서 보이는 위치 제안",
+      "basis": "문서 요구 / 좌표 제안",
+      "source": "D4",
+      "occupied": [
+        12,
+        0,
+        12,
+        0
+      ],
+      "access_tiles": [
+        [
+          12,
+          1
+        ]
+      ],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "wall-extinguisher"
+      ]
+    },
+    {
+      "code": "T",
+      "name": "함정 표식 후보",
+      "type": "칸",
+      "foot": "(7, 5)",
+      "access": "(7, 6)",
+      "day": "4",
+      "note": "그물·고정구 자동 설치 → 유인 시 자동 포획",
+      "basis": "문서 요구 / 좌표 제안",
+      "source": "D4",
+      "occupied": [
+        7,
+        5,
+        7,
+        5
+      ],
+      "access_tiles": [
+        [
+          7,
+          6
+        ]
+      ],
+      "blocks_movement_in_preview": false,
+      "asset_ids": [
+        "trap-marker",
+        "trap-installed"
+      ]
+    },
+    {
+      "code": "E2",
+      "name": "로비 유리문·가짜 외부",
+      "type": "벽",
+      "foot": "(10, 0)–(11, 0)",
+      "access": "(10, 1)",
+      "day": "5",
+      "note": "유리의 CCTV 테두리 조사. 실제 퇴실 문턱과 구분해 잠정 배치",
+      "basis": "문서 요구 / 좌표 제안",
+      "source": "D5",
+      "occupied": [
+        10,
+        0,
+        11,
+        0
+      ],
+      "access_tiles": [
+        [
+          10,
+          1
+        ]
+      ],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "false-exterior-glass"
+      ]
+    }
+  ],
+  "blocked_tiles": [
+    [
+      10,
+      0
+    ],
+    [
+      11,
+      0
+    ],
+    [
+      12,
+      0
+    ],
+    [
+      7,
+      1
+    ],
+    [
+      8,
+      1
+    ],
+    [
+      9,
+      4
+    ],
+    [
+      10,
+      4
+    ],
+    [
+      9,
+      5
+    ],
+    [
+      10,
+      5
+    ],
+    [
+      1,
+      7
+    ],
+    [
+      2,
+      7
+    ]
+  ],
+  "validation": {
+    "reachable_tile_count": 129,
+    "walkable_tile_count": 129,
+    "all_doors_and_interaction_access_reachable": true,
+    "assumption": "Grid reachability with no active hazards and open doors."
+  },
+  "preview_order_back_to_front": [
+    "room",
+    "contact-shadows",
+    "potted-plant",
+    "bench",
+    "menu-board",
+    "menu-notice",
+    "wall-extinguisher",
+    "false-exterior-glass",
+    "ceiling-leak"
+  ],
+  "layers": [
+    {
+      "id": "potted-plant",
+      "kind": "furniture",
+      "source_code": "F1",
+      "file": "furniture/potted-plant.png",
+      "top_left_px": [
+        310,
+        201
+      ],
+      "size_px": [
+        50,
+        50
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "sort_y_px": 251
+    },
+    {
+      "id": "bench",
+      "kind": "furniture",
+      "source_code": "F2",
+      "file": "furniture/bench.png",
+      "top_left_px": [
+        53,
+        296
+      ],
+      "size_px": [
+        54,
+        22
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "sort_y_px": 318
+    },
+    {
+      "id": "menu-board",
+      "kind": "interactives",
+      "source_code": "I1",
+      "file": "interactives/menu-board.png",
+      "top_left_px": [
+        246,
+        62
+      ],
+      "size_px": [
+        52,
+        38
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "variant_group": "menu"
+    },
+    {
+      "id": "menu-board-anomaly",
+      "kind": "interactives",
+      "source_code": "I1",
+      "file": "interactives/menu-board-anomaly.png",
+      "top_left_px": [
+        246,
+        62
+      ],
+      "size_px": [
+        52,
+        38
+      ],
+      "visible_default": false,
+      "preview_state": false,
+      "variant_group": "menu"
+    },
+    {
+      "id": "menu-notice",
+      "kind": "interactives",
+      "source_code": "I1",
+      "file": "interactives/menu-notice.png",
+      "top_left_px": [
+        263,
+        98
+      ],
+      "size_px": [
+        18,
+        12
+      ],
+      "visible_default": true,
+      "preview_state": false
+    },
+    {
+      "id": "wall-extinguisher",
+      "kind": "interactives",
+      "source_code": "I2",
+      "file": "interactives/wall-extinguisher.png",
+      "top_left_px": [
+        409,
+        52
+      ],
+      "size_px": [
+        19,
+        32
+      ],
+      "visible_default": true,
+      "preview_state": false
+    },
+    {
+      "id": "false-exterior-glass",
+      "kind": "interactives",
+      "source_code": "E2",
+      "file": "interactives/false-exterior-glass.png",
+      "top_left_px": [
+        340,
+        22
+      ],
+      "size_px": [
+        56,
+        56
+      ],
+      "visible_default": true,
+      "preview_state": false
+    },
+    {
+      "id": "ceiling-leak",
+      "kind": "effects",
+      "source_code": "E1",
+      "file": "effects/ceiling-leak.png",
+      "top_left_px": [
+        307,
+        112
+      ],
+      "size_px": [
+        26,
+        43
+      ],
+      "visible_default": false,
+      "preview_state": true,
+      "day": 4
+    },
+    {
+      "id": "trap-marker",
+      "kind": "effects",
+      "source_code": "T",
+      "file": "effects/trap-marker.png",
+      "top_left_px": [
+        245,
+        206
+      ],
+      "size_px": [
+        23,
+        44
+      ],
+      "visible_default": false,
+      "preview_state": false,
+      "state": "available"
+    },
+    {
+      "id": "trap-installed",
+      "kind": "effects",
+      "source_code": "T",
+      "file": "effects/trap-installed.png",
+      "top_left_px": [
+        243,
+        236
+      ],
+      "size_px": [
+        26,
+        16
+      ],
+      "visible_default": false,
+      "preview_state": false,
+      "state": "installed"
+    },
+    {
+      "id": "contact-shadows",
+      "kind": "effects",
+      "source_code": null,
+      "file": "effects/contact-shadows.png",
+      "top_left_px": [
+        50,
+        246
+      ],
+      "size_px": [
+        316,
+        77
+      ],
+      "visible_default": true,
+      "preview_state": false
+    },
+    {
+      "id": "room",
+      "kind": "background",
+      "source_code": null,
+      "file": "background/room.png",
+      "top_left_px": [
+        0,
+        0
+      ],
+      "size_px": [
+        480,
+        400
+      ],
+      "visible_default": true,
+      "preview_state": false
+    }
+  ]
+}

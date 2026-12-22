@@ -12,14 +12,20 @@ namespace NightCafe
         public Text[] actionLabels;
         public Text controls;
         public Sprite[] icons;
+        public RectTransform personalPanel;
+        public GameObject storagePanel;
+        public InventoryCell[] storageCells;
+        public Text storageTitle, storageFeedback;
 
-        private enum ItemAction { Equip, Read, Move, Unequip }
-        private readonly ItemAction[] actions = new ItemAction[2];
+        private enum ItemAction { Equip, Read, Move, Unequip, Deposit }
+        private readonly ItemAction[] actions = new ItemAction[3];
         private const int Columns = 4;
         private NightGame game;
-        private int selected, moveSource = -1, actionCount, actionIndex, hudSibling;
+        private int selected, personalSelection, moveSource = -1, actionCount, actionIndex, hudSibling;
         private int HandIndex => cells.Length;
         private int EquipmentIndex => cells.Length + 1;
+        private int StorageStart => cells.Length + 2;
+        private bool StorageOpen => storagePanel != null && storagePanel.activeSelf;
         private Transform Hud => hand.transform.parent;
 
         internal void Bind(NightGame owner)
@@ -36,6 +42,19 @@ namespace NightCafe
                 hudSibling = Hud.GetSiblingIndex();
                 transform.SetAsLastSibling();
                 Hud.SetAsLastSibling();
+                if (storagePanel != null)
+                {
+                    bool showStorage = game.OpenStorageName != null;
+                    storagePanel.SetActive(showStorage);
+                    personalPanel.anchoredPosition = showStorage ? Vector2.down * 221 : Vector2.zero;
+                    if (showStorage)
+                    {
+                        personalSelection = selected;
+                        selected = StorageStart;
+                        storageTitle.text = game.OpenStorageName;
+                        ShowStorageFeedback("");
+                    }
+                }
             }
             else
             {
@@ -44,6 +63,11 @@ namespace NightCafe
                 moveSource = -1;
                 actionCount = 0;
                 actionPopup.SetActive(false);
+                if (StorageOpen)
+                {
+                    selected = personalSelection;
+                    storagePanel.SetActive(false);
+                }
             }
             gameObject.SetActive(open);
         }
@@ -84,6 +108,12 @@ namespace NightCafe
                     moveSource = -1;
                     game.MoveInventoryItem(source, selected);
                 }
+                else if (selected >= StorageStart)
+                {
+                    ShowStorageFeedback("");
+                    game.TakeStorageItem(selected - StorageStart);
+                    selected = Mathf.Min(selected, StorageStart + Mathf.Max(game.StorageItemCount - 1, 0));
+                }
                 else OpenActions();
             }
             Refresh();
@@ -91,6 +121,16 @@ namespace NightCafe
 
         private void MoveFocus(Vector2Int direction)
         {
+            if (selected >= StorageStart)
+            {
+                int storageSlot = selected - StorageStart;
+                int storageColumn = Mathf.Clamp(storageSlot % Columns + direction.x, 0, Columns - 1);
+                int storageRow = storageSlot / Columns - direction.y;
+                selected = storageRow >= 2 ? storageColumn
+                    : StorageStart + Mathf.Max(storageRow, 0) * Columns + storageColumn;
+                return;
+            }
+
             if (selected >= HandIndex)
             {
                 if (direction.y > 0) selected = selected == HandIndex ? cells.Length - Columns : cells.Length - 1;
@@ -100,6 +140,11 @@ namespace NightCafe
 
             int column = selected % Columns;
             int row = selected / Columns;
+            if (StorageOpen && direction.y > 0 && row == 0 && moveSource < 0)
+            {
+                selected = StorageStart + Columns + column;
+                return;
+            }
             if (direction.y < 0 && row == 1 && moveSource < 0)
             {
                 selected = column < 2 ? HandIndex : EquipmentIndex;
@@ -129,6 +174,7 @@ namespace NightCafe
                         break;
                 }
                 actions[actionCount++] = ItemAction.Move;
+                if (StorageOpen) actions[actionCount++] = ItemAction.Deposit;
             }
             actionIndex = 0;
             actionPopup.SetActive(true);
@@ -147,6 +193,7 @@ namespace NightCafe
                     ItemAction.Equip => "장착",
                     ItemAction.Read => "읽기",
                     ItemAction.Move => "이동",
+                    ItemAction.Deposit => game.OpenStorageName + "에 넣기",
                     _ => "해제"
                 };
                 label.text = (i == actionIndex ? "▶  " : "    ") + action;
@@ -167,6 +214,10 @@ namespace NightCafe
                 case ItemAction.Unequip:
                     game.UnequipInventoryItem(selected == HandIndex ? InventoryItemKind.Hand : InventoryItemKind.Equipment);
                     break;
+                case ItemAction.Deposit:
+                    ShowStorageFeedback("");
+                    game.StoreInventoryItem(selected);
+                    break;
                 default:
                     game.UseInventoryItem(selected);
                     break;
@@ -181,9 +232,23 @@ namespace NightCafe
             if (!open) return;
             for (int index = 0; index < cells.Length; index++)
                 Paint(cells[index], game.InventoryItemAt(index), selected == index, moveSource == index);
+            if (StorageOpen)
+            {
+                for (int index = 0; index < storageCells.Length; index++)
+                {
+                    var item = game.StorageItemAt(index);
+                    Paint(storageCells[index], item, selected == StorageStart + index);
+                    if (item != InventoryItem.None) storageCells[index].label.text = game.StorageItemName(index);
+                }
+            }
             controls.text = moveSource >= 0
                 ? (game.CanCombineInventoryItems(moveSource, selected) ? "E 조합" : "E 놓기") + "   ·   방향키 이동   ·   Esc 취소"
                 : "방향키 선택 · E 메뉴 · ↓ 손/장비 칸";
+        }
+
+        internal void ShowStorageFeedback(string message)
+        {
+            if (storageFeedback != null) storageFeedback.text = message;
         }
 
         private void Paint(InventoryCell cell, InventoryItem item, bool focused, bool moving = false)

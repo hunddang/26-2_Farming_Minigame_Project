@@ -1,0 +1,103 @@
+{
+  "source": "cup2gif.gif",
+  "pixel_scale_recovered": 5,
+  "frames": [
+    {
+      "file": "frame-01.png",
+      "duration_ms": 100
+    },
+    {
+      "file": "frame-02.png",
+      "duration_ms": 100
+    },
+    {
+      "file": "frame-03.png",
+      "duration_ms": 100
+    },
+    {
+      "file": "frame-04.png",
+      "duration_ms": 100
+    },
+    {
+      "file": "frame-05.png",
+      "duration_ms": 100
+    },
+    {
+      "file": "frame-06.png",
+      "duration_ms": 100
+    },
+    {
+      "file": "frame-07.png",
+      "duration_ms": 100
+    },
+    {
+      "file": "frame-08.png",
+      "duration_ms": 100
+    },
+    {
+      "file": "frame-09.png",
+      "duration_ms": 100
+    },
+    {
+      "file": "frame-10.png",
+      "duration_ms": 100
+    },
+    {
+      "file": "frame-11.png",
+      "duration_ms": 100
+    },
+    {
+      "file": "frame-12.png",
+      "duration_ms": 100
+    },
+    {
+      "file": "frame-13.png",
+      "duration_ms": 100
+    },
+    {
+      "file": "frame-14.png",
+      "duration_ms": 100
+    },
+    {
+      "file": "frame-15.png",
+      "duration_ms": 100
+    },
+    {
+      "file": "frame-16.png",
+      "duration_ms": 100
+    },
+    {
+      "file": "frame-17.png",
+      "duration_ms": 100
+    },
+    {
+      "file": "frame-18.png",
+      "duration_ms": 100
+    },
+    {
+      "file": "frame-19.png",
+      "duration_ms": 100
+    },
+    {
+      "file": "frame-20.png",
+      "duration_ms": 100
+    },
+    {
+      "file": "frame-21.png",
+      "duration_ms": 100
+    },
+    {
+      "file": "frame-22.png",
+      "duration_ms": 100
+    },
+    {
+      "file": "frame-23.png",
+      "duration_ms": 100
+    }
+  ],
+  "anchor_px": [
+    4,
+    19
+  ],
+  "sampler": "nearest"
+}

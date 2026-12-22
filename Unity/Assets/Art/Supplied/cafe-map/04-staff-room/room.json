@@ -1,0 +1,675 @@
+{
+  "room_id": 4,
+  "display_name": "04 숙직실",
+  "grid_size_tiles": [
+    12,
+    9
+  ],
+  "tile_px": [
+    32,
+    32
+  ],
+  "floor_origin_px": [
+    16,
+    64
+  ],
+  "canvas_px": [
+    416,
+    368
+  ],
+  "doors": [
+    {
+      "code": "A",
+      "name": "로비 문",
+      "type": "문",
+      "foot": "(4, 0)–(5, 0)",
+      "access": null,
+      "day": "공통",
+      "note": "출입 / 02 로비 C",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        4,
+        0,
+        5,
+        0
+      ],
+      "access_tiles": [],
+      "facing": "north",
+      "tiles": [
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ]
+      ],
+      "target_room": 2,
+      "target_code": "C"
+    },
+    {
+      "code": "B",
+      "name": "하부 우회로 문",
+      "type": "문",
+      "foot": "(11, 4)–(11, 5)",
+      "access": null,
+      "day": "공통",
+      "note": "출입 / 11 하부 우회로 A",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        11,
+        4,
+        11,
+        5
+      ],
+      "access_tiles": [],
+      "facing": "east",
+      "tiles": [
+        [
+          11,
+          4
+        ],
+        [
+          11,
+          5
+        ]
+      ],
+      "target_room": 11,
+      "target_code": "A"
+    }
+  ],
+  "placements": [
+    {
+      "code": "F1",
+      "name": "침대",
+      "type": "가구",
+      "foot": "(1, 2)–(3, 3)",
+      "access": null,
+      "day": "공통",
+      "note": "이동을 막는 구조물",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "staff-bed"
+      ]
+    },
+    {
+      "code": "F2",
+      "name": "직원 책상",
+      "type": "가구",
+      "foot": "(7, 2)–(9, 2)",
+      "access": null,
+      "day": "공통",
+      "note": "이동을 막는 구조물",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        7,
+        2,
+        9,
+        2
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "staff-desk"
+      ]
+    },
+    {
+      "code": "F3",
+      "name": "사물함",
+      "type": "가구",
+      "foot": "(1, 6)–(2, 7)",
+      "access": null,
+      "day": "공통",
+      "note": "이동을 막는 구조물",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        1,
+        6,
+        2,
+        7
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "staff-lockers"
+      ]
+    },
+    {
+      "code": "F4",
+      "name": "테이블",
+      "type": "가구",
+      "foot": "(7, 6)–(8, 6)",
+      "access": null,
+      "day": "공통",
+      "note": "이동을 막는 구조물",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        7,
+        6,
+        8,
+        6
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "staff-table"
+      ]
+    },
+    {
+      "code": "I1",
+      "name": "직원 기록",
+      "type": "집기",
+      "foot": "(8, 3)",
+      "access": "(9, 3)",
+      "day": "공통",
+      "note": "직원 기록 조사 후보",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        8,
+        3,
+        8,
+        3
+      ],
+      "access_tiles": [
+        [
+          9,
+          3
+        ]
+      ],
+      "blocks_movement_in_preview": false,
+      "asset_ids": [
+        "employee-record"
+      ]
+    },
+    {
+      "code": "P",
+      "name": "하부 우회 장치",
+      "type": "퍼즐",
+      "foot": "(8, 4)",
+      "access": "(9, 4)",
+      "day": "공통",
+      "note": "홀 방향 잠금 해제. 퍼즐 내용 미정",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        8,
+        4,
+        8,
+        4
+      ],
+      "access_tiles": [
+        [
+          9,
+          4
+        ]
+      ],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "lower-detour-lock"
+      ]
+    },
+    {
+      "code": "I2",
+      "name": "제어 컴퓨터",
+      "type": "집기",
+      "foot": "(7, 2)",
+      "access": "(7, 3)",
+      "day": "5",
+      "note": "네 장소에서 얻은 숫자를 규칙서 순서로 입력",
+      "basis": "문서 요구 / 좌표 제안",
+      "source": "D5",
+      "occupied": [
+        7,
+        2,
+        7,
+        2
+      ],
+      "access_tiles": [
+        [
+          7,
+          3
+        ]
+      ],
+      "blocks_movement_in_preview": false,
+      "asset_ids": [
+        "staff-terminal"
+      ]
+    },
+    {
+      "code": "I3",
+      "name": "그림자·A의 컵·명찰 제시",
+      "type": "집기",
+      "foot": "(7, 6)–(8, 6)",
+      "access": "(7, 5)",
+      "day": "5",
+      "note": "붕대와 번호 확인 → 명찰 제시 → 컵 획득·후반에 돌려주기",
+      "basis": "문서 요구 / 좌표 제안",
+      "source": "D5",
+      "occupied": [
+        7,
+        6,
+        8,
+        6
+      ],
+      "access_tiles": [
+        [
+          7,
+          5
+        ]
+      ],
+      "blocks_movement_in_preview": false,
+      "asset_ids": [
+        "employee-shadow",
+        "employee-cup",
+        "employee-badge-target"
+      ]
+    },
+    {
+      "code": "T",
+      "name": "함정 표식 후보",
+      "type": "칸",
+      "foot": "(5, 5)",
+      "access": "(5, 6)",
+      "day": "4",
+      "note": "함정 설치 후보 검토",
+      "basis": "문서 요구 / 좌표 제안",
+      "source": "D4",
+      "occupied": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "access_tiles": [
+        [
+          5,
+          6
+        ]
+      ],
+      "blocks_movement_in_preview": false,
+      "asset_ids": [
+        "trap-marker",
+        "trap-installed"
+      ]
+    },
+    {
+      "code": "N",
+      "name": "CCTV 암호 숫자 ②",
+      "type": "칸",
+      "foot": "(6, 2)",
+      "access": "(6, 3)",
+      "day": "5",
+      "note": "숙직실 사장 순서. 단서 위치 제안",
+      "basis": "문서 요구 / 좌표 제안",
+      "source": "D5",
+      "occupied": [
+        6,
+        2,
+        6,
+        2
+      ],
+      "access_tiles": [
+        [
+          6,
+          3
+        ]
+      ],
+      "blocks_movement_in_preview": false,
+      "asset_ids": [
+        "cctv-number"
+      ]
+    }
+  ],
+  "blocked_tiles": [
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      7,
+      2
+    ],
+    [
+      8,
+      2
+    ],
+    [
+      9,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      8,
+      4
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      7,
+      6
+    ],
+    [
+      8,
+      6
+    ],
+    [
+      1,
+      7
+    ],
+    [
+      2,
+      7
+    ]
+  ],
+  "validation": {
+    "reachable_tile_count": 92,
+    "walkable_tile_count": 92,
+    "all_doors_and_interaction_access_reachable": true,
+    "assumption": "Grid reachability with no active hazards and open doors."
+  },
+  "preview_order_back_to_front": [
+    "room",
+    "contact-shadows",
+    "staff-bed",
+    "staff-desk",
+    "staff-lockers",
+    "staff-table",
+    "employee-record",
+    "staff-terminal",
+    "lower-detour-lock"
+  ],
+  "layers": [
+    {
+      "id": "staff-bed",
+      "kind": "furniture",
+      "source_code": "F1",
+      "file": "furniture/staff-bed.png",
+      "top_left_px": [
+        52,
+        131
+      ],
+      "size_px": [
+        88,
+        58
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "sort_y_px": 189
+    },
+    {
+      "id": "staff-desk",
+      "kind": "furniture",
+      "source_code": "F2",
+      "file": "furniture/staff-desk.png",
+      "top_left_px": [
+        242,
+        130
+      ],
+      "size_px": [
+        92,
+        28
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "sort_y_px": 158
+    },
+    {
+      "id": "staff-lockers",
+      "kind": "furniture",
+      "source_code": "F3",
+      "file": "furniture/staff-lockers.png",
+      "top_left_px": [
+        51,
+        259
+      ],
+      "size_px": [
+        58,
+        58
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "sort_y_px": 317
+    },
+    {
+      "id": "staff-table",
+      "kind": "furniture",
+      "source_code": "F4",
+      "file": "furniture/staff-table.png",
+      "top_left_px": [
+        242,
+        258
+      ],
+      "size_px": [
+        60,
+        28
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "sort_y_px": 286
+    },
+    {
+      "id": "employee-record",
+      "kind": "interactives",
+      "source_code": "I1",
+      "file": "interactives/employee-record.png",
+      "top_left_px": [
+        279,
+        164
+      ],
+      "size_px": [
+        18,
+        19
+      ],
+      "visible_default": true,
+      "preview_state": false
+    },
+    {
+      "id": "staff-terminal",
+      "kind": "interactives",
+      "source_code": "I2",
+      "file": "interactives/staff-terminal.png",
+      "top_left_px": [
+        244,
+        117
+      ],
+      "size_px": [
+        23,
+        29
+      ],
+      "visible_default": true,
+      "preview_state": false
+    },
+    {
+      "id": "lower-detour-lock",
+      "kind": "interactives",
+      "source_code": "P",
+      "file": "interactives/lower-detour-lock.png",
+      "top_left_px": [
+        276,
+        195
+      ],
+      "size_px": [
+        24,
+        25
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "state": "shared_lower_detour"
+    },
+    {
+      "id": "employee-shadow",
+      "kind": "effects",
+      "source_code": "I3",
+      "file": "effects/employee-shadow.png",
+      "top_left_px": [
+        280,
+        232
+      ],
+      "size_px": [
+        21,
+        52
+      ],
+      "visible_default": false,
+      "preview_state": false,
+      "day": 5
+    },
+    {
+      "id": "employee-cup",
+      "kind": "interactives",
+      "source_code": "I3",
+      "file": "interactives/employee-cup.png",
+      "top_left_px": [
+        260,
+        264
+      ],
+      "size_px": [
+        7,
+        6
+      ],
+      "visible_default": false,
+      "preview_state": false,
+      "day": 5
+    },
+    {
+      "id": "employee-badge-target",
+      "kind": "interactives",
+      "source_code": "I3",
+      "file": "interactives/employee-badge-target.png",
+      "top_left_px": [
+        274,
+        264
+      ],
+      "size_px": [
+        12,
+        8
+      ],
+      "visible_default": false,
+      "preview_state": false,
+      "day": 5
+    },
+    {
+      "id": "trap-marker",
+      "kind": "effects",
+      "source_code": "T",
+      "file": "effects/trap-marker.png",
+      "top_left_px": [
+        181,
+        206
+      ],
+      "size_px": [
+        23,
+        44
+      ],
+      "visible_default": false,
+      "preview_state": false,
+      "state": "available"
+    },
+    {
+      "id": "trap-installed",
+      "kind": "effects",
+      "source_code": "T",
+      "file": "effects/trap-installed.png",
+      "top_left_px": [
+        179,
+        236
+      ],
+      "size_px": [
+        26,
+        16
+      ],
+      "visible_default": false,
+      "preview_state": false,
+      "state": "installed"
+    },
+    {
+      "id": "cctv-number",
+      "kind": "effects",
+      "source_code": "N",
+      "file": "effects/cctv-number.png",
+      "top_left_px": [
+        221,
+        139
+      ],
+      "size_px": [
+        6,
+        10
+      ],
+      "visible_default": false,
+      "preview_state": false,
+      "state": "day05_cctv_only"
+    },
+    {
+      "id": "contact-shadows",
+      "kind": "effects",
+      "source_code": null,
+      "file": "effects/contact-shadows.png",
+      "top_left_px": [
+        50,
+        150
+      ],
+      "size_px": [
+        284,
+        173
+      ],
+      "visible_default": true,
+      "preview_state": false
+    },
+    {
+      "id": "room",
+      "kind": "background",
+      "source_code": null,
+      "file": "background/room.png",
+      "top_left_px": [
+        0,
+        0
+      ],
+      "size_px": [
+        416,
+        368
+      ],
+      "visible_default": true,
+      "preview_state": false
+    }
+  ]
+}

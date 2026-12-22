@@ -33,11 +33,15 @@ namespace NightCafe
         private Text feedTitle;
         private CafeInteractable nearest;
         private int cameraIndex, menuIndex;
+        private string[] rulePages;
+        private int rulePage;
         private Button[] menuButtons;
         private float toastUntil, pulseClock, clatterAt;
         private bool pouring;
+        private bool audioPausedBeforePause;
         private float cupAnimationTime;
         public AudioSource sound;
+        public NightAudio audioCues;
         private AudioClip clatter;
         private float floodAtResolution;
 
@@ -64,10 +68,12 @@ namespace NightCafe
             view.Bind(this);
             clatter = MakeClatter();
             BeginShift();
+            RegisterStorages();
+            if (Day == 1) audioCues?.Play(audioCues.bell, .55f);
             World.Player.RegisterGroundObjects(World.transform);
             if (Routes != null) World.Player.RegisterGroundObjects(Routes.routeObjects.transform);
             RefreshInventory();
-            Toast("감시실 책상에서 손전등을 챙기고 CCTV를 확인하자.", 7);
+            Toast("감시실 책상 서랍에서 손전등을 챙기고 CCTV를 확인하자.", 7);
             if (Day == 1 && Array.IndexOf(Environment.GetCommandLineArgs(), "-foundationSmokeTest") >= 0)
                 new GameObject("Foundation Smoke Test").AddComponent<FoundationSmokeTest>().game = this;
         }
@@ -117,7 +123,21 @@ namespace NightCafe
             RefreshInventory();
         }
 
-        private void LateUpdate() => UpdateSight();
+        private void LateUpdate()
+        {
+            UpdateSight();
+            if (Session != null) RefreshStorageLabels();
+            if (audioCues == null || Session == null) return;
+            float remaining = Day switch
+            {
+                1 => Phase == ShiftPhase.Incident ? Session.Remaining : 0,
+                2 or 3 => Phase is ShiftPhase.Surveillance or ShiftPhase.Incident ? laterShift.Remaining : 0,
+                4 => Phase == ShiftPhase.Incident ? Fourth.Remaining : 0,
+                _ => Phase == ShiftPhase.Incident && !Fifth.Frozen ? Fifth.Remaining : 0
+            };
+            audioCues.Countdown(remaining, InventoryOpen || overlay == Overlay.Pause);
+            audioCues.Interference(overlay == Overlay.Cctv && story != null && story.feedEffect.activeSelf);
+        }
 
         private void HandleInput()
         {
@@ -130,8 +150,10 @@ namespace NightCafe
                 else
                 {
                     bool reopenInventory = returnToInventory;
+                    var storageToReopen = readingStorage;
                     CloseOverlay();
-                    if (reopenInventory) OpenInventory();
+                    if (reopenInventory && storageToReopen != null) OpenStorage(storageToReopen);
+                    else if (reopenInventory) OpenInventory();
                 }
                 return;
             }
@@ -145,7 +167,21 @@ namespace NightCafe
             {
                 MenuInput(); return;
             }
-            if (overlay == Overlay.Reading || overlay == Overlay.Rules) return;
+            if (overlay == Overlay.Rules)
+            {
+                if (rulePages != null)
+                {
+                    int page = Mathf.Clamp(rulePage + CafeUi.Arrow(keys).x, 0, rulePages.Length - 1);
+                    if (page != rulePage)
+                    {
+                        rulePage = page;
+                        ShowRulePage();
+                        audioCues?.Play(audioCues.paper);
+                    }
+                }
+                return;
+            }
+            if (overlay == Overlay.Reading) return;
             if (overlay == Overlay.StoryForm) { HandleStoryForm(keys); return; }
             if (overlay == Overlay.Detour)
             {
@@ -170,7 +206,7 @@ namespace NightCafe
             Vector2 player = World.Player.PlanPosition;
             foreach (var item in World.Interactables)
             {
-                if (!item.isActiveAndEnabled) continue;
+                if (!item.isActiveAndEnabled || storageSources.Contains(item)) continue;
                 Vector2 target = item.InteractionPoint;
                 float distance = Vector2.Distance(player, target);
                 if (distance >= closest) continue;
@@ -188,7 +224,7 @@ namespace NightCafe
 
         public void Interact(CafeInteractable item)
         {
-            if (InputBlocked || item == null || !item.isActiveAndEnabled) return;
+            if (InputBlocked || item == null || !item.isActiveAndEnabled || storageSources.Contains(item)) return;
             if (TryRoute(item)) return;
             switch (item.kind)
             {
@@ -196,6 +232,7 @@ namespace NightCafe
                     if (CafeWorld.RoomLayer(World.Player.PlanPosition) == 8) OpenCctv();
                     break;
                 case InteractionKind.Story: UseStoryTask(item); break;
+                case InteractionKind.Storage: OpenStorage(item.GetComponent<CafeStorage>()); break;
                 case InteractionKind.NightTask:
                     if(item.nightAction==NightAction.Microwave) StartCoroutine(HeatMilk());
                     else UseNightTask(item);
@@ -216,7 +253,11 @@ namespace NightCafe
                     }
                     break;
                 case InteractionKind.Ingredient:
-                    if (Session.Collect(item.ingredient)) Toast(item.title + " 획득. Tab 인벤토리에서 장착하면 손에 들 수 있다.");
+                    if (Session.Collect(item.ingredient))
+                    {
+                        audioCues?.Play(audioCues.pickup);
+                        Toast(item.title + " 획득. Tab 인벤토리에서 장착하면 손에 들 수 있다.");
+                    }
                     else Toast(Session.Phase == ShiftPhase.Incident ? "이미 가지고 있는 재료다." : "지금은 재료가 필요하지 않다.");
                     break;
                 case InteractionKind.Cup:
@@ -246,6 +287,7 @@ namespace NightCafe
                 return false;
             }
             item.gameObject.SetActive(false);
+            audioCues?.Play(audioCues.pickup);
             return true;
         }
 
@@ -282,6 +324,7 @@ namespace NightCafe
 
         private void OpenRecipe()
         {
+            if (!Session.RecipeRead) audioCues?.Play(audioCues.pickup);
             Session.RecipeRead = true;
             string order = string.Join("  →  ", Array.ConvertAll(tuning.recipe, GameTuning.IngredientName));
             Read("접힌 카페 레시피", "CAFÉ MOCHA\n\n에스프레소에 초콜릿 소스를 먼저 녹이고 데운 우유를 섞는다.\n\n★ " + order + " ★\n\n사장 메모: 순서가 바뀌면 맛이 달라져요.\n\n우유는 전자레인지에서 90~120초 데운다.\n재료는 카운터 제조 공간에 보관.\n엉뚱한 재료는 넣지 말 것.");
@@ -297,7 +340,12 @@ namespace NightCafe
 
         public void CloseOverlay()
         {
+            if (overlay == Overlay.Pause) AudioListener.pause = audioPausedBeforePause;
+            audioCues?.Interference(false);
+            if (story != null && story.monitorDisplay != null) story.monitorDisplay.sprite = story.monitorOn;
             returnToInventory = false;
+            readingStorage = null;
+            rulePages = null;
             CloseInventory();
             if(story != null && story.form != null) story.form.SetActive(false);
             if (overlay == Overlay.Detour)
@@ -319,15 +367,32 @@ namespace NightCafe
             if (Day >= 4) { OpenAdvancedNotes(); return; }
             if (laterShift != null)
             {
-                view.readingTitle.text = "전 알바생의 노트";
-                view.readingBody.text = Day == 2
-                    ? "문구가 드러난 동안 뒤를 한 번에 돌아보지 마십시오.\n방향을 바꿀 때는 옆을 먼저 보십시오.\n\n붉은 흔적은 따뜻하게 불린 뒤 닦으십시오."
-                    : "빈자리에 손님이 보이면 의자를 빼 주십시오.\n분필이 혼자 움직이더라도 칠판의 글씨를 지우지 마십시오.\n두 문장 모두 지웠다가 덧쓴 자국이 남아 있다.\n\n홀 연결 복도는 CCTV 지도에서 확인할 수 있습니다.";
-                view.readingBody.text += "\n\nTab 인벤토리";
-                OpenOverlay(Overlay.Rules, view.reading);
+                if (Day == 2)
+                    OpenRulePages("전 알바생의 노트",
+                        "문구가 드러난 동안 뒤를 한 번에 돌아보지 마십시오.\n방향을 바꿀 때는 옆을 먼저 보십시오.",
+                        "붉은 흔적은 따뜻하게 불린 뒤 닦으십시오.");
+                else OpenRulePages("전 알바생의 노트",
+                    "빈자리에 손님이 보이면 의자를 빼 주십시오.\n홀 연결 복도는 CCTV 지도에서 확인할 수 있습니다.",
+                    "분필이 혼자 움직이더라도 칠판의 글씨를 지우지 마십시오.\n두 문장 모두 지웠다가 덧쓴 자국이 남아 있다.");
                 return;
             }
             OpenOverlay(Overlay.Rules, view.rules);
+            audioCues?.Play(audioCues.paper);
+        }
+
+        private void OpenRulePages(string title, params string[] pages)
+        {
+            OpenOverlay(Overlay.Rules, view.reading);
+            view.readingTitle.text = title;
+            rulePages = pages;
+            rulePage = 0;
+            ShowRulePage();
+            audioCues?.Play(audioCues.paper);
+        }
+
+        private void ShowRulePage()
+        {
+            view.readingBody.text = rulePages[rulePage] + $"\n\n{rulePage + 1} / {rulePages.Length}    ← → 페이지 전환    ·    Tab 인벤토리";
         }
 
         private void Read(string title, string text)
@@ -375,6 +440,8 @@ namespace NightCafe
         {
             if (InputBlocked) return;
             OpenOverlay(Overlay.Pause, view.pause);
+            audioPausedBeforePause = AudioListener.pause;
+            AudioListener.pause = true;
             Time.timeScale = 0;
             menuButtons = view.pauseButtons;
             menuIndex = 0; MarkMenu();
@@ -382,16 +449,23 @@ namespace NightCafe
 
         private void ShowEnd(bool success)
         {
+            if (success && Day < CampaignProgress.LastDay && nightContent != null) CampaignProgress.Save(Day + 1);
             OpenOverlay(success ? Overlay.Complete : Overlay.Failure, success ? view.complete : view.failure);
             if (success) view.completeBody.text = "감시실 문을 닫자, 카페는 다시 조용해졌다.\n\n남은 시간  " + Mathf.CeilToInt(Session.Remaining) + "초     /     잘못된 투입  " + Session.Mistakes + "회";
             RefreshShiftResult(success);
             if(Day>=4) RefreshAdvancedResult(success);
             menuButtons = success ? view.completeButtons : view.failureButtons;
+            if (success && Day == CampaignProgress.LastDay)
+            {
+                view.completeButtons[1].gameObject.SetActive(false);
+                menuButtons = new[] { view.completeButtons[0] };
+            }
             menuIndex = 0; MarkMenu();
         }
 
         public void Retry()
         {
+            audioCues?.StopFailure();
             if(Day>=4) { RetryAdvanced(); return; }
             if (laterShift != null)
             {
@@ -399,6 +473,7 @@ namespace NightCafe
                 return;
             }
             StopAllCoroutines(); pouring = false;
+            DiscardStoredIngredients();
             failureStarted=-1;World.Player.transform.localScale=Vector3.one;
             World.Player.Reach(0);
             CloseOverlay(); Session.RetryIncident(); World.Player.Teleport(CafeWorld.IncidentSpawn);
@@ -459,10 +534,18 @@ namespace NightCafe
         }
         private bool AnimateFirstFailure()
         {
-            if(failureStarted<0) { failureStarted=Time.unscaledTime;CloseOverlay();sound.PlayOneShot(clatter,0.5f); }
+            if (failureStarted < 0)
+            {
+                failureStarted = Time.unscaledTime;
+                CloseOverlay();
+                if (audioCues != null && Session.Remaining <= 0) audioCues.Drown();
+                else sound.PlayOneShot(clatter, .5f);
+            }
             float amount=Mathf.Clamp01((Time.unscaledTime-failureStarted)/tuning.cinematicSeconds);
             World.Player.transform.localScale=new Vector3(1-amount*0.6f,1-amount*0.9f,1);
-            return amount>=1;
+            if (amount < 1) return false;
+            audioCues?.StopFailure();
+            return true;
         }
 
         private void RefreshLocation()
@@ -479,7 +562,8 @@ namespace NightCafe
         }
 
         private bool SprayTakesPriority =>
-            Fourth != null && Fourth.CanSpray && (nearest == null || HunterInSprayRange());
+            Fourth != null && Fourth.CanSpray && HasInInventory(InventoryItem.Extinguisher) &&
+            (nearest == null || HunterInSprayRange());
 
         private void Toast(string text, float duration = 4) { toast.text = text; toastUntil = Time.unscaledTime + duration; }
         private static AudioClip MakeClatter()
@@ -503,7 +587,11 @@ namespace NightCafe
             Application.Quit();
 #endif
         }
-        private void OnDisable() => CloseInventory();
+        private void OnDisable()
+        {
+            if (overlay == Overlay.Pause) AudioListener.pause = audioPausedBeforePause;
+            CloseInventory();
+        }
 
         private void OnDestroy()
         {

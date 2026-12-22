@@ -1,0 +1,13 @@
+{
+  "file": "flashlight-mask.png",
+  "size_px": [
+    128,
+    96
+  ],
+  "pivot_px": [
+    0,
+    48
+  ],
+  "facing": "east",
+  "type": "optional light mask; runtime tint and strength"
+}

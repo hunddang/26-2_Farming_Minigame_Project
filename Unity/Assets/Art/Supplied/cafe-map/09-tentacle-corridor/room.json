@@ -1,0 +1,436 @@
+{
+  "room_id": 9,
+  "display_name": "09 촉수 복도",
+  "grid_size_tiles": [
+    18,
+    8
+  ],
+  "tile_px": [
+    32,
+    32
+  ],
+  "floor_origin_px": [
+    16,
+    64
+  ],
+  "canvas_px": [
+    608,
+    336
+  ],
+  "doors": [
+    {
+      "code": "A",
+      "name": "로비 쪽",
+      "type": "문",
+      "foot": "(0, 3)–(0, 4)",
+      "access": null,
+      "day": "공통",
+      "note": "출입 / 02 로비 E",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        0,
+        3,
+        0,
+        4
+      ],
+      "access_tiles": [],
+      "facing": "west",
+      "tiles": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "target_room": 2,
+      "target_code": "E"
+    },
+    {
+      "code": "B",
+      "name": "홀 쪽",
+      "type": "문",
+      "foot": "(17, 3)–(17, 4)",
+      "access": null,
+      "day": "공통",
+      "note": "출입 / 06 홀 B",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        17,
+        3,
+        17,
+        4
+      ],
+      "access_tiles": [],
+      "facing": "east",
+      "tiles": [
+        [
+          17,
+          3
+        ],
+        [
+          17,
+          4
+        ]
+      ],
+      "target_room": 6,
+      "target_code": "B"
+    }
+  ],
+  "placements": [
+    {
+      "code": "H1",
+      "name": "촉수 위험 구간 1",
+      "type": "위험",
+      "foot": "(5, 0)–(6, 7)",
+      "access": null,
+      "day": "공통·5",
+      "note": "패턴상 비활성일 때 통과",
+      "basis": "원도면 배치 활용 / 행동·세부 위치 검토",
+      "source": "M·D5",
+      "occupied": [
+        5,
+        0,
+        6,
+        7
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": false,
+      "asset_ids": [
+        "hazard-trace-1",
+        "tentacle-active-1"
+      ]
+    },
+    {
+      "code": "H2",
+      "name": "촉수 위험 구간 2",
+      "type": "위험",
+      "foot": "(9, 0)–(10, 7)",
+      "access": null,
+      "day": "공통·5",
+      "note": "패턴상 비활성일 때 통과",
+      "basis": "원도면 배치 활용 / 행동·세부 위치 검토",
+      "source": "M·D5",
+      "occupied": [
+        9,
+        0,
+        10,
+        7
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": false,
+      "asset_ids": [
+        "hazard-trace-2",
+        "tentacle-active-2"
+      ]
+    },
+    {
+      "code": "H3",
+      "name": "촉수 위험 구간 3",
+      "type": "위험",
+      "foot": "(13, 0)–(14, 7)",
+      "access": null,
+      "day": "공통·5",
+      "note": "패턴상 비활성일 때 통과",
+      "basis": "원도면 배치 활용 / 행동·세부 위치 검토",
+      "source": "M·D5",
+      "occupied": [
+        13,
+        0,
+        14,
+        7
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": false,
+      "asset_ids": [
+        "hazard-trace-3",
+        "tentacle-active-3"
+      ]
+    },
+    {
+      "code": "W1",
+      "name": "안전 대기 위치 1",
+      "type": "칸",
+      "foot": "(3, 3)–(3, 4)",
+      "access": null,
+      "day": "공통·5",
+      "note": "다음 촉수 패턴 확인",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        3,
+        3,
+        3,
+        4
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": false,
+      "asset_ids": []
+    },
+    {
+      "code": "W2",
+      "name": "안전 대기 위치 2",
+      "type": "칸",
+      "foot": "(7, 3)–(7, 4)",
+      "access": null,
+      "day": "공통·5",
+      "note": "다음 촉수 패턴 확인",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        7,
+        3,
+        7,
+        4
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": false,
+      "asset_ids": []
+    },
+    {
+      "code": "W3",
+      "name": "안전 대기 위치 3",
+      "type": "칸",
+      "foot": "(11, 3)–(11, 4)",
+      "access": null,
+      "day": "공통·5",
+      "note": "다음 촉수 패턴 확인",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        11,
+        3,
+        11,
+        4
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": false,
+      "asset_ids": []
+    },
+    {
+      "code": "W4",
+      "name": "안전 대기 위치 4",
+      "type": "칸",
+      "foot": "(15, 3)–(15, 4)",
+      "access": null,
+      "day": "공통·5",
+      "note": "다음 촉수 패턴 확인",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        15,
+        3,
+        15,
+        4
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": false,
+      "asset_ids": []
+    },
+    {
+      "code": "I1",
+      "name": "전용 CCTV·마이크",
+      "type": "벽",
+      "foot": "(2, 0)",
+      "access": null,
+      "day": "공통·5",
+      "note": "감시실에서 영상·기계음으로 통과 타이밍 확인",
+      "basis": "원도면 배치 활용 / 행동·세부 위치 검토",
+      "source": "M·D5",
+      "occupied": [
+        2,
+        0,
+        2,
+        0
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "monitoring-camera-and-mic"
+      ]
+    },
+    {
+      "code": "E1",
+      "name": "낙하자 대치 발동 후보",
+      "type": "칸",
+      "foot": "(1, 3)–(1, 4)",
+      "access": null,
+      "day": "4",
+      "note": "낙하자 추격 중 복도 진입 시 고정 대치 연출",
+      "basis": "문서 요구 / 좌표 제안",
+      "source": "D4",
+      "occupied": [
+        1,
+        3,
+        1,
+        4
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": false,
+      "asset_ids": []
+    }
+  ],
+  "blocked_tiles": [
+    [
+      2,
+      0
+    ]
+  ],
+  "validation": {
+    "reachable_tile_count": 143,
+    "walkable_tile_count": 143,
+    "all_doors_and_interaction_access_reachable": true,
+    "assumption": "Grid reachability with no active hazards and open doors."
+  },
+  "preview_order_back_to_front": [
+    "room",
+    "monitoring-camera-and-mic",
+    "tentacle-active-1",
+    "tentacle-active-2",
+    "tentacle-active-3"
+  ],
+  "layers": [
+    {
+      "id": "monitoring-camera-and-mic",
+      "kind": "interactives",
+      "source_code": "I1",
+      "file": "interactives/monitoring-camera-and-mic.png",
+      "top_left_px": [
+        88,
+        40
+      ],
+      "size_px": [
+        19,
+        20
+      ],
+      "visible_default": true,
+      "preview_state": false
+    },
+    {
+      "id": "hazard-trace-1",
+      "kind": "effects",
+      "source_code": "H1",
+      "file": "effects/hazard-trace-1.png",
+      "top_left_px": [
+        195,
+        68
+      ],
+      "size_px": [
+        27,
+        14
+      ],
+      "visible_default": false,
+      "preview_state": false,
+      "state": "dormant"
+    },
+    {
+      "id": "tentacle-active-1",
+      "kind": "effects",
+      "source_code": "H1",
+      "file": "effects/tentacle-active-1.png",
+      "top_left_px": [
+        182,
+        50
+      ],
+      "size_px": [
+        56,
+        284
+      ],
+      "visible_default": false,
+      "preview_state": true,
+      "state": "active",
+      "solid_only_when_active": true
+    },
+    {
+      "id": "hazard-trace-2",
+      "kind": "effects",
+      "source_code": "H2",
+      "file": "effects/hazard-trace-2.png",
+      "top_left_px": [
+        323,
+        68
+      ],
+      "size_px": [
+        27,
+        14
+      ],
+      "visible_default": false,
+      "preview_state": false,
+      "state": "dormant"
+    },
+    {
+      "id": "tentacle-active-2",
+      "kind": "effects",
+      "source_code": "H2",
+      "file": "effects/tentacle-active-2.png",
+      "top_left_px": [
+        307,
+        50
+      ],
+      "size_px": [
+        54,
+        284
+      ],
+      "visible_default": false,
+      "preview_state": true,
+      "state": "active",
+      "solid_only_when_active": true
+    },
+    {
+      "id": "hazard-trace-3",
+      "kind": "effects",
+      "source_code": "H3",
+      "file": "effects/hazard-trace-3.png",
+      "top_left_px": [
+        451,
+        68
+      ],
+      "size_px": [
+        27,
+        14
+      ],
+      "visible_default": false,
+      "preview_state": false,
+      "state": "dormant"
+    },
+    {
+      "id": "tentacle-active-3",
+      "kind": "effects",
+      "source_code": "H3",
+      "file": "effects/tentacle-active-3.png",
+      "top_left_px": [
+        441,
+        50
+      ],
+      "size_px": [
+        53,
+        284
+      ],
+      "visible_default": false,
+      "preview_state": true,
+      "state": "active",
+      "solid_only_when_active": true
+    },
+    {
+      "id": "room",
+      "kind": "background",
+      "source_code": null,
+      "file": "background/room.png",
+      "top_left_px": [
+        0,
+        0
+      ],
+      "size_px": [
+        608,
+        336
+      ],
+      "visible_default": true,
+      "preview_state": false
+    }
+  ],
+  "hazard_transition": "Apply collision to H1-H3 only when each individual phase is active."
+}

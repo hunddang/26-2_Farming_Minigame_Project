@@ -14,17 +14,24 @@ namespace NightCafe
         private LaterShift laterShift;
         private AudioClip scratch;
         private float failureStarted = -1;
+        private bool restoringEquipment;
         public int Day { get; private set; } = 1;
         public LaterShift Later => laterShift;
         public ShiftPhase Phase => Fourth?.Phase ?? Fifth?.Phase ?? laterShift?.Phase ?? Session?.Phase ?? ShiftPhase.Surveillance;
         private NightRoutes Routes => nightContent == null ? null : nightContent.routes;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        public static void ResetCampaignEntry()
+        private static void ResetCampaignEntry()
         {
             pendingDay = 1;
             pendingRuleBook = false;
             pendingFlashlight = default;
+        }
+
+        internal static void EnterCampaignAt(int day)
+        {
+            ResetCampaignEntry();
+            pendingDay = day;
         }
 
         private void BeginShift()
@@ -32,11 +39,13 @@ namespace NightCafe
             Day = pendingDay;
             ownsRuleBook = pendingRuleBook;
             ownsFlashlight = pendingFlashlight.owned;
+            restoringEquipment = true;
             if (pendingFlashlight.equipped) SetEquippedItem(InventoryItem.Flashlight, powerOn: pendingFlashlight.powered);
+            restoringEquipment = false;
             ResetCampaignEntry();
             if (nightContent == null) Day = 1;
             view.completeButtons[0].GetComponentInChildren<Text>().text =
-                Day < 5 && nightContent != null ? "다음 밤 시작" : "시작 화면으로";
+                Day < CampaignProgress.LastDay && nightContent != null ? "다음 밤 시작" : "시작 화면으로";
             if (Routes != null) Routes.Activate(World,Day);
             InitializeSight();
             if (World.FlashlightPickup != null) World.FlashlightPickup.gameObject.SetActive(!ownsFlashlight);
@@ -54,7 +63,7 @@ namespace NightCafe
 
         public void FinishShift()
         {
-            if (Phase == ShiftPhase.Complete && Day < 5 && nightContent != null) LoadShift(Day + 1);
+            if (Phase == ShiftPhase.Complete && Day < CampaignProgress.LastDay && nightContent != null) LoadShift(Day + 1);
             else ReturnToLobby();
         }
 
@@ -62,8 +71,8 @@ namespace NightCafe
         {
             CloseOverlay();
             pendingDay = day;
-            pendingRuleBook = ownsRuleBook;
-            pendingFlashlight = (ownsFlashlight, FlashlightEquipped, World.Player.FlashlightOn);
+            pendingRuleBook = ownsRuleBook && !deposited.Contains(InventoryItem.RuleBook);
+            pendingFlashlight = (ownsFlashlight && !deposited.Contains(InventoryItem.Flashlight), FlashlightEquipped, World.Player.FlashlightOn);
             SceneManager.LoadScene(gameObject.scene.name);
         }
 
@@ -97,8 +106,17 @@ namespace NightCafe
         private void UseNightTask(CafeInteractable item, bool alternate = false)
         {
             if (laterShift == null) return;
+            if ((item.nightAction is NightAction.Sink or NightAction.Warmer) && !HasInInventory(InventoryItem.WaterCup))
+            { Toast("선반에서 컵을 꺼내야 한다."); return; }
+            if (item.nightAction == NightAction.Board && !laterShift.BoardErased && !HasInInventory(InventoryItem.Eraser))
+            { Toast("창고 수납함에서 칠판지우개를 챙기자."); return; }
+            bool hadCloth = laterShift.HasCloth, hadEraser = laterShift.HasEraser;
+            var previousWater = laterShift.Water;
             bool wasStacked = item.nightAction == NightAction.Chair && laterShift.Stacked[item.taskIndex];
             string message = laterShift.Act(item.nightAction, item.taskIndex, alternate, nightContent.ChalkIdle, HeldItem);
+            if ((!hadCloth && laterShift.HasCloth) || (!hadEraser && laterShift.HasEraser) ||
+                (previousWater == WaterState.None && laterShift.Water == WaterState.Empty))
+                audioCues?.Play(audioCues.pickup);
             if (!wasStacked && item.nightAction == NightAction.Chair && laterShift.Stacked[item.taskIndex])
             {
                 item.Highlight(false);
@@ -122,10 +140,14 @@ namespace NightCafe
                 return true;
             }
             if (!Routes.Enter(item, World.Player)) return false;
+            audioCues?.Play(audioCues.door);
             int destination = CafeWorld.RoomLayer(World.Player.PlanPosition);
             if(Day==5 && Fifth.Stage==FinaleStage.Escort)
             {
                 story.spirit.position=InsideRoom(World.Player.PlanPosition+Vector2.left*0.8f,destination);SetLayer(story.spirit,destination);
+                if (story.spiritDisplay != null)
+                    story.spiritDisplay.sprite = destination == 16 ? story.spiritExit :
+                        destination == 10 ? story.spiritHall : story.spiritStaff;
             }
             TryCorridorConfrontation(destination);
             if (nearest != null) nearest.Highlight(false);

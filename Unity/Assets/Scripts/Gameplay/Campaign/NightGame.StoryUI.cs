@@ -49,16 +49,19 @@ namespace NightCafe
             Vector2Int direction = CafeUi.Arrow(keys);
             if (formSubmit != null)
             {
+                bool typed = direction != Vector2Int.zero;
                 digitIndex = Mathf.Clamp(digitIndex + direction.x, 0, formDigits.Length - 1);
                 formDigits[digitIndex] = (formDigits[digitIndex] + direction.y + 10) % 10;
                 for (int i = 0; i < 10; i++)
                 {
                     Key key = i == 0 ? Key.Digit0 : (Key)((int)Key.Digit1 + i - 1);
                     if (!keys[key].wasPressedThisFrame) continue;
+                    typed = true;
                     formDigits[digitIndex] = i;
                     digitIndex = Mathf.Min(digitIndex + 1, formDigits.Length - 1);
                 }
                 ShowFormDigits();
+                if (typed || keys.eKey.wasPressedThisFrame) audioCues?.Type();
             }
             else
             {
@@ -118,14 +121,16 @@ namespace NightCafe
             yield return Movie("카페 밖으로 나온 뒤의 감시실.\n의자가 CCTV 모니터 정면으로 돌아간다. 붕대를 감싼 손의 윤곽이 편안히 내려앉았다.\n초침 소리와 함께 천천히 어두워진다.", tuning.cinematicSeconds * 2,
                 amount=>{ story.securityChair.rotation=Quaternion.Euler(0,0,180*(1-amount));
                     foreach(var part in story.spirit.GetComponentsInChildren<SpriteRenderer>()) { var color=part.color;color.a=1-amount;part.color=color; } });
+            CampaignProgress.Clear();
             ShowEnd(true);
         }
         private void RefreshAdvancedResult(bool success)
         {
             view.completeHeader.text = Day == 5 ? "LAST SHIFT COMPLETE" : "SHIFT COMPLETE  /  04";
             view.failureHeader.text = $"INCIDENT LOST  /  {Day:00}";
-            view.completeTitle.text = Day == 5 ? "마지막 근무 종료" : "네 번째 밤이 끝났다";
-            view.completeBody.text = Day == 5 ? "남은 사람의 퇴실이 확인되었다.\n두 사람은 함께 문을 나섰다." : "낙하자가 그물에 포획되었다.\n감시실의 모니터에 마지막 근무가 표시된다.";
+            view.completeTitle.text = Day == 5 ? "모든 근무 완료" : "네 번째 밤이 끝났다";
+            view.completeBody.text = Day == 5 ? "1~5일차를 모두 마쳤습니다." : "낙하자가 그물에 포획되었다.\n감시실의 모니터에 마지막 근무가 표시된다.";
+            if (success && Day == 5) view.completeButtons[0].GetComponentInChildren<UnityEngine.UI.Text>().text = "로비로 돌아가기";
             view.failureTitle.text = Day == 5 ? "화면 안의 근무자" : "천장 위로 사라졌다";
             view.failureBody.text = Day == 5 ? Fifth.Failure + "\n\n시간 정지 이후의 기록과 소지품, 해결 상태를 가지고 재도전한다." : Fourth.Failure;
             view.failureButtons[0].GetComponentInChildren<UnityEngine.UI.Text>().text = Day == 5 && Fifth.Frozen ? "시간 정지 직후로" : "이 밤 다시 시작";

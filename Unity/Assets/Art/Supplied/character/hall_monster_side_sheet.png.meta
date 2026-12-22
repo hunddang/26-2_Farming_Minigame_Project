@@ -1,0 +1,442 @@
+fileFormatVersion: 2
+guid: a84dd09f0e1cbad4986edc94526fd316
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6514948560280172495
+    second: hall_monster_side_sheet_0
+  - first:
+      213: -4884887571241866452
+    second: hall_monster_side_sheet_1
+  - first:
+      213: -3813589554057662711
+    second: hall_monster_side_sheet_2
+  - first:
+      213: 8629666378837084490
+    second: hall_monster_side_sheet_3
+  - first:
+      213: 2836906017231516112
+    second: hall_monster_side_sheet_4
+  - first:
+      213: -8076872241820158349
+    second: hall_monster_side_sheet_5
+  - first:
+      213: -5579703682569796632
+    second: hall_monster_side_sheet_6
+  - first:
+      213: -2593226194297655290
+    second: hall_monster_side_sheet_7
+  - first:
+      213: -4832502083839567219
+    second: hall_monster_side_sheet_8
+  - first:
+      213: 5916144818072875754
+    second: hall_monster_side_sheet_9
+  - first:
+      213: 5104560377775176290
+    second: hall_monster_side_sheet_10
+  - first:
+      213: -7217160253102378513
+    second: hall_monster_side_sheet_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: hall_monster_side_sheet_0
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 347
+        width: 392
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 138ce865dc04695a0800000000000000
+      internalID: -6514948560280172495
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hall_monster_side_sheet_1
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 347
+        width: 403
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2b686c92a4653cb0800000000000000
+      internalID: -4884887571241866452
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hall_monster_side_sheet_2
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 328
+        width: 407
+        height: 139
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90fa04f7188631bc0800000000000000
+      internalID: -3813589554057662711
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hall_monster_side_sheet_3
+      rect:
+        serializedVersion: 2
+        x: 1257
+        y: 324
+        width: 392
+        height: 148
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4947b089dbb2c770800000000000000
+      internalID: 8629666378837084490
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hall_monster_side_sheet_4
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 162
+        width: 338
+        height: 149
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d1b04afdf6be5720800000000000000
+      internalID: 2836906017231516112
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hall_monster_side_sheet_5
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 162
+        width: 327
+        height: 146
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 376b81a3d7f29ef80800000000000000
+      internalID: -8076872241820158349
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hall_monster_side_sheet_6
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 162
+        width: 353
+        height: 145
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e30d703019e092b0800000000000000
+      internalID: -5579703682569796632
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hall_monster_side_sheet_7
+      rect:
+        serializedVersion: 2
+        x: 1259
+        y: 162
+        width: 361
+        height: 149
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60076aa0482030cd0800000000000000
+      internalID: -2593226194297655290
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hall_monster_side_sheet_8
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 0
+        width: 371
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8a586c55f08fecb0800000000000000
+      internalID: -4832502083839567219
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hall_monster_side_sheet_9
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 0
+        width: 366
+        height: 143
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae27001fd5e5a1250800000000000000
+      internalID: 5916144818072875754
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hall_monster_side_sheet_10
+      rect:
+        serializedVersion: 2
+        x: 839
+        y: 0
+        width: 362
+        height: 148
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26ab2d35e9a07d640800000000000000
+      internalID: 5104560377775176290
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hall_monster_side_sheet_11
+      rect:
+        serializedVersion: 2
+        x: 1259
+        y: 23
+        width: 349
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe1b3caecfe77db90800000000000000
+      internalID: -7217160253102378513
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      hall_monster_side_sheet_0: -6514948560280172495
+      hall_monster_side_sheet_1: -4884887571241866452
+      hall_monster_side_sheet_10: 5104560377775176290
+      hall_monster_side_sheet_11: -7217160253102378513
+      hall_monster_side_sheet_2: -3813589554057662711
+      hall_monster_side_sheet_3: 8629666378837084490
+      hall_monster_side_sheet_4: 2836906017231516112
+      hall_monster_side_sheet_5: -8076872241820158349
+      hall_monster_side_sheet_6: -5579703682569796632
+      hall_monster_side_sheet_7: -2593226194297655290
+      hall_monster_side_sheet_8: -4832502083839567219
+      hall_monster_side_sheet_9: 5916144818072875754
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

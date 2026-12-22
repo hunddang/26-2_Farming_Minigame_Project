@@ -1,0 +1,1619 @@
+{
+  "room_id": 6,
+  "display_name": "06 홀",
+  "grid_size_tiles": [
+    20,
+    12
+  ],
+  "tile_px": [
+    32,
+    32
+  ],
+  "floor_origin_px": [
+    16,
+    64
+  ],
+  "canvas_px": [
+    672,
+    464
+  ],
+  "doors": [
+    {
+      "code": "A",
+      "name": "하부 우회로 문",
+      "type": "문",
+      "foot": "(0, 2)–(0, 3)",
+      "access": null,
+      "day": "공통",
+      "note": "출입 / 11 하부 우회로 B",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        0,
+        2,
+        0,
+        3
+      ],
+      "access_tiles": [],
+      "facing": "west",
+      "tiles": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "target_room": 11,
+      "target_code": "B"
+    },
+    {
+      "code": "B",
+      "name": "촉수 복도 문",
+      "type": "문",
+      "foot": "(0, 7)–(0, 8)",
+      "access": null,
+      "day": "공통",
+      "note": "출입 / 09 촉수 복도 B",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        0,
+        7,
+        0,
+        8
+      ],
+      "access_tiles": [],
+      "facing": "west",
+      "tiles": [
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ]
+      ],
+      "target_room": 9,
+      "target_code": "B"
+    },
+    {
+      "code": "C",
+      "name": "외부 문",
+      "type": "문",
+      "foot": "(19, 5)–(19, 6)",
+      "access": null,
+      "day": "공통",
+      "note": "출입 / 07 외부 B",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        19,
+        5,
+        19,
+        6
+      ],
+      "access_tiles": [],
+      "facing": "east",
+      "tiles": [
+        [
+          19,
+          5
+        ],
+        [
+          19,
+          6
+        ]
+      ],
+      "target_room": 7,
+      "target_code": "B"
+    }
+  ],
+  "placements": [
+    {
+      "code": "C1",
+      "name": "테이블·의자 1",
+      "type": "집기",
+      "foot": "(4, 1)–(6, 2)",
+      "access": "(5, 3)",
+      "day": "3",
+      "note": "의자 정리. 그림자는 아직 정리하지 않은 좌석으로 이동",
+      "basis": "원도면 배치 활용 / 행동·세부 위치 검토",
+      "source": "M·D3",
+      "occupied": [
+        4,
+        1,
+        6,
+        2
+      ],
+      "access_tiles": [
+        [
+          5,
+          3
+        ]
+      ],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "seat-01-table",
+        "seat-01-chair",
+        "seat-01-chair-stacked"
+      ]
+    },
+    {
+      "code": "C2",
+      "name": "테이블·의자 2",
+      "type": "집기",
+      "foot": "(9, 1)–(11, 2)",
+      "access": "(10, 3)",
+      "day": "3",
+      "note": "의자 정리. 그림자는 아직 정리하지 않은 좌석으로 이동",
+      "basis": "원도면 배치 활용 / 행동·세부 위치 검토",
+      "source": "M·D3",
+      "occupied": [
+        9,
+        1,
+        11,
+        2
+      ],
+      "access_tiles": [
+        [
+          10,
+          3
+        ]
+      ],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "seat-02-table",
+        "seat-02-chair",
+        "seat-02-chair-stacked",
+        "restless-chair-shadow"
+      ]
+    },
+    {
+      "code": "C3",
+      "name": "테이블·의자 3",
+      "type": "집기",
+      "foot": "(14, 1)–(16, 2)",
+      "access": "(15, 3)",
+      "day": "3",
+      "note": "의자 정리. 그림자는 아직 정리하지 않은 좌석으로 이동",
+      "basis": "원도면 배치 활용 / 행동·세부 위치 검토",
+      "source": "M·D3",
+      "occupied": [
+        14,
+        1,
+        16,
+        2
+      ],
+      "access_tiles": [
+        [
+          15,
+          3
+        ]
+      ],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "seat-03-table",
+        "seat-03-chair",
+        "seat-03-chair-stacked"
+      ]
+    },
+    {
+      "code": "C4",
+      "name": "테이블·의자 4",
+      "type": "집기",
+      "foot": "(4, 5)–(6, 6)",
+      "access": "(5, 7)",
+      "day": "3",
+      "note": "의자 정리. 그림자는 아직 정리하지 않은 좌석으로 이동",
+      "basis": "원도면 배치 활용 / 행동·세부 위치 검토",
+      "source": "M·D3",
+      "occupied": [
+        4,
+        5,
+        6,
+        6
+      ],
+      "access_tiles": [
+        [
+          5,
+          7
+        ]
+      ],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "seat-04-table",
+        "seat-04-chair",
+        "seat-04-chair-stacked"
+      ]
+    },
+    {
+      "code": "C5",
+      "name": "테이블·의자 5",
+      "type": "집기",
+      "foot": "(9, 5)–(11, 6)",
+      "access": "(10, 7)",
+      "day": "3",
+      "note": "의자 정리. 그림자는 아직 정리하지 않은 좌석으로 이동",
+      "basis": "원도면 배치 활용 / 행동·세부 위치 검토",
+      "source": "M·D3",
+      "occupied": [
+        9,
+        5,
+        11,
+        6
+      ],
+      "access_tiles": [
+        [
+          10,
+          7
+        ]
+      ],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "seat-05-table",
+        "seat-05-chair",
+        "seat-05-chair-stacked"
+      ]
+    },
+    {
+      "code": "C6",
+      "name": "테이블·의자 6",
+      "type": "집기",
+      "foot": "(14, 5)–(16, 6)",
+      "access": "(15, 7)",
+      "day": "3",
+      "note": "의자 정리. 그림자는 아직 정리하지 않은 좌석으로 이동",
+      "basis": "원도면 배치 활용 / 행동·세부 위치 검토",
+      "source": "M·D3",
+      "occupied": [
+        14,
+        5,
+        16,
+        6
+      ],
+      "access_tiles": [
+        [
+          15,
+          7
+        ]
+      ],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "seat-06-table",
+        "seat-06-chair",
+        "seat-06-chair-stacked"
+      ]
+    },
+    {
+      "code": "C7",
+      "name": "테이블·의자 7",
+      "type": "집기",
+      "foot": "(4, 9)–(6, 10)",
+      "access": "(5, 11)",
+      "day": "3",
+      "note": "의자 정리. 그림자는 아직 정리하지 않은 좌석으로 이동",
+      "basis": "원도면 배치 활용 / 행동·세부 위치 검토",
+      "source": "M·D3",
+      "occupied": [
+        4,
+        9,
+        6,
+        10
+      ],
+      "access_tiles": [
+        [
+          5,
+          11
+        ]
+      ],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "seat-07-table",
+        "seat-07-chair",
+        "seat-07-chair-stacked"
+      ]
+    },
+    {
+      "code": "C8",
+      "name": "테이블·의자 8",
+      "type": "집기",
+      "foot": "(9, 9)–(11, 10)",
+      "access": "(10, 11)",
+      "day": "3",
+      "note": "의자 정리. 그림자는 아직 정리하지 않은 좌석으로 이동",
+      "basis": "원도면 배치 활용 / 행동·세부 위치 검토",
+      "source": "M·D3",
+      "occupied": [
+        9,
+        9,
+        11,
+        10
+      ],
+      "access_tiles": [
+        [
+          10,
+          11
+        ]
+      ],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "seat-08-table",
+        "seat-08-chair",
+        "seat-08-chair-stacked"
+      ]
+    },
+    {
+      "code": "C9",
+      "name": "테이블·의자 9",
+      "type": "집기",
+      "foot": "(14, 9)–(16, 10)",
+      "access": "(15, 11)",
+      "day": "3",
+      "note": "의자 정리. 그림자는 아직 정리하지 않은 좌석으로 이동",
+      "basis": "원도면 배치 활용 / 행동·세부 위치 검토",
+      "source": "M·D3",
+      "occupied": [
+        14,
+        9,
+        16,
+        10
+      ],
+      "access_tiles": [
+        [
+          15,
+          11
+        ]
+      ],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "seat-09-table",
+        "seat-09-chair",
+        "seat-09-chair-stacked"
+      ]
+    },
+    {
+      "code": "I1",
+      "name": "벽면 마감 안내문",
+      "type": "벽",
+      "foot": "(2, 0)–(3, 0)",
+      "access": "(2, 1)",
+      "day": "3",
+      "note": "모든 의자를 뒤집어 테이블 위에 올린다는 정상 절차 확인",
+      "basis": "문서 요구 / 좌표 제안",
+      "source": "D3",
+      "occupied": [
+        2,
+        0,
+        3,
+        0
+      ],
+      "access_tiles": [
+        [
+          2,
+          1
+        ]
+      ],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "closing-notice"
+      ]
+    },
+    {
+      "code": "E1",
+      "name": "그림자 첫 착석 후보",
+      "type": "칸",
+      "foot": "(8, 2)",
+      "access": null,
+      "day": "3",
+      "note": "CCTV에서 보이는 첫 착석 좌석은 C2 후보",
+      "basis": "문서 요구 / 좌표 제안",
+      "source": "D3",
+      "occupied": [
+        8,
+        2,
+        8,
+        2
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": false,
+      "asset_ids": [
+        "first-shadow-candidate"
+      ]
+    },
+    {
+      "code": "T",
+      "name": "함정 표식 후보",
+      "type": "칸",
+      "foot": "(8, 7)",
+      "access": "(8, 8)",
+      "day": "4",
+      "note": "함정 설치 후보 검토",
+      "basis": "문서 요구 / 좌표 제안",
+      "source": "D4",
+      "occupied": [
+        8,
+        7,
+        8,
+        7
+      ],
+      "access_tiles": [
+        [
+          8,
+          8
+        ]
+      ],
+      "blocks_movement_in_preview": false,
+      "asset_ids": [
+        "trap-marker",
+        "trap-installed"
+      ]
+    },
+    {
+      "code": "I2",
+      "name": "퇴실 확인 버튼",
+      "type": "벽",
+      "foot": "(18, 4)",
+      "access": "(18, 5)",
+      "day": "5",
+      "note": "영혼 통과 후 문 안쪽에서 누름. 홀→외부 문에 실제 퇴실 배치 제안",
+      "basis": "문서 요구 / 좌표 제안",
+      "source": "D5",
+      "occupied": [
+        18,
+        4,
+        18,
+        4
+      ],
+      "access_tiles": [
+        [
+          18,
+          5
+        ]
+      ],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "exit-confirmation-button"
+      ]
+    },
+    {
+      "code": "I3",
+      "name": "설비 제어함·도면",
+      "type": "벽",
+      "foot": "(1, 9)",
+      "access": "(2, 9)",
+      "day": "5",
+      "note": "냉장 구동 전원 정지 확인 → 수동 비상 잠금 해제. 촉수·우회 양쪽에서 접근",
+      "basis": "문서 요구 / 좌표 제안",
+      "source": "D5",
+      "occupied": [
+        1,
+        9,
+        1,
+        9
+      ],
+      "access_tiles": [
+        [
+          2,
+          9
+        ]
+      ],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "equipment-box",
+        "equipment-diagram"
+      ]
+    },
+    {
+      "code": "I4",
+      "name": "배기 설비 방향 조절판",
+      "type": "벽",
+      "foot": "(2, 10)",
+      "access": "(2, 11)",
+      "day": "5",
+      "note": "실내 점검구에서 장애물을 치운 다음 외부 배기 방향으로 전환. 위치 제안",
+      "basis": "문서 요구 / 좌표 제안",
+      "source": "D5",
+      "occupied": [
+        2,
+        10,
+        2,
+        10
+      ],
+      "access_tiles": [
+        [
+          2,
+          11
+        ]
+      ],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "vent-direction-panel"
+      ]
+    },
+    {
+      "code": "N",
+      "name": "CCTV 암호 숫자 ①",
+      "type": "칸",
+      "foot": "(7, 3)",
+      "access": "(7, 4)",
+      "day": "5",
+      "note": "손님 순서. 단서 위치 제안",
+      "basis": "문서 요구 / 좌표 제안",
+      "source": "D5",
+      "occupied": [
+        7,
+        3,
+        7,
+        3
+      ],
+      "access_tiles": [
+        [
+          7,
+          4
+        ]
+      ],
+      "blocks_movement_in_preview": false,
+      "asset_ids": [
+        "cctv-number"
+      ]
+    },
+    {
+      "code": "E2",
+      "name": "영혼 이동 지점 ①",
+      "type": "칸",
+      "foot": "(8, 4)",
+      "access": null,
+      "day": "5",
+      "note": "문턱까지 이어지는 고정 이동 경로의 첫 지점 후보",
+      "basis": "문서 요구 / 좌표 제안",
+      "source": "D5",
+      "occupied": [
+        8,
+        4,
+        8,
+        4
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": false,
+      "asset_ids": [
+        "spirit-e2"
+      ]
+    },
+    {
+      "code": "E3",
+      "name": "영혼 이동 지점 ②",
+      "type": "칸",
+      "foot": "(17, 5)",
+      "access": null,
+      "day": "5",
+      "note": "출구 안쪽에서 시야·문 개방 조건 확인. 마지막 지점은 외부 E2",
+      "basis": "문서 요구 / 좌표 제안",
+      "source": "D5",
+      "occupied": [
+        17,
+        5,
+        17,
+        5
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": false,
+      "asset_ids": [
+        "spirit-e3"
+      ]
+    }
+  ],
+  "blocked_tiles": [
+    [
+      2,
+      0
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      6,
+      1
+    ],
+    [
+      9,
+      1
+    ],
+    [
+      10,
+      1
+    ],
+    [
+      11,
+      1
+    ],
+    [
+      14,
+      1
+    ],
+    [
+      15,
+      1
+    ],
+    [
+      16,
+      1
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      6,
+      2
+    ],
+    [
+      9,
+      2
+    ],
+    [
+      10,
+      2
+    ],
+    [
+      11,
+      2
+    ],
+    [
+      14,
+      2
+    ],
+    [
+      15,
+      2
+    ],
+    [
+      16,
+      2
+    ],
+    [
+      18,
+      4
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      6,
+      5
+    ],
+    [
+      9,
+      5
+    ],
+    [
+      10,
+      5
+    ],
+    [
+      11,
+      5
+    ],
+    [
+      14,
+      5
+    ],
+    [
+      15,
+      5
+    ],
+    [
+      16,
+      5
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      6,
+      6
+    ],
+    [
+      9,
+      6
+    ],
+    [
+      10,
+      6
+    ],
+    [
+      11,
+      6
+    ],
+    [
+      14,
+      6
+    ],
+    [
+      15,
+      6
+    ],
+    [
+      16,
+      6
+    ],
+    [
+      1,
+      9
+    ],
+    [
+      4,
+      9
+    ],
+    [
+      5,
+      9
+    ],
+    [
+      6,
+      9
+    ],
+    [
+      9,
+      9
+    ],
+    [
+      10,
+      9
+    ],
+    [
+      11,
+      9
+    ],
+    [
+      14,
+      9
+    ],
+    [
+      15,
+      9
+    ],
+    [
+      16,
+      9
+    ],
+    [
+      2,
+      10
+    ],
+    [
+      4,
+      10
+    ],
+    [
+      5,
+      10
+    ],
+    [
+      6,
+      10
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      10,
+      10
+    ],
+    [
+      11,
+      10
+    ],
+    [
+      14,
+      10
+    ],
+    [
+      15,
+      10
+    ],
+    [
+      16,
+      10
+    ]
+  ],
+  "validation": {
+    "reachable_tile_count": 181,
+    "walkable_tile_count": 181,
+    "all_doors_and_interaction_access_reachable": true,
+    "assumption": "Grid reachability with no active hazards and open doors."
+  },
+  "preview_order_back_to_front": [
+    "room",
+    "contact-shadows",
+    "seat-01-table",
+    "seat-01-chair",
+    "seat-02-table",
+    "seat-02-chair",
+    "seat-03-table",
+    "seat-03-chair",
+    "seat-04-table",
+    "seat-04-chair",
+    "seat-05-table",
+    "seat-05-chair",
+    "seat-06-table",
+    "seat-06-chair",
+    "seat-07-table",
+    "seat-07-chair",
+    "seat-08-table",
+    "seat-08-chair",
+    "seat-09-table",
+    "seat-09-chair",
+    "closing-notice",
+    "exit-confirmation-button",
+    "equipment-box",
+    "vent-direction-panel"
+  ],
+  "layers": [
+    {
+      "id": "seat-01-table",
+      "kind": "furniture",
+      "source_code": "C1",
+      "file": "furniture/seat-01-table.png",
+      "top_left_px": [
+        159,
+        102
+      ],
+      "size_px": [
+        65,
+        35
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "render_group": "seat-01",
+      "sort_y_px": 137
+    },
+    {
+      "id": "seat-01-chair",
+      "kind": "furniture",
+      "source_code": "C1",
+      "file": "furniture/seat-01-chair.png",
+      "top_left_px": [
+        181,
+        134
+      ],
+      "size_px": [
+        22,
+        23
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "variant_group": "seat-01-chair",
+      "render_group": "seat-01",
+      "sort_y_px": 157
+    },
+    {
+      "id": "seat-01-chair-stacked",
+      "kind": "furniture",
+      "source_code": "C1",
+      "file": "furniture/seat-01-chair-stacked.png",
+      "top_left_px": [
+        184,
+        102
+      ],
+      "size_px": [
+        16,
+        22
+      ],
+      "visible_default": false,
+      "preview_state": false,
+      "variant_group": "seat-01-chair",
+      "render_group": "seat-01",
+      "sort_y_px": 124
+    },
+    {
+      "id": "seat-02-table",
+      "kind": "furniture",
+      "source_code": "C2",
+      "file": "furniture/seat-02-table.png",
+      "top_left_px": [
+        319,
+        102
+      ],
+      "size_px": [
+        65,
+        35
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "render_group": "seat-02",
+      "sort_y_px": 137
+    },
+    {
+      "id": "seat-02-chair",
+      "kind": "furniture",
+      "source_code": "C2",
+      "file": "furniture/seat-02-chair.png",
+      "top_left_px": [
+        341,
+        134
+      ],
+      "size_px": [
+        22,
+        23
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "variant_group": "seat-02-chair",
+      "render_group": "seat-02",
+      "sort_y_px": 157
+    },
+    {
+      "id": "seat-02-chair-stacked",
+      "kind": "furniture",
+      "source_code": "C2",
+      "file": "furniture/seat-02-chair-stacked.png",
+      "top_left_px": [
+        344,
+        102
+      ],
+      "size_px": [
+        16,
+        22
+      ],
+      "visible_default": false,
+      "preview_state": false,
+      "variant_group": "seat-02-chair",
+      "render_group": "seat-02",
+      "sort_y_px": 124
+    },
+    {
+      "id": "seat-03-table",
+      "kind": "furniture",
+      "source_code": "C3",
+      "file": "furniture/seat-03-table.png",
+      "top_left_px": [
+        479,
+        102
+      ],
+      "size_px": [
+        65,
+        35
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "render_group": "seat-03",
+      "sort_y_px": 137
+    },
+    {
+      "id": "seat-03-chair",
+      "kind": "furniture",
+      "source_code": "C3",
+      "file": "furniture/seat-03-chair.png",
+      "top_left_px": [
+        501,
+        134
+      ],
+      "size_px": [
+        22,
+        23
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "variant_group": "seat-03-chair",
+      "render_group": "seat-03",
+      "sort_y_px": 157
+    },
+    {
+      "id": "seat-03-chair-stacked",
+      "kind": "furniture",
+      "source_code": "C3",
+      "file": "furniture/seat-03-chair-stacked.png",
+      "top_left_px": [
+        504,
+        102
+      ],
+      "size_px": [
+        16,
+        22
+      ],
+      "visible_default": false,
+      "preview_state": false,
+      "variant_group": "seat-03-chair",
+      "render_group": "seat-03",
+      "sort_y_px": 124
+    },
+    {
+      "id": "seat-04-table",
+      "kind": "furniture",
+      "source_code": "C4",
+      "file": "furniture/seat-04-table.png",
+      "top_left_px": [
+        159,
+        230
+      ],
+      "size_px": [
+        65,
+        35
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "render_group": "seat-04",
+      "sort_y_px": 265
+    },
+    {
+      "id": "seat-04-chair",
+      "kind": "furniture",
+      "source_code": "C4",
+      "file": "furniture/seat-04-chair.png",
+      "top_left_px": [
+        181,
+        262
+      ],
+      "size_px": [
+        22,
+        23
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "variant_group": "seat-04-chair",
+      "render_group": "seat-04",
+      "sort_y_px": 285
+    },
+    {
+      "id": "seat-04-chair-stacked",
+      "kind": "furniture",
+      "source_code": "C4",
+      "file": "furniture/seat-04-chair-stacked.png",
+      "top_left_px": [
+        184,
+        230
+      ],
+      "size_px": [
+        16,
+        22
+      ],
+      "visible_default": false,
+      "preview_state": false,
+      "variant_group": "seat-04-chair",
+      "render_group": "seat-04",
+      "sort_y_px": 252
+    },
+    {
+      "id": "seat-05-table",
+      "kind": "furniture",
+      "source_code": "C5",
+      "file": "furniture/seat-05-table.png",
+      "top_left_px": [
+        319,
+        230
+      ],
+      "size_px": [
+        65,
+        35
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "render_group": "seat-05",
+      "sort_y_px": 265
+    },
+    {
+      "id": "seat-05-chair",
+      "kind": "furniture",
+      "source_code": "C5",
+      "file": "furniture/seat-05-chair.png",
+      "top_left_px": [
+        341,
+        262
+      ],
+      "size_px": [
+        22,
+        23
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "variant_group": "seat-05-chair",
+      "render_group": "seat-05",
+      "sort_y_px": 285
+    },
+    {
+      "id": "seat-05-chair-stacked",
+      "kind": "furniture",
+      "source_code": "C5",
+      "file": "furniture/seat-05-chair-stacked.png",
+      "top_left_px": [
+        344,
+        230
+      ],
+      "size_px": [
+        16,
+        22
+      ],
+      "visible_default": false,
+      "preview_state": false,
+      "variant_group": "seat-05-chair",
+      "render_group": "seat-05",
+      "sort_y_px": 252
+    },
+    {
+      "id": "seat-06-table",
+      "kind": "furniture",
+      "source_code": "C6",
+      "file": "furniture/seat-06-table.png",
+      "top_left_px": [
+        479,
+        230
+      ],
+      "size_px": [
+        65,
+        35
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "render_group": "seat-06",
+      "sort_y_px": 265
+    },
+    {
+      "id": "seat-06-chair",
+      "kind": "furniture",
+      "source_code": "C6",
+      "file": "furniture/seat-06-chair.png",
+      "top_left_px": [
+        501,
+        262
+      ],
+      "size_px": [
+        22,
+        23
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "variant_group": "seat-06-chair",
+      "render_group": "seat-06",
+      "sort_y_px": 285
+    },
+    {
+      "id": "seat-06-chair-stacked",
+      "kind": "furniture",
+      "source_code": "C6",
+      "file": "furniture/seat-06-chair-stacked.png",
+      "top_left_px": [
+        504,
+        230
+      ],
+      "size_px": [
+        16,
+        22
+      ],
+      "visible_default": false,
+      "preview_state": false,
+      "variant_group": "seat-06-chair",
+      "render_group": "seat-06",
+      "sort_y_px": 252
+    },
+    {
+      "id": "seat-07-table",
+      "kind": "furniture",
+      "source_code": "C7",
+      "file": "furniture/seat-07-table.png",
+      "top_left_px": [
+        159,
+        358
+      ],
+      "size_px": [
+        65,
+        35
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "render_group": "seat-07",
+      "sort_y_px": 393
+    },
+    {
+      "id": "seat-07-chair",
+      "kind": "furniture",
+      "source_code": "C7",
+      "file": "furniture/seat-07-chair.png",
+      "top_left_px": [
+        181,
+        390
+      ],
+      "size_px": [
+        22,
+        23
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "variant_group": "seat-07-chair",
+      "render_group": "seat-07",
+      "sort_y_px": 413
+    },
+    {
+      "id": "seat-07-chair-stacked",
+      "kind": "furniture",
+      "source_code": "C7",
+      "file": "furniture/seat-07-chair-stacked.png",
+      "top_left_px": [
+        184,
+        358
+      ],
+      "size_px": [
+        16,
+        22
+      ],
+      "visible_default": false,
+      "preview_state": false,
+      "variant_group": "seat-07-chair",
+      "render_group": "seat-07",
+      "sort_y_px": 380
+    },
+    {
+      "id": "seat-08-table",
+      "kind": "furniture",
+      "source_code": "C8",
+      "file": "furniture/seat-08-table.png",
+      "top_left_px": [
+        319,
+        358
+      ],
+      "size_px": [
+        65,
+        35
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "render_group": "seat-08",
+      "sort_y_px": 393
+    },
+    {
+      "id": "seat-08-chair",
+      "kind": "furniture",
+      "source_code": "C8",
+      "file": "furniture/seat-08-chair.png",
+      "top_left_px": [
+        341,
+        390
+      ],
+      "size_px": [
+        22,
+        23
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "variant_group": "seat-08-chair",
+      "render_group": "seat-08",
+      "sort_y_px": 413
+    },
+    {
+      "id": "seat-08-chair-stacked",
+      "kind": "furniture",
+      "source_code": "C8",
+      "file": "furniture/seat-08-chair-stacked.png",
+      "top_left_px": [
+        344,
+        358
+      ],
+      "size_px": [
+        16,
+        22
+      ],
+      "visible_default": false,
+      "preview_state": false,
+      "variant_group": "seat-08-chair",
+      "render_group": "seat-08",
+      "sort_y_px": 380
+    },
+    {
+      "id": "seat-09-table",
+      "kind": "furniture",
+      "source_code": "C9",
+      "file": "furniture/seat-09-table.png",
+      "top_left_px": [
+        479,
+        358
+      ],
+      "size_px": [
+        65,
+        35
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "render_group": "seat-09",
+      "sort_y_px": 393
+    },
+    {
+      "id": "seat-09-chair",
+      "kind": "furniture",
+      "source_code": "C9",
+      "file": "furniture/seat-09-chair.png",
+      "top_left_px": [
+        501,
+        390
+      ],
+      "size_px": [
+        22,
+        23
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "variant_group": "seat-09-chair",
+      "render_group": "seat-09",
+      "sort_y_px": 413
+    },
+    {
+      "id": "seat-09-chair-stacked",
+      "kind": "furniture",
+      "source_code": "C9",
+      "file": "furniture/seat-09-chair-stacked.png",
+      "top_left_px": [
+        504,
+        358
+      ],
+      "size_px": [
+        16,
+        22
+      ],
+      "visible_default": false,
+      "preview_state": false,
+      "variant_group": "seat-09-chair",
+      "render_group": "seat-09",
+      "sort_y_px": 380
+    },
+    {
+      "id": "closing-notice",
+      "kind": "interactives",
+      "source_code": "I1",
+      "file": "interactives/closing-notice.png",
+      "top_left_px": [
+        88,
+        37
+      ],
+      "size_px": [
+        48,
+        30
+      ],
+      "visible_default": true,
+      "preview_state": false
+    },
+    {
+      "id": "exit-confirmation-button",
+      "kind": "interactives",
+      "source_code": "I2",
+      "file": "interactives/exit-confirmation-button.png",
+      "top_left_px": [
+        601,
+        195
+      ],
+      "size_px": [
+        14,
+        21
+      ],
+      "visible_default": true,
+      "preview_state": false
+    },
+    {
+      "id": "equipment-box",
+      "kind": "interactives",
+      "source_code": "I3",
+      "file": "interactives/equipment-box.png",
+      "top_left_px": [
+        49,
+        347
+      ],
+      "size_px": [
+        27,
+        34
+      ],
+      "visible_default": true,
+      "preview_state": false
+    },
+    {
+      "id": "equipment-diagram",
+      "kind": "interactives",
+      "source_code": "I3",
+      "file": "interactives/equipment-diagram.png",
+      "top_left_px": [
+        54,
+        363
+      ],
+      "size_px": [
+        12,
+        14
+      ],
+      "visible_default": false,
+      "preview_state": false
+    },
+    {
+      "id": "vent-direction-panel",
+      "kind": "interactives",
+      "source_code": "I4",
+      "file": "interactives/vent-direction-panel.png",
+      "top_left_px": [
+        83,
+        387
+      ],
+      "size_px": [
+        26,
+        23
+      ],
+      "visible_default": true,
+      "preview_state": false
+    },
+    {
+      "id": "first-shadow-candidate",
+      "kind": "effects",
+      "source_code": "E1",
+      "file": "effects/first-shadow-candidate.png",
+      "top_left_px": [
+        280,
+        107
+      ],
+      "size_px": [
+        21,
+        52
+      ],
+      "visible_default": false,
+      "preview_state": false,
+      "day": 3,
+      "status": "confirm_tile_vs_C2_seat"
+    },
+    {
+      "id": "restless-chair-shadow",
+      "kind": "effects",
+      "source_code": "C2",
+      "file": "effects/restless-chair-shadow.png",
+      "top_left_px": [
+        344,
+        103
+      ],
+      "size_px": [
+        21,
+        52
+      ],
+      "visible_default": false,
+      "preview_state": false,
+      "day": 3,
+      "status": "alt_seat_candidate"
+    },
+    {
+      "id": "spirit-e2",
+      "kind": "effects",
+      "source_code": "E2",
+      "file": "effects/spirit-e2.png",
+      "top_left_px": [
+        280,
+        167
+      ],
+      "size_px": [
+        21,
+        52
+      ],
+      "visible_default": false,
+      "preview_state": false,
+      "day": 5
+    },
+    {
+      "id": "spirit-e3",
+      "kind": "effects",
+      "source_code": "E3",
+      "file": "effects/spirit-e3.png",
+      "top_left_px": [
+        568,
+        199
+      ],
+      "size_px": [
+        21,
+        52
+      ],
+      "visible_default": false,
+      "preview_state": false,
+      "day": 5
+    },
+    {
+      "id": "trap-marker",
+      "kind": "effects",
+      "source_code": "T",
+      "file": "effects/trap-marker.png",
+      "top_left_px": [
+        277,
+        270
+      ],
+      "size_px": [
+        23,
+        44
+      ],
+      "visible_default": false,
+      "preview_state": false,
+      "state": "available"
+    },
+    {
+      "id": "trap-installed",
+      "kind": "effects",
+      "source_code": "T",
+      "file": "effects/trap-installed.png",
+      "top_left_px": [
+        275,
+        300
+      ],
+      "size_px": [
+        26,
+        16
+      ],
+      "visible_default": false,
+      "preview_state": false,
+      "state": "installed"
+    },
+    {
+      "id": "cctv-number",
+      "kind": "effects",
+      "source_code": "N",
+      "file": "effects/cctv-number.png",
+      "top_left_px": [
+        253,
+        171
+      ],
+      "size_px": [
+        6,
+        10
+      ],
+      "visible_default": false,
+      "preview_state": false,
+      "state": "day05_cctv_only"
+    },
+    {
+      "id": "contact-shadows",
+      "kind": "effects",
+      "source_code": null,
+      "file": "effects/contact-shadows.png",
+      "top_left_px": [
+        162,
+        127
+      ],
+      "size_px": [
+        380,
+        290
+      ],
+      "visible_default": true,
+      "preview_state": false
+    },
+    {
+      "id": "room",
+      "kind": "background",
+      "source_code": null,
+      "file": "background/room.png",
+      "top_left_px": [
+        0,
+        0
+      ],
+      "size_px": [
+        672,
+        464
+      ],
+      "visible_default": true,
+      "preview_state": false
+    }
+  ],
+  "chair_count_note": "One review chair is supplied per documented table/chair set. Final chairs per set require confirmation."
+}

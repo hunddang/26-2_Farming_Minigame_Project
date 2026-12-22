@@ -1,0 +1,555 @@
+{
+  "room_id": 1,
+  "stage": "art_review",
+  "grid_size_tiles": [
+    9,
+    7
+  ],
+  "floor_origin_px": [
+    16,
+    64
+  ],
+  "tile_px": [
+    32,
+    32
+  ],
+  "canvas_px": [
+    320,
+    304
+  ],
+  "coordinate_system": "0-based, top-left, x-right, y-down; tile rectangles are [min_x,min_y,max_x,max_y] inclusive",
+  "engine_tile_size_status": "pending_32_or_64; PNG native 32 px per tile",
+  "door": {
+    "tiles": [
+      [
+        8,
+        2
+      ],
+      [
+        8,
+        3
+      ]
+    ],
+    "facing": "east",
+    "target_room": "02_lobby",
+    "target_tiles": [
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        5
+      ]
+    ]
+  },
+  "spawn_tile": [
+    3,
+    3
+  ],
+  "placements": [
+    {
+      "id": "cctv_desk",
+      "occupied": [
+        1,
+        1,
+        5,
+        1
+      ]
+    },
+    {
+      "id": "cctv_kit",
+      "occupied": [
+        1,
+        0,
+        5,
+        0
+      ],
+      "access": [
+        2,
+        2
+      ],
+      "assets": [
+        "cctv_housings",
+        "cctv_feed_normal",
+        "cctv_feed_off",
+        "rulebook",
+        "sticky_note",
+        "microphone"
+      ]
+    },
+    {
+      "id": "wall_clock",
+      "occupied": [
+        7,
+        0,
+        7,
+        0
+      ],
+      "access": [
+        7,
+        1
+      ]
+    },
+    {
+      "id": "cctv_chair",
+      "occupied": [
+        3,
+        2,
+        3,
+        2
+      ],
+      "facing": "north",
+      "effect": "day05_shadow"
+    },
+    {
+      "id": "incident_archive_station",
+      "occupied": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "access": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "camera_view_controls",
+      "occupied": [
+        4,
+        0,
+        5,
+        0
+      ],
+      "access": [
+        5,
+        2
+      ]
+    }
+  ],
+  "occupancy_for_preview": {
+    "blocked_tiles": [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "chair_policy": "Art review treats the chair as an occupied tile; confirm its event collision in game."
+  },
+  "player_reference": {
+    "pivot_px": [
+      7,
+      58
+    ],
+    "duration_ms": [
+      100,
+      100
+    ],
+    "preview_position_px": [
+      193,
+      206
+    ],
+    "source": "human.gif",
+    "usage": "reference idle frames, not a full player animation set"
+  },
+  "compositing": {
+    "back_to_front": [
+      "guard_room",
+      "furniture_contact_shadows",
+      "cctv_desk",
+      "cctv_housings",
+      "cctv_feed_normal",
+      "rulebook",
+      "sticky_note",
+      "microphone",
+      "incident_archive_station",
+      "camera_view_controls",
+      "wall_clock",
+      "cctv_chair"
+    ],
+    "variant_group": [
+      "cctv_feed_normal",
+      "cctv_feed_off"
+    ],
+    "sampler": "nearest",
+    "premultiplied_alpha": false
+  },
+  "layers": [
+    {
+      "id": "guard_room",
+      "kind": "background",
+      "file": "background/guard_room.png",
+      "top_left_px": [
+        0,
+        0
+      ],
+      "visible_in_room": true,
+      "size_px": [
+        320,
+        304
+      ],
+      "visible_default": true
+    },
+    {
+      "id": "cctv_desk",
+      "kind": "furniture",
+      "file": "furniture/cctv_desk.png",
+      "top_left_px": [
+        49,
+        89
+      ],
+      "visible_in_room": true,
+      "size_px": [
+        159,
+        37
+      ],
+      "sort_y_px": 126,
+      "visible_default": true
+    },
+    {
+      "id": "cctv_housings",
+      "kind": "interactives",
+      "file": "interactives/cctv_housings.png",
+      "top_left_px": [
+        94,
+        62
+      ],
+      "visible_in_room": true,
+      "size_px": [
+        100,
+        34
+      ],
+      "visible_default": true
+    },
+    {
+      "id": "cctv_feed_normal",
+      "kind": "interactives",
+      "file": "interactives/cctv_feed_normal.png",
+      "top_left_px": [
+        98,
+        67
+      ],
+      "visible_in_room": true,
+      "size_px": [
+        92,
+        17
+      ],
+      "visible_default": true
+    },
+    {
+      "id": "cctv_feed_off",
+      "kind": "interactives",
+      "file": "interactives/cctv_feed_off.png",
+      "top_left_px": [
+        98,
+        67
+      ],
+      "visible_in_room": false,
+      "size_px": [
+        92,
+        17
+      ],
+      "visible_default": false
+    },
+    {
+      "id": "rulebook",
+      "kind": "interactives",
+      "file": "interactives/rulebook.png",
+      "top_left_px": [
+        57,
+        91
+      ],
+      "visible_in_room": true,
+      "size_px": [
+        20,
+        12
+      ],
+      "visible_default": true
+    },
+    {
+      "id": "sticky_note",
+      "kind": "interactives",
+      "file": "interactives/sticky_note.png",
+      "top_left_px": [
+        104,
+        83
+      ],
+      "visible_in_room": true,
+      "size_px": [
+        7,
+        7
+      ],
+      "visible_default": true
+    },
+    {
+      "id": "microphone",
+      "kind": "interactives",
+      "file": "interactives/microphone.png",
+      "top_left_px": [
+        80,
+        84
+      ],
+      "visible_in_room": true,
+      "size_px": [
+        11,
+        18
+      ],
+      "visible_default": true
+    },
+    {
+      "id": "incident_archive_station",
+      "kind": "interactives",
+      "file": "interactives/incident_archive_station.png",
+      "top_left_px": [
+        65,
+        94
+      ],
+      "visible_in_room": true,
+      "size_px": [
+        44,
+        17
+      ],
+      "visible_default": true
+    },
+    {
+      "id": "camera_view_controls",
+      "kind": "interactives",
+      "file": "interactives/camera_view_controls.png",
+      "top_left_px": [
+        178,
+        94
+      ],
+      "visible_in_room": true,
+      "size_px": [
+        27,
+        12
+      ],
+      "visible_default": true
+    },
+    {
+      "id": "wall_clock",
+      "kind": "interactives",
+      "file": "interactives/wall_clock.png",
+      "top_left_px": [
+        248,
+        30
+      ],
+      "visible_in_room": true,
+      "size_px": [
+        16,
+        16
+      ],
+      "visible_default": true
+    },
+    {
+      "id": "cctv_chair",
+      "kind": "furniture",
+      "file": "furniture/cctv_chair.png",
+      "top_left_px": [
+        114,
+        130
+      ],
+      "visible_in_room": true,
+      "size_px": [
+        27,
+        29
+      ],
+      "sort_y_px": 159,
+      "visible_default": true
+    },
+    {
+      "id": "furniture_contact_shadows",
+      "kind": "effects",
+      "file": "effects/furniture_contact_shadows.png",
+      "top_left_px": [
+        48,
+        119
+      ],
+      "visible_in_room": true,
+      "size_px": [
+        160,
+        43
+      ],
+      "visible_default": true
+    },
+    {
+      "id": "player_reference_01",
+      "kind": "characters",
+      "file": "characters/player_reference_01.png",
+      "top_left_px": null,
+      "visible_in_room": false,
+      "size_px": [
+        15,
+        58
+      ],
+      "visible_default": false
+    },
+    {
+      "id": "player_reference_02",
+      "kind": "characters",
+      "file": "characters/player_reference_02.png",
+      "top_left_px": null,
+      "visible_in_room": false,
+      "size_px": [
+        15,
+        58
+      ],
+      "visible_default": false
+    },
+    {
+      "id": "day05_shadow",
+      "kind": "effects",
+      "file": "effects/day05_shadow.png",
+      "top_left_px": [
+        121,
+        98
+      ],
+      "visible_in_room": false,
+      "size_px": [
+        15,
+        58
+      ],
+      "sort_y_px": 156,
+      "visible_default": false
+    }
+  ],
+  "display_name": "01 감시실",
+  "doors": [
+    {
+      "tiles": [
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          3
+        ]
+      ],
+      "facing": "east",
+      "target_room": 2,
+      "target_tiles": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ]
+      ],
+      "code": "A",
+      "target_code": "A"
+    }
+  ],
+  "blocked_tiles": [
+    [
+      1,
+      0
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      7,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      3,
+      2
+    ]
+  ],
+  "preview_order_back_to_front": [
+    "guard_room",
+    "furniture_contact_shadows",
+    "cctv_desk",
+    "cctv_housings",
+    "cctv_feed_normal",
+    "rulebook",
+    "sticky_note",
+    "microphone",
+    "incident_archive_station",
+    "camera_view_controls",
+    "wall_clock",
+    "cctv_chair"
+  ]
+}

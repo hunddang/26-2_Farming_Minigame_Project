@@ -16,14 +16,16 @@ namespace NightCafe
                 case StoryAction.FinalMenu:
                     Read("게시판", Fifth.RecordCorrected ? "두 사람의 퇴실이 확인되지 않았습니다." : "근무 종료가 확인되지 않았습니다."); break;
                 case StoryAction.Roster:
+                    if (!Fifth.RosterRead) audioCues?.Play(audioCues.pickup);
                     Fifth.ReadRoster(); Read("사고 당일 직원 근무표", RosterText()); break;
                 case StoryAction.Accident:
+                    if (!Fifth.AccidentRead) audioCues?.Play(audioCues.pickup);
                     Fifth.ReadAccident(); OpenAccident(); break;
                 case StoryAction.Identity:
                     if (!Fifth.IdentityInspected)
                     {
                         Fifth.InspectIdentity();
-                        Read("자신과 같은 얼굴", $"왼손은 붕대로 감겨 있다. 근무복에는 오래된 번호가 붙어 있다.\n\n직원번호  {tuning.victimNumber}\n\n쓰레기통에서 찾은 근무표와 대조해야 한다.");
+                        Read("자신과 같은 얼굴", $"왼손은 붕대로 감겨 있다. 근무복에는 오래된 번호가 붙어 있다.\n\n직원번호  {tuning.victimNumber}\n\n감시실 폐문서함에서 찾은 근무표와 대조해야 한다.");
                     }
                     else if (Fifth.SelectedBadge < 0) Toast("창고에서 번호와 일치하는 직원 이름 명찰을 찾아오자.");
                     else if (HeldItem != InventoryItem.Badge) Toast("Tab 인벤토리에서 명찰을 선택하고 E로 장착하자.");
@@ -35,20 +37,27 @@ namespace NightCafe
                     }
                     break;
                 case StoryAction.Badge:
+                    int previousBadge = Fifth.SelectedBadge;
                     if (Fifth.SelectedBadge != item.taskIndex && HeldItem == InventoryItem.Badge)
                         SetHeldItem(InventoryItem.None);
-                    Fifth.TakeBadge(item.taskIndex); Toast("명찰을 챙겼다.  " + BadgeName(item.taskIndex)); break;
+                    Fifth.TakeBadge(item.taskIndex);
+                    if (previousBadge != Fifth.SelectedBadge) audioCues?.Play(audioCues.pickup);
+                    Toast("명찰을 챙겼다.  " + BadgeName(item.taskIndex)); break;
                 case StoryAction.WireCode:
                     Read("녹은 전선과 잠금장치", $"전선 피복 사이로 번호 {tuning.controlPassword}가 보인다.\n\n잠긴 출구의 자물쇠와 같은 번호다."); break;
                 case StoryAction.Control: OpenControl(); break;
                 case StoryAction.ExhaustBox:
                     Fifth.ClearBox(); Toast(Fifth.ExhaustClear ? "맨 위의 박스를 내려 외부 배기구를 확보했다." : "숙직실 컴퓨터의 복도 정비도를 먼저 확인하자."); break;
                 case StoryAction.VictimCup:
-                    Fifth.TakeCup(); Toast(Fifth.HasCup ? "왼손 자국과 오래된 이름표가 남은 컵을 챙겼다." : "컵의 주인이 누구인지 먼저 알아야 한다."); break;
+                    bool hadCup = Fifth.HasCup;
+                    Fifth.TakeCup();
+                    if (!hadCup && Fifth.HasCup) audioCues?.Play(audioCues.pickup);
+                    Toast(Fifth.HasCup ? "왼손 자국과 오래된 이름표가 남은 컵을 챙겼다." : "컵의 주인이 누구인지 먼저 알아야 한다."); break;
                 case StoryAction.CupTable:
-                    if (Fifth.Summon())
+                    if (HasInInventory(InventoryItem.VictimCup) && Fifth.Summon())
                     {
                         story.spirit.position = item.transform.position; SetLayer(story.spirit, 12); story.spirit.gameObject.SetActive(true);
+                        if (story.spiritDisplay != null) story.spiritDisplay.sprite = story.spiritStaff;
                         StartCoroutine(Movie($"테이블에 컵을 놓고 {tuning.victimName}의 이름을 불렀다.\n왼손을 감싼 형체가 일어났다. 손전등으로 비추며 홀을 지나 외부 출구로 함께 가야 한다.", tuning.cinematicSeconds));
                     }
                     else Toast("사고 기록과 두 복도의 원인을 해결하고, 이 사람의 컵을 가져와야 한다.");
@@ -92,7 +101,11 @@ namespace NightCafe
                     Vector2 target = Fifth.DoorOpen && room == 16 ? new Vector2(73.2f, 0) : player - World.Player.Facing * 0.65f;
                     story.spirit.position = Vector2.MoveTowards(story.spirit.position, target, Time.deltaTime * 2.8f);
                 }
-                if (room == 16 && story.spirit.position.x > 72.5f) Fifth.PassSpirit();
+                if (room == 16 && story.spirit.position.x > 72.5f)
+                {
+                    Fifth.PassSpirit();
+                    if (Fifth.SpiritPassed && story.spiritDisplay != null) story.spiritDisplay.sprite = story.spiritAfterExit;
+                }
             }
             if (Fifth.Frozen && room == 16 && player.x > 72.6f) Fifth.CrossThreshold();
             previousRoom = room;
@@ -242,17 +255,25 @@ namespace NightCafe
             {
                 if (Fourth.Stage == HuntStage.FirstChase) { Toast("지금은 읽을 틈이 없다. 벽면 소화기를 찾아야 한다."); return; }
                 Fourth.ReadNotes();
-                Read("전임자의 노트 · 네 번째 밤", "천장에서 물이 떨어진다. 소리가 멈추면 그곳에서 떨어져.\n소화기 분말을 맞히니 잠시 멈췄다. 완전히 쓰러진 건 아니다.\n그놈은 다시 천장으로 올라간다. 길을 막을 방법만 있다면…\n창고에 그물과 고정할 만한 쇠붙이가 있다. 해봐야 한다.\n<color=#B0A394><i>또 소리가 난다. 이번에는 가까…</i></color>\n\nTab 인벤토리");
+                OpenRulePages("전임자의 노트 · 네 번째 밤",
+                    "천장에서 물이 떨어진다. 소리가 멈추면 그곳에서 떨어져.\n소화기 분말을 맞히니 잠시 멈췄다. 완전히 쓰러진 건 아니다.",
+                    "그놈은 다시 천장으로 올라간다. 길을 막을 방법만 있다면…\n창고에 그물과 고정할 만한 쇠붙이가 있다. 해봐야 한다.\n<color=#B0A394><i>또 소리가 난다. 이번에는 가까…</i></color>");
             }
-            else if (!Fifth.Frozen) Read("전임자의 노트 · 다섯 번째 밤", "카메라 복구 서열\n\n손님 1순위 · 사장님 2순위\n카운터 알바생 3순위 · 창고 알바생 4순위\n\n각 카메라 아래의 숫자를 그 순서로 숙직실 컴퓨터에 입력한다.\n\nTab 인벤토리");
-            else Read("같은 노트의 마지막 페이지", "<b>근무 종료가 확인되지 않으면 당장 카페에서 나가십시오. 뒤를 돌아보거나 남은 사람을 확인하지 마십시오.</b>\n\n<color=#C0A597><i>5일째에는 노트에 적힌 방법을 그대로 따라 하지 말 것.</i></color>\n\n눌러 쓴 글씨 옆으로 잉크가 번져 있다.\n\nTab 인벤토리");
+            else if (!Fifth.Frozen) OpenRulePages("전임자의 노트 · 다섯 번째 밤",
+                "카메라 복구 서열\n\n손님 1순위 · 사장님 2순위\n카운터 알바생 3순위 · 창고 알바생 4순위",
+                "각 카메라 아래의 숫자를 그 순서로 숙직실 컴퓨터에 입력한다.");
+            else OpenRulePages("같은 노트의 마지막 페이지",
+                "<b>근무 종료가 확인되지 않으면 당장 카페에서 나가십시오. 뒤를 돌아보거나 남은 사람을 확인하지 마십시오.</b>",
+                "<color=#C0A597><i>5일째에는 노트에 적힌 방법을 그대로 따라 하지 말 것.</i></color>\n\n눌러 쓴 글씨 옆으로 잉크가 번져 있다.");
         }
         private void ReadEvidence(InventoryItem item)
         {
             switch (item)
             {
-                case InventoryItem.Roster: Read("직원 근무표", RosterText()); break;
-                case InventoryItem.Accident: OpenAccident(); break;
+                case InventoryItem.Roster:
+                    Fifth.ReadRoster(); Read("직원 근무표", RosterText()); break;
+                case InventoryItem.Accident:
+                    Fifth.ReadAccident(); OpenAccident(); break;
                 case InventoryItem.RepairRequest: Read("수리 요청서", RepairText()); break;
                 case InventoryItem.Diagram: Read("복도 정비도", "외부 배기구를 막은 박스를 내리고 조절판을 외부 쪽으로 돌린다."); break;
                 case InventoryItem.Note: Read("A의 쪽지", "사장님이 수리를 미루고 제가 안에 있는 채 문을 잠갔어요. 이번에는 혼자 두고 가지 말아 주세요."); break;

@@ -13,11 +13,14 @@ namespace NightCafe
     {
         [Header("Scene references")]
         public Button[] buttons;
+        [SerializeField] private Button continueButton;
         public GameObject helpPanel;
         public Button closeHelpButton;
         [SerializeField] private string gameScene = "InGame";
         private int selected;
         private bool loading;
+        internal bool CanContinue => continueButton != null && continueButton.interactable;
+        private Button[] selectable;
         private Keyboard smokeKeyboard;
 
         private void Start()
@@ -27,13 +30,19 @@ namespace NightCafe
             buttons[0].onClick.AddListener(Begin);
             buttons[1].onClick.AddListener(ShowHelp);
             buttons[2].onClick.AddListener(Quit);
+            if (continueButton != null) continueButton.onClick.AddListener(Continue);
             closeHelpButton.onClick.AddListener(CloseHelp);
-            MarkSelection();
-            if (Array.IndexOf(Environment.GetCommandLineArgs(), "-foundationSmokeTest") >= 0) StartCoroutine(SmokeStart());
+            RefreshContinue();
+            string[] args = Environment.GetCommandLineArgs();
+            if (FindFirstObjectByType<FoundationSmokeTest>() != null) return;
+            if (Array.IndexOf(args, "-foundationSmokeTest") >= 0) StartCoroutine(SmokeStart());
+            else if (Array.IndexOf(args, "-continueSmokeTest") >= 0) SmokeContinue();
         }
 
         private IEnumerator SmokeStart()
         {
+            CampaignProgress.Clear();
+            RefreshContinue();
             InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
 #if UNITY_EDITOR
             InputSystem.settings.editorInputBehaviorInPlayMode =
@@ -56,10 +65,10 @@ namespace NightCafe
             bool mouseEnabled = GetComponent<GraphicRaycaster>() != null &&
                 UnityEngine.EventSystems.EventSystem.current != null &&
                 buttons[0].targetGraphic.raycastTarget && closeHelpButton.targetGraphic.raycastTarget;
-            if (!opened || !closed || !mouseEnabled)
+            if (!opened || !closed || !mouseEnabled || CanContinue)
             {
                 File.WriteAllText(FoundationSmokeTest.OutputPath("player-smoke-test.txt"),
-                    $"Start scene input failed: help opened with arrows={opened}, closed with Left={closed}, mouse options={mouseEnabled}.");
+                    $"Start scene input failed: help opened with arrows={opened}, closed with Left={closed}, mouse options={mouseEnabled}, Continue={CanContinue}.");
                 yield break;
             }
             if (!Application.isBatchMode) ScreenCapture.CaptureScreenshot(FoundationSmokeTest.OutputPath("01-start.png"));
@@ -81,24 +90,69 @@ namespace NightCafe
                 if (keys.escapeKey.wasPressedThisFrame || keys.leftArrowKey.wasPressedThisFrame) CloseHelp();
                 return;
             }
-            if (keys.upArrowKey.wasPressedThisFrame) selected = (selected + buttons.Length - 1) % buttons.Length;
-            if (keys.downArrowKey.wasPressedThisFrame) selected = (selected + 1) % buttons.Length;
+            int direction = CafeUi.Arrow(keys).y;
+            if (direction != 0)
+            {
+                int count = selectable.Length;
+                selected = (selected + count - direction) % count;
+            }
             MarkSelection();
-            if (keys.rightArrowKey.wasPressedThisFrame || keys.eKey.wasPressedThisFrame) buttons[selected].onClick.Invoke();
+            if (keys.rightArrowKey.wasPressedThisFrame || keys.eKey.wasPressedThisFrame)
+                selectable[selected].onClick.Invoke();
+        }
+        private void RefreshContinue()
+        {
+            if (continueButton != null)
+            {
+                int savedDay = CampaignProgress.SavedDay;
+                continueButton.interactable = savedDay > 0;
+                continueButton.GetComponentInChildren<Text>().text = savedDay > 0
+                    ? $"02     이어하기 · {savedDay}일차" : "02     이어하기";
+            }
+            selectable = CanContinue ? new[] { buttons[0], continueButton, buttons[1], buttons[2] } : buttons;
+            selected = 0;
+            MarkSelection();
         }
         private void MarkSelection()
         {
-            for (int i = 0; i < buttons.Length; i++)
-            {
-                buttons[i].GetComponent<CafeButtonStyle>().Select(i == selected);
-            }
+            if (continueButton != null && !CanContinue) continueButton.GetComponent<CafeButtonStyle>().Select(false);
+            for (int i = 0; i < selectable.Length; i++)
+                selectable[i].GetComponent<CafeButtonStyle>().Select(i == selected);
         }
         public void Begin()
         {
             if (loading) return;
+            CampaignProgress.Save(1);
+            LoadNight(1);
+        }
+
+        private void Continue()
+        {
+            int day = CampaignProgress.SavedDay;
+            if (!loading && day != 0) LoadNight(day);
+        }
+
+        private void LoadNight(int day)
+        {
             loading = true;
-            NightGame.ResetCampaignEntry();
+            NightGame.EnterCampaignAt(day);
             SceneManager.LoadScene(gameScene);
+        }
+
+        private void SmokeContinue()
+        {
+            const string result = "continue-smoke-test.txt";
+            int day = CampaignProgress.SavedDay;
+            if (day != CampaignProgress.LastDay || !CanContinue)
+            {
+                File.WriteAllText(FoundationSmokeTest.OutputPath(result), "FAIL: expected the saved fifth day after relaunch.");
+                Application.Quit(1);
+                return;
+            }
+            var probe = new GameObject("Continue smoke test");
+            DontDestroyOnLoad(probe);
+            probe.AddComponent<ContinueSmokeTest>();
+            continueButton.onClick.Invoke();
         }
         public void ShowHelp() => helpPanel.SetActive(true);
         public void CloseHelp() => helpPanel.SetActive(false);

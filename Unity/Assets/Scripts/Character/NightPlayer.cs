@@ -12,10 +12,15 @@ namespace NightCafe
         public bool FlashlightOn => Game != null && Game.FlashlightEquipped && flashlightPower;
         private Rigidbody2D body;
         [SerializeField] private SpriteRenderer appearance;
+        public Sprite idleSprite;
+        public Sprite[] walkFrames, runFrames;
         private bool flashlightPower;
         private Vector2 movement;
         private Vector3 appearanceRestPosition;
         private int standingOrder;
+        private Vector2 lastPosition;
+        private float animationTime;
+        private bool wasMoving;
         private readonly List<(Collider2D footprint, SpriteRenderer[] sprites)> groundObjects = new();
 
         public Vector2 PlanPosition => transform.position;
@@ -35,6 +40,7 @@ namespace NightCafe
             body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
             body.interpolation = RigidbodyInterpolation2D.Interpolate;
             GetComponent<CircleCollider2D>().radius = 0.31f;
+            lastPosition = PlanPosition;
             if (appearance != null)
             {
                 appearanceRestPosition = appearance.transform.localPosition;
@@ -66,7 +72,11 @@ namespace NightCafe
             if (keys.dKey.isPressed) movement.x++;
             movement = Game.FilterDirection(movement, Facing);
             if (movement.sqrMagnitude > 0) Facing = movement;
-            if (keys.fKey.wasPressedThisFrame && Game.FlashlightEquipped) SetFlashlightPower(!flashlightPower);
+            if (keys.fKey.wasPressedThisFrame && Game.FlashlightEquipped)
+            {
+                SetFlashlightPower(!flashlightPower);
+                Game.audioCues?.Flashlight(FlashlightOn);
+            }
             movement *= Game.Tuning.moveSpeed * (keys.leftShiftKey.isPressed ? Game.Tuning.runMultiplier : 1);
         }
 
@@ -79,12 +89,28 @@ namespace NightCafe
 
         private void LateUpdate()
         {
+            Vector2 feet = PlanPosition;
+            bool moving = Game != null && !Game.InputBlocked && (feet - lastPosition).sqrMagnitude > .000001f;
+            bool running = moving && Keyboard.current != null && Keyboard.current.leftShiftKey.isPressed;
+            lastPosition = feet;
+            Game?.audioCues?.Steps(moving, running);
+            if (moving && !wasMoving) animationTime = 0;
+            wasMoving = moving;
             if (appearance == null) return;
+            if (idleSprite != null)
+            {
+                var frames = running ? runFrames : walkFrames;
+                if (moving && frames != null && frames.Length > 0)
+                {
+                    appearance.sprite = frames[Mathf.FloorToInt(animationTime * (running ? 13 : 10)) % frames.Length];
+                    animationTime += Time.deltaTime;
+                }
+                else appearance.sprite = idleSprite;
+            }
             if (Facing.x != 0 && Mathf.Abs(Facing.x) >= Mathf.Abs(Facing.y))
                 appearance.flipX = Facing.x < 0;
 
             int order = standingOrder;
-            Vector2 feet = PlanPosition;
             var playerBounds = appearance.bounds;
             int room = CafeWorld.RoomLayer(feet);
             foreach (var (footprint, sprites) in groundObjects)
@@ -107,6 +133,7 @@ namespace NightCafe
         public void Teleport(Vector2 position)
         {
             movement = Vector2.zero;
+            lastPosition = position;
             body.position = position;
             transform.position = position;
         }

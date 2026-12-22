@@ -9,6 +9,7 @@ namespace NightCafe
         public Transform Root => transform;
         public Transform Cup;
         public Sprite[] CupFrames;
+        public Sprite[] CupFlowFrames, CupSwingFrames;
         public SpriteRenderer Flood;
         public Transform[] CoffeeDrops;
         public NightPlayer Player;
@@ -27,14 +28,18 @@ namespace NightCafe
         {
             if (CupFrames == null || CupFrames.Length == 0 || cupRenderer == null) return false;
 
-            // The first six GIF frames loop without spilling. Each source frame lasts 100 ms.
-            int frame = phase switch
+            int frame = Mathf.FloorToInt(elapsed * 10);
+            int startLength = CupFlowFrames?.Length ?? 0;
+            Sprite sprite = phase switch
             {
-                ShiftPhase.Surveillance => Mathf.FloorToInt(elapsed * 10) % Mathf.Min(6, CupFrames.Length),
-                ShiftPhase.Incident => Mathf.FloorToInt(elapsed * 10) % CupFrames.Length,
-                _ => 0
+                ShiftPhase.Surveillance => CupFrames[frame % Mathf.Min(6, CupFrames.Length)],
+                ShiftPhase.Incident when frame < startLength => CupFlowFrames[frame],
+                ShiftPhase.Incident when frame < startLength + CupFrames.Length => CupFrames[frame - startLength],
+                ShiftPhase.Incident when CupSwingFrames != null && CupSwingFrames.Length > 0 =>
+                    CupSwingFrames[(frame - startLength - CupFrames.Length) % CupSwingFrames.Length],
+                ShiftPhase.Incident => CupFrames[frame % CupFrames.Length],
+                _ => CupFrames[0]
             };
-            Sprite sprite = CupFrames[frame];
             if (sprite == null) return false;
             if (cupRenderer.sprite != sprite) cupRenderer.sprite = sprite;
             return true;

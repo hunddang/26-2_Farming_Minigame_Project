@@ -17,6 +17,10 @@ namespace NightCafe
         public Image[] cracks;
         public Image darkness;
         public Material darknessMaterial;
+        public Texture2D flashlightMask;
+        public SpriteRenderer monitorDisplay, installedTrap, spiritDisplay;
+        public Sprite monitorOn, monitorOff, spiritHall, spiritExit, spiritStaff, spiritAfterExit;
+        public Sprite[] installedTrapSprites;
 
         public CafeInteractable Find(StoryAction action, int index = 0)
         {

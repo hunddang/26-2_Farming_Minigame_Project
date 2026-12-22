@@ -1,0 +1,598 @@
+fileFormatVersion: 2
+guid: c1cf7e3b032ca6949900f92040be4c6f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6199860697436316336
+    second: contact-shadows_0
+  - first:
+      213: -3201275738515728754
+    second: contact-shadows_1
+  - first:
+      213: -4858645232436199587
+    second: contact-shadows_2
+  - first:
+      213: 326965310775883136
+    second: contact-shadows_3
+  - first:
+      213: 4435487132584901719
+    second: contact-shadows_4
+  - first:
+      213: -8951372300676197712
+    second: contact-shadows_5
+  - first:
+      213: 6832075629315561599
+    second: contact-shadows_6
+  - first:
+      213: -7565420965130161706
+    second: contact-shadows_7
+  - first:
+      213: 561110946946913924
+    second: contact-shadows_8
+  - first:
+      213: 3933576690261047901
+    second: contact-shadows_9
+  - first:
+      213: -7833735901925238618
+    second: contact-shadows_10
+  - first:
+      213: 7794063178461557481
+    second: contact-shadows_11
+  - first:
+      213: 3276215441356333037
+    second: contact-shadows_12
+  - first:
+      213: 3405290413632335470
+    second: contact-shadows_13
+  - first:
+      213: 5217138466156752839
+    second: contact-shadows_14
+  - first:
+      213: 2921447706072374380
+    second: contact-shadows_15
+  - first:
+      213: -3096376734804171413
+    second: contact-shadows_16
+  - first:
+      213: 59464280271188794
+    second: contact-shadows_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: contact-shadows_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 276
+        width: 61
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b2e89fb4745a0650800000000000000
+      internalID: 6199860697436316336
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: contact-shadows_1
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 276
+        width: 62
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8691b94da8c293d0800000000000000
+      internalID: -3201275738515728754
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: contact-shadows_2
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 276
+        width: 61
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5fbefe37ef929cb0800000000000000
+      internalID: -4858645232436199587
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: contact-shadows_3
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 255
+        width: 30
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 085fba2c73d998400800000000000000
+      internalID: 326965310775883136
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: contact-shadows_4
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 255
+        width: 30
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75cf98ffb040e8d30800000000000000
+      internalID: 4435487132584901719
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: contact-shadows_5
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 255
+        width: 30
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b29ce5a15656c380800000000000000
+      internalID: -8951372300676197712
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: contact-shadows_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 148
+        width: 61
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7815f3469860de50800000000000000
+      internalID: 6832075629315561599
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: contact-shadows_7
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 148
+        width: 62
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d1bf1d27b9320790800000000000000
+      internalID: -7565420965130161706
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: contact-shadows_8
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 148
+        width: 61
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4869a50fe6779c700800000000000000
+      internalID: 561110946946913924
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: contact-shadows_9
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 127
+        width: 30
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5a34c7a82fd69630800000000000000
+      internalID: 3933576690261047901
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: contact-shadows_10
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 127
+        width: 30
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a8958db3baf84390800000000000000
+      internalID: -7833735901925238618
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: contact-shadows_11
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 127
+        width: 30
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e237258a231a2c60800000000000000
+      internalID: 7794063178461557481
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: contact-shadows_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 20
+        width: 61
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: def91b5f594777d20800000000000000
+      internalID: 3276215441356333037
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: contact-shadows_13
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 20
+        width: 62
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6e2995d695024f20800000000000000
+      internalID: 3405290413632335470
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: contact-shadows_14
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 20
+        width: 61
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cfac4b1bcff66840800000000000000
+      internalID: 5217138466156752839
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: contact-shadows_15
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 0
+        width: 30
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6cd25ec5311b8820800000000000000
+      internalID: 2921447706072374380
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: contact-shadows_16
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 0
+        width: 30
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b65a637d3c57705d0800000000000000
+      internalID: -3096376734804171413
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: contact-shadows_17
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 0
+        width: 30
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a337366a27243d000800000000000000
+      internalID: 59464280271188794
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      contact-shadows_0: 6199860697436316336
+      contact-shadows_1: -3201275738515728754
+      contact-shadows_10: -7833735901925238618
+      contact-shadows_11: 7794063178461557481
+      contact-shadows_12: 3276215441356333037
+      contact-shadows_13: 3405290413632335470
+      contact-shadows_14: 5217138466156752839
+      contact-shadows_15: 2921447706072374380
+      contact-shadows_16: -3096376734804171413
+      contact-shadows_17: 59464280271188794
+      contact-shadows_2: -4858645232436199587
+      contact-shadows_3: 326965310775883136
+      contact-shadows_4: 4435487132584901719
+      contact-shadows_5: -8951372300676197712
+      contact-shadows_6: 6832075629315561599
+      contact-shadows_7: -7565420965130161706
+      contact-shadows_8: 561110946946913924
+      contact-shadows_9: 3933576690261047901
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

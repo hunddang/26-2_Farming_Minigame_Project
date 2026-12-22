@@ -25,6 +25,11 @@ namespace NightCafe
         {
             if (story == null) return;
             sightMaterial = new Material(story.darknessMaterial);
+            if (story.flashlightMask != null)
+            {
+                sightMaterial.SetTexture("_BeamMask", story.flashlightMask);
+                sightMaterial.SetFloat("_UseBeamMask", 1);
+            }
             story.darkness.material = sightMaterial;
             UpdateSight();
             for (int i = 0; i < story.choices.Length; i++)
@@ -58,12 +63,15 @@ namespace NightCafe
         }
         private IEnumerator HeatMilk()
         {
-            if (Day != 1 || Session.Phase != ShiftPhase.Incident || !Session.Inventory[(int)Ingredient.Milk])
+            if (Day != 1 || Session.Phase != ShiftPhase.Incident || !HasInInventory(InventoryItem.Milk))
             { Toast("데울 우유를 먼저 챙겨야 한다."); yield break; }
             pouring = true;
             Toast("우유를 전자레인지에 넣었다. 표시창이 90초에서 빠르게 줄어든다.", tuning.heatMilkSeconds + 1);
             yield return new WaitForSeconds(tuning.heatMilkSeconds);
-            Session.HeatMilk(); pouring = false; Toast("따뜻하게 데운 우유를 챙겼다.");
+            pouring = false;
+            if (Session.Phase != ShiftPhase.Incident || !Session.HeatMilk()) yield break;
+            audioCues?.Play(audioCues.microwave);
+            Toast("따뜻하게 데운 우유를 챙겼다.");
         }
         private void BeginAdvanced()
         {
@@ -154,6 +162,8 @@ namespace NightCafe
             }
             else if (Fifth.Frozen && room == 12) Fifth.ObserveIdentity();
             story.feedEffect.SetActive(Day == 5 && Fifth.Stage == FinaleStage.Blackout && index < CafeWorld.BlackoutChannels);
+            if (story.monitorDisplay != null)
+                story.monitorDisplay.sprite = story.feedEffect.activeSelf ? story.monitorOff : story.monitorOn;
             story.feedCaption.text = "NO SIGNAL\n\n카메라 전원이 끊겼다. 해당 장소의 숫자를 직접 확인해야 한다.";
             RefreshCracks();
         }

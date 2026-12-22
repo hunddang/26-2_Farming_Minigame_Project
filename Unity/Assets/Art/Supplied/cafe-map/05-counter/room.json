@@ -1,0 +1,785 @@
+{
+  "room_id": 5,
+  "display_name": "05 카운터",
+  "grid_size_tiles": [
+    15,
+    10
+  ],
+  "tile_px": [
+    32,
+    32
+  ],
+  "floor_origin_px": [
+    16,
+    64
+  ],
+  "canvas_px": [
+    512,
+    400
+  ],
+  "doors": [
+    {
+      "code": "A",
+      "name": "상부 우회로 문",
+      "type": "문",
+      "foot": "(0, 1)–(0, 2)",
+      "access": null,
+      "day": "공통",
+      "note": "출입 / 10 상부 우회로 B",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "access_tiles": [],
+      "facing": "west",
+      "tiles": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "target_room": 10,
+      "target_code": "B"
+    },
+    {
+      "code": "B",
+      "name": "추격 복도 문",
+      "type": "문",
+      "foot": "(1, 9)–(2, 9)",
+      "access": null,
+      "day": "공통",
+      "note": "출입 / 08 추격 복도 B",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        1,
+        9,
+        2,
+        9
+      ],
+      "access_tiles": [],
+      "facing": "south",
+      "tiles": [
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          9
+        ]
+      ],
+      "target_room": 8,
+      "target_code": "B"
+    },
+    {
+      "code": "C",
+      "name": "외부 문",
+      "type": "문",
+      "foot": "(14, 7)–(14, 8)",
+      "access": null,
+      "day": "공통",
+      "note": "출입 / 07 외부 A",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        14,
+        7,
+        14,
+        8
+      ],
+      "access_tiles": [],
+      "facing": "east",
+      "tiles": [
+        [
+          14,
+          7
+        ],
+        [
+          14,
+          8
+        ]
+      ],
+      "target_room": 7,
+      "target_code": "A"
+    }
+  ],
+  "placements": [
+    {
+      "code": "F1",
+      "name": "뒤쪽 작업대",
+      "type": "가구",
+      "foot": "(4, 0)–(14, 0)",
+      "access": null,
+      "day": "공통",
+      "note": "이동을 막는 구조물",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        4,
+        0,
+        14,
+        0
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "rear-worktop"
+      ]
+    },
+    {
+      "code": "F2",
+      "name": "앞 카운터",
+      "type": "가구",
+      "foot": "(3, 4)–(14, 4)",
+      "access": null,
+      "day": "공통",
+      "note": "이동을 막는 구조물",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        3,
+        4,
+        14,
+        4
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "front-counter"
+      ]
+    },
+    {
+      "code": "I1",
+      "name": "컵 진열대·마른 행주",
+      "type": "집기",
+      "foot": "(5, 0)–(6, 0)",
+      "access": "(5, 1)",
+      "day": "2",
+      "note": "빈 컵·행주 획득. 행주 위치는 제안",
+      "basis": "원도면 배치 활용 / 행동·세부 위치 검토",
+      "source": "M·D2",
+      "occupied": [
+        5,
+        0,
+        6,
+        0
+      ],
+      "access_tiles": [
+        [
+          5,
+          1
+        ]
+      ],
+      "blocks_movement_in_preview": false,
+      "asset_ids": [
+        "cup-rack-and-cloth"
+      ]
+    },
+    {
+      "code": "I2",
+      "name": "컵 워머",
+      "type": "집기",
+      "foot": "(12, 0)",
+      "access": "(12, 1)",
+      "day": "2",
+      "note": "물을 데움",
+      "basis": "원도면 배치 활용 / 행동·세부 위치 검토",
+      "source": "M·D2",
+      "occupied": [
+        12,
+        0,
+        12,
+        0
+      ],
+      "access_tiles": [
+        [
+          12,
+          1
+        ]
+      ],
+      "blocks_movement_in_preview": false,
+      "asset_ids": [
+        "cup-warmer"
+      ]
+    },
+    {
+      "code": "I3",
+      "name": "싱크대",
+      "type": "집기",
+      "foot": "(14, 1)–(14, 3)",
+      "access": "(13, 2)",
+      "day": "2",
+      "note": "빈 컵에 물을 채움",
+      "basis": "원도면 배치 활용 / 행동·세부 위치 검토",
+      "source": "M·D2",
+      "occupied": [
+        14,
+        1,
+        14,
+        3
+      ],
+      "access_tiles": [
+        [
+          13,
+          2
+        ]
+      ],
+      "blocks_movement_in_preview": true,
+      "asset_ids": [
+        "stainless-sink"
+      ]
+    },
+    {
+      "code": "I4",
+      "name": "포스기",
+      "type": "집기",
+      "foot": "(7, 4)–(8, 4)",
+      "access": null,
+      "day": "공통",
+      "note": "기존 카운터 설비",
+      "basis": "원도면",
+      "source": "M",
+      "occupied": [
+        7,
+        4,
+        8,
+        4
+      ],
+      "access_tiles": [],
+      "blocks_movement_in_preview": false,
+      "asset_ids": [
+        "point-of-sale"
+      ]
+    },
+    {
+      "code": "I5",
+      "name": "재료 보관·카페모카 레시피",
+      "type": "집기",
+      "foot": "(8, 0)–(10, 0)",
+      "access": "(9, 1)",
+      "day": "1·5",
+      "note": "초콜릿 소스·우유와 레시피 조사. 1·5일차 순서 공통",
+      "basis": "문서 요구 / 좌표 제안",
+      "source": "D1·D5",
+      "occupied": [
+        8,
+        0,
+        10,
+        0
+      ],
+      "access_tiles": [
+        [
+          9,
+          1
+        ]
+      ],
+      "blocks_movement_in_preview": false,
+      "asset_ids": [
+        "mocha-ingredients-and-recipe"
+      ]
+    },
+    {
+      "code": "E1",
+      "name": "떠 있는 컵 / 기억 재현",
+      "type": "칸",
+      "foot": "(8, 6)",
+      "access": "(8, 7)",
+      "day": "1·5",
+      "note": "재료를 넣어 카페모카 완성. 1일차 발생실 배치는 잠정",
+      "basis": "문서 요구 / 좌표 제안",
+      "source": "D1·D5",
+      "occupied": [
+        8,
+        6,
+        8,
+        6
+      ],
+      "access_tiles": [
+        [
+          8,
+          7
+        ]
+      ],
+      "blocks_movement_in_preview": false,
+      "asset_ids": [
+        "floating-cup"
+      ]
+    },
+    {
+      "code": "I6",
+      "name": "수리 요청서 서랍",
+      "type": "집기",
+      "foot": "(10, 4)–(11, 4)",
+      "access": "(10, 5)",
+      "day": "5",
+      "note": "컵 기억을 안정시키면 수리 요청서 확인",
+      "basis": "문서 요구 / 좌표 제안",
+      "source": "D5",
+      "occupied": [
+        10,
+        4,
+        11,
+        4
+      ],
+      "access_tiles": [
+        [
+          10,
+          5
+        ]
+      ],
+      "blocks_movement_in_preview": false,
+      "asset_ids": [
+        "service-request-drawer",
+        "service-request-sheet"
+      ]
+    },
+    {
+      "code": "T",
+      "name": "함정 표식 후보",
+      "type": "칸",
+      "foot": "(6, 7)",
+      "access": "(6, 8)",
+      "day": "4",
+      "note": "함정 설치 후보 검토",
+      "basis": "문서 요구 / 좌표 제안",
+      "source": "D4",
+      "occupied": [
+        6,
+        7,
+        6,
+        7
+      ],
+      "access_tiles": [
+        [
+          6,
+          8
+        ]
+      ],
+      "blocks_movement_in_preview": false,
+      "asset_ids": [
+        "trap-marker",
+        "trap-installed"
+      ]
+    },
+    {
+      "code": "N",
+      "name": "CCTV 암호 숫자 ③",
+      "type": "칸",
+      "foot": "(6, 5)",
+      "access": "(6, 6)",
+      "day": "5",
+      "note": "카운터 담당 알바생 순서. 단서 위치 제안",
+      "basis": "문서 요구 / 좌표 제안",
+      "source": "D5",
+      "occupied": [
+        6,
+        5,
+        6,
+        5
+      ],
+      "access_tiles": [
+        [
+          6,
+          6
+        ]
+      ],
+      "blocks_movement_in_preview": false,
+      "asset_ids": [
+        "cctv-number"
+      ]
+    }
+  ],
+  "blocked_tiles": [
+    [
+      4,
+      0
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      6,
+      0
+    ],
+    [
+      7,
+      0
+    ],
+    [
+      8,
+      0
+    ],
+    [
+      9,
+      0
+    ],
+    [
+      10,
+      0
+    ],
+    [
+      11,
+      0
+    ],
+    [
+      12,
+      0
+    ],
+    [
+      13,
+      0
+    ],
+    [
+      14,
+      0
+    ],
+    [
+      14,
+      1
+    ],
+    [
+      14,
+      2
+    ],
+    [
+      14,
+      3
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      5,
+      4
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      7,
+      4
+    ],
+    [
+      8,
+      4
+    ],
+    [
+      9,
+      4
+    ],
+    [
+      10,
+      4
+    ],
+    [
+      11,
+      4
+    ],
+    [
+      12,
+      4
+    ],
+    [
+      13,
+      4
+    ],
+    [
+      14,
+      4
+    ]
+  ],
+  "validation": {
+    "reachable_tile_count": 124,
+    "walkable_tile_count": 124,
+    "all_doors_and_interaction_access_reachable": true,
+    "assumption": "Grid reachability with no active hazards and open doors."
+  },
+  "preview_order_back_to_front": [
+    "room",
+    "contact-shadows",
+    "rear-worktop",
+    "front-counter",
+    "cup-rack-and-cloth",
+    "cup-warmer",
+    "stainless-sink",
+    "point-of-sale",
+    "mocha-ingredients-and-recipe",
+    "service-request-drawer",
+    "floating-cup"
+  ],
+  "layers": [
+    {
+      "id": "rear-worktop",
+      "kind": "furniture",
+      "source_code": "F1",
+      "file": "furniture/rear-worktop.png",
+      "top_left_px": [
+        146,
+        66
+      ],
+      "size_px": [
+        348,
+        28
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "render_group": "rear",
+      "sort_y_px": 94
+    },
+    {
+      "id": "front-counter",
+      "kind": "furniture",
+      "source_code": "F2",
+      "file": "furniture/front-counter.png",
+      "top_left_px": [
+        114,
+        194
+      ],
+      "size_px": [
+        380,
+        28
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "render_group": "front",
+      "sort_y_px": 222
+    },
+    {
+      "id": "cup-rack-and-cloth",
+      "kind": "interactives",
+      "source_code": "I1",
+      "file": "interactives/cup-rack-and-cloth.png",
+      "top_left_px": [
+        181,
+        56
+      ],
+      "size_px": [
+        54,
+        22
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "render_group": "rear"
+    },
+    {
+      "id": "cup-warmer",
+      "kind": "interactives",
+      "source_code": "I2",
+      "file": "interactives/cup-warmer.png",
+      "top_left_px": [
+        404,
+        65
+      ],
+      "size_px": [
+        24,
+        22
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "render_group": "rear"
+    },
+    {
+      "id": "stainless-sink",
+      "kind": "interactives",
+      "source_code": "I3",
+      "file": "interactives/stainless-sink.png",
+      "top_left_px": [
+        465,
+        97
+      ],
+      "size_px": [
+        29,
+        94
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "render_group": "rear"
+    },
+    {
+      "id": "point-of-sale",
+      "kind": "interactives",
+      "source_code": "I4",
+      "file": "interactives/point-of-sale.png",
+      "top_left_px": [
+        255,
+        182
+      ],
+      "size_px": [
+        34,
+        30
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "render_group": "front"
+    },
+    {
+      "id": "mocha-ingredients-and-recipe",
+      "kind": "interactives",
+      "source_code": "I5",
+      "file": "interactives/mocha-ingredients-and-recipe.png",
+      "top_left_px": [
+        276,
+        61
+      ],
+      "size_px": [
+        88,
+        19
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "render_group": "rear"
+    },
+    {
+      "id": "service-request-drawer",
+      "kind": "interactives",
+      "source_code": "I6",
+      "file": "interactives/service-request-drawer.png",
+      "top_left_px": [
+        345,
+        209
+      ],
+      "size_px": [
+        46,
+        13
+      ],
+      "visible_default": true,
+      "preview_state": false,
+      "render_group": "front"
+    },
+    {
+      "id": "service-request-sheet",
+      "kind": "interactives",
+      "source_code": "I6",
+      "file": "interactives/service-request-sheet.png",
+      "top_left_px": [
+        357,
+        203
+      ],
+      "size_px": [
+        22,
+        12
+      ],
+      "visible_default": false,
+      "preview_state": false,
+      "day": 5,
+      "render_group": "front"
+    },
+    {
+      "id": "floating-cup",
+      "kind": "effects",
+      "source_code": "E1",
+      "file": "effects/floating-cup.png",
+      "top_left_px": [
+        281,
+        253
+      ],
+      "size_px": [
+        15,
+        28
+      ],
+      "visible_default": false,
+      "preview_state": true,
+      "engine_sprite": "shared/cup/animation.json",
+      "status": "counter_candidate_for_day01"
+    },
+    {
+      "id": "trap-marker",
+      "kind": "effects",
+      "source_code": "T",
+      "file": "effects/trap-marker.png",
+      "top_left_px": [
+        213,
+        270
+      ],
+      "size_px": [
+        23,
+        44
+      ],
+      "visible_default": false,
+      "preview_state": false,
+      "state": "available"
+    },
+    {
+      "id": "trap-installed",
+      "kind": "effects",
+      "source_code": "T",
+      "file": "effects/trap-installed.png",
+      "top_left_px": [
+        211,
+        300
+      ],
+      "size_px": [
+        26,
+        16
+      ],
+      "visible_default": false,
+      "preview_state": false,
+      "state": "installed"
+    },
+    {
+      "id": "cctv-number",
+      "kind": "effects",
+      "source_code": "N",
+      "file": "effects/cctv-number.png",
+      "top_left_px": [
+        221,
+        235
+      ],
+      "size_px": [
+        6,
+        10
+      ],
+      "visible_default": false,
+      "preview_state": false,
+      "state": "day05_cctv_only"
+    },
+    {
+      "id": "contact-shadows",
+      "kind": "effects",
+      "source_code": null,
+      "file": "effects/contact-shadows.png",
+      "top_left_px": [
+        114,
+        86
+      ],
+      "size_px": [
+        380,
+        141
+      ],
+      "visible_default": true,
+      "preview_state": false
+    },
+    {
+      "id": "room",
+      "kind": "background",
+      "source_code": null,
+      "file": "background/room.png",
+      "top_left_px": [
+        0,
+        0
+      ],
+      "size_px": [
+        512,
+        400
+      ],
+      "visible_default": true,
+      "preview_state": false
+    }
+  ]
+}
