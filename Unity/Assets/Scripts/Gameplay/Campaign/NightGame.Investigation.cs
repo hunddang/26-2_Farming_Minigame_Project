@@ -5,6 +5,9 @@ namespace NightCafe
 {
     public sealed partial class NightGame
     {
+        private static readonly Vector2 SpiritThreshold = new(72.15f, 0);
+        private float spiritHesitationUntil;
+
         private void UseFinalTask(CafeInteractable item)
         {
             switch (item.storyAction)
@@ -26,6 +29,7 @@ namespace NightCafe
                     {
                         Fifth.InspectIdentity();
                         Read("자신과 같은 얼굴", $"왼손은 붕대로 감겨 있다. 근무복에는 오래된 번호가 붙어 있다.\n\n직원번호  {tuning.victimNumber}\n\n감시실 폐문서함에서 찾은 근무표와 대조해야 한다.");
+                        Speak(DialogueCue.Day5Identity);
                     }
                     else if (Fifth.SelectedBadge < 0) Toast("창고에서 번호와 일치하는 직원 이름 명찰을 찾아오자.");
                     else if (HeldItem != InventoryItem.Badge) Toast("Tab 인벤토리에서 명찰을 선택하고 E로 장착하자.");
@@ -56,6 +60,7 @@ namespace NightCafe
                 case StoryAction.CupTable:
                     if (HasInInventory(InventoryItem.VictimCup) && Fifth.Summon())
                     {
+                        spiritHesitationUntil = 0;
                         story.spirit.position = item.transform.position; SetLayer(story.spirit, 12); story.spirit.gameObject.SetActive(true);
                         if (story.spiritDisplay != null) story.spiritDisplay.sprite = story.spiritStaff;
                         StartCoroutine(Movie($"테이블에 컵을 놓고 {tuning.victimName}의 이름을 불렀다.\n왼손을 감싼 형체가 일어났다. 손전등으로 비추며 홀을 지나 외부 출구로 함께 가야 한다.", tuning.cinematicSeconds));
@@ -96,10 +101,18 @@ namespace NightCafe
                 bool sameRoom = CafeWorld.RoomLayer(story.spirit.position) == room;
                 Vector2 delta = (Vector2)story.spirit.position - player;
                 bool lit = World.Player.FlashlightOn && (delta.magnitude < 0.8f || Vector2.Dot(World.Player.Facing, delta.normalized) > 0.3f);
-                if (sameRoom && lit)
+                if (sameRoom && lit && Time.time >= spiritHesitationUntil)
                 {
-                    Vector2 target = Fifth.DoorOpen && room == 16 ? new Vector2(73.2f, 0) : player - World.Player.Facing * 0.65f;
+                    bool reachingThreshold = Fifth.DoorOpen && room == 16 && spiritHesitationUntil == 0;
+                    Vector2 target = Fifth.DoorOpen && room == 16
+                        ? reachingThreshold ? SpiritThreshold : new Vector2(73.2f, 0)
+                        : player - World.Player.Facing * 0.65f;
                     story.spirit.position = Vector2.MoveTowards(story.spirit.position, target, Time.deltaTime * 2.8f);
+                    if (reachingThreshold && (Vector2)story.spirit.position == SpiritThreshold)
+                    {
+                        spiritHesitationUntil = Time.time + .55f;
+                        Speak(DialogueCue.Day5Threshold, repeat: true);
+                    }
                 }
                 if (room == 16 && story.spirit.position.x > 72.5f)
                 {
@@ -112,6 +125,7 @@ namespace NightCafe
         }
         private IEnumerator MemoryMovie(bool pursuit)
         {
+            if (pursuit) Speak(DialogueCue.Day5OriginalFootage);
             story.memoryActor.gameObject.SetActive(true);
             Vector2 start = World.Player.PlanPosition + Vector2.right * 1.3f;
             story.memoryActor.position = start; SetLayer(story.memoryActor, CafeWorld.RoomLayer(start));
@@ -157,7 +171,8 @@ namespace NightCafe
         }
         private IEnumerator FreezeMovie()
         {
-            yield return Movie("종료음이 끊겼다.\n의자가 모니터를 향해 돌아간다. 벽시계와 CCTV가 "+tuning.accidentTime+"에 멈췄다.",tuning.cinematicSeconds,
+            Speak(DialogueCue.Day5ClockStopped);
+            yield return Movie(tuning.accidentTime, tuning.cinematicSeconds,
                 amount=>story.securityChair.rotation=Quaternion.Euler(0,0,180*(1-amount)));
             story.memoryActor.position=new Vector2(-14,-7);SetLayer(story.memoryActor,9);story.memoryActor.gameObject.SetActive(true);
             CafeWorld.ViewRoom(feedCamera,9);
@@ -220,6 +235,7 @@ namespace NightCafe
             {
                 Read("사고 기록서", "원인  직원의 커피 머신 미정지 추정\n사고 당시 잔류 인원  0명\n퇴실 확인  완료\n\n근거 칸  직원 근무표 / 냉장 설비 수리 요청서 / 머신 정지 원본 영상 / 마지막 도주 영상\n\n각 근거와 두 복도의 원인을 확인하면 세 항목을 정정할 수 있다."); return;
             }
+            Speak(DialogueCue.Day5RecordCorrection);
             Choices("사고 기록 정정 · 원인", "근거  수리 요청서, 커피 머신 정지 영상, 창고의 발화 장면",
                 new[] { "직원의 커피 머신 미정지", "냉장 설비 전원부 발화", "손님의 담뱃불", "전기난로 과열", "근거 문서 다시 확인" }, choice =>
             {
@@ -258,6 +274,7 @@ namespace NightCafe
                 OpenRulePages("전임자의 노트 · 네 번째 밤",
                     "천장에서 물이 떨어진다. 소리가 멈추면 그곳에서 떨어져.\n소화기 분말을 맞히니 잠시 멈췄다. 완전히 쓰러진 건 아니다.",
                     "그놈은 다시 천장으로 올라간다. 길을 막을 방법만 있다면…\n창고에 그물과 고정할 만한 쇠붙이가 있다. 해봐야 한다.\n<color=#B0A394><i>또 소리가 난다. 이번에는 가까…</i></color>");
+                Speak(DialogueCue.Day4Notebook);
             }
             else if (!Fifth.Frozen) OpenRulePages("전임자의 노트 · 다섯 번째 밤",
                 "카메라 복구 서열\n\n손님 1순위 · 사장님 2순위\n카운터 알바생 3순위 · 창고 알바생 4순위",

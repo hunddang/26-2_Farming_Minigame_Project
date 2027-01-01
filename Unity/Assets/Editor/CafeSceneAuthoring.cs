@@ -421,6 +421,7 @@ public static class CafeSceneAuthoring
         StyleUi(root);
         CafeInventoryAuthoring.Build(view);
         ConfigureShiftTimer(view);
+        ConfigureDialogue(view);
         SavePrefab(canvas.gameObject, "NightGameUI");
         return view;
     }
@@ -433,6 +434,21 @@ public static class CafeSceneAuthoring
         canvas.overrideSorting = true;
         canvas.sortingOrder = 30;
         view.shiftTimer = CafeUiAuthoring.Label(plate.transform, "", 0, 0, 272, 42, 24, CafeUi.Paper, TextAnchor.MiddleCenter);
+        plate.gameObject.SetActive(false);
+    }
+
+    internal static void ConfigureDialogue(NightGameView view)
+    {
+        view.dialogue = AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/Data/NightDialogue.json");
+        var plate = CafeUiAuthoring.Panel(view.transform, "Dialogue Subtitle", 0, 0, 1240, 72, new Color32(16, 17, 31, 238));
+        plate.rectTransform.anchorMin = plate.rectTransform.anchorMax = plate.rectTransform.pivot = new Vector2(.5f, 0);
+        plate.rectTransform.anchoredPosition = new Vector2(0, 152);
+        var canvas = plate.gameObject.AddComponent<Canvas>();
+        canvas.overrideSorting = true;
+        canvas.sortingOrder = 29;
+        view.subtitle = CafeUiAuthoring.Label(plate.transform, "", 24, 6, 1192, 60, 24, CafeUi.Paper, TextAnchor.MiddleCenter);
+        view.subtitle.name = "Spoken Line";
+        view.subtitle.supportRichText = false;
         plate.gameObject.SetActive(false);
     }
 

@@ -12,6 +12,10 @@ namespace NightCafe
         public InventoryView inventory;
         public Text completeHeader, completeTitle, failureHeader, failureTitle, failureBody;
 
+        [Header("Dialogue")]
+        public TextAsset dialogue;
+        public Text subtitle;
+
         [Header("Authored overlays (inactive until opened)")]
         public GameObject rules, reading, cctv, pause, failure, complete;
         public Text readingTitle, readingBody, completeBody;
@@ -31,6 +35,18 @@ namespace NightCafe
             displayedSeconds = seconds;
             showingDiscovery = discovery;
             shiftTimer.text = $"{(discovery ? "현장 확인" : "남은 시간")}  {seconds / 60:00}:{seconds % 60:00}";
+        }
+
+        internal void ShowSubtitle(string text, bool overlayOpen)
+        {
+            var plate = (RectTransform)subtitle.transform.parent;
+            bool visible = !string.IsNullOrEmpty(text);
+            if (plate.gameObject.activeSelf != visible) plate.gameObject.SetActive(visible);
+            if (!visible) return;
+
+            float bottom = overlayOpen ? 10 : 152;
+            if (plate.anchoredPosition.y != bottom) plate.anchoredPosition = new Vector2(0, bottom);
+            if (subtitle.text != text) subtitle.text = text;
         }
 
         public void Bind(NightGame game)

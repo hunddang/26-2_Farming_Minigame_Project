@@ -139,6 +139,7 @@ namespace NightCafe
         {
             if (Day == 4) { LoadShift(4); return; }
             StopAllCoroutines(); storyBusy = false; endingStarted = false; story.cinema.SetActive(false); CloseOverlay();
+            subtitleRemaining = 0;
             Fifth.Retry(); World.Player.Teleport(CafeWorld.SecuritySpawn); World.Player.transform.localScale = Vector3.one;
             story.spirit.position = CafeWorld.RoomCenter(12); SetLayer(story.spirit, 12);
             SyncFinalObjects(); Toast("시간 정지 직후로 돌아왔다. 소지품과 기록, 해결된 설비는 남아 있다.", 6);

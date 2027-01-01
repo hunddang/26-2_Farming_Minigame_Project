@@ -81,6 +81,7 @@ Unity의 `Night Cafe → 편집 도구`에서 씬·프리팹·설정·스크립�
 
 ## 개발 지점
 
+- `Assets/Data/NightDialogue.json`에서 1~5일차 자막의 `text`를 편집합니다. `cue`는 대사가 나오는 사건과 연결됩니다.
 - `Assets/Data/DayOneTuning.asset`: 밤별 제한 시간·이동·재료 순서·가열·추격·연출과 최종 단서 설정입니다. 미정 수치는 4일차 540초, 5일차 복구 360초, 미발견 300초, 복구 암호 2974, 제어함 4107, 사고 시각 02:17:36, 피해자 김서윤/A-017로 두었습니다. 확정 기획이 아닌 조정 가능한 값입니다.
 - `FinalNights`: 화면과 독립된 4일차 추격·함정 상태 및 5일차 조사·설비·기록·엔딩·재도전 규칙.
 - `NightStoryAuthoring` / `NightStoryContent`: 4·5일차 씬 배치와 UI 참조. 동작은 `NightGame.Hunt`, `NightGame.Investigation`, `NightGame.StoryUI`에서 처리합니다.

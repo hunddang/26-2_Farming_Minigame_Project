@@ -854,6 +854,9 @@ namespace NightCafe
             game.World.Player.Teleport(CafeWorld.SecuritySpawn);yield return new WaitForSeconds(0.15f);yield return Next(3);
 
             var routes=FindFirstObjectByType<NightRoutes>();var content=FindFirstObjectByType<NightContent>();
+            yield return ReadDocument(InventoryItem.RuleBook);
+            yield return Tap(Key.E);
+            yield return Tap(Key.Tab);
             UseFromAccessTile(Item(InteractionKind.Camera));game.SelectCamera(CafeWorld.CameraChannel(14));yield return Shot("05-tentacle-cctv");game.CloseOverlay();
             game.World.Player.Teleport(routes.portals[11].ArrivalPosition);yield return new WaitForSeconds(0.1f);
             Check(game.CurrentTarget == routes.hallDoor, "The marked tentacle shortcut can be selected from the lobby");
@@ -1073,7 +1076,12 @@ namespace NightCafe
             InputSystem.QueueStateEvent(keyboard,new KeyboardState(Key.D));yield return new WaitForSeconds(0.05f);
             InputSystem.QueueStateEvent(keyboard,new KeyboardState());yield return null;
             if(!game.World.Player.FlashlightOn) yield return Tap(Key.F);
-            Use(StoryAction.Exit);yield return new WaitForSeconds(1.2f);
+            Use(StoryAction.Exit);
+            yield return new WaitForSeconds(.6f);
+            float thresholdX = game.story.spirit.position.x;
+            Check(thresholdX > 72 && thresholdX < 72.5f && !game.Fifth.SpiritPassed,
+                "The spirit briefly stops inside the threshold before crossing");
+            yield return new WaitForSeconds(.7f);
             Check(game.Fifth.SpiritPassed && game.Phase==ShiftPhase.Incident,"The illuminated spirit passes first while the player stays inside");
             yield return Shot("21-spirit-passed");Use(StoryAction.Departure);yield return new WaitForSeconds(0.1f);yield return Ready();
             yield return new WaitForSeconds(game.Tuning.cinematicSeconds*5+0.3f);

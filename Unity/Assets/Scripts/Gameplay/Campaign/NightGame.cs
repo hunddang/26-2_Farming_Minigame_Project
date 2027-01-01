@@ -51,7 +51,8 @@ namespace NightCafe
         {
             CafeUi.ConfigureWindow();
             Cursor.visible = false;
-            if (tuning == null || world == null || view == null || view.inventory == null || view.shiftTimer == null || mapCamera == null || feedCamera == null ||
+            if (tuning == null || world == null || view == null || view.inventory == null || view.shiftTimer == null ||
+                view.dialogue == null || view.subtitle == null || mapCamera == null || feedCamera == null ||
                 roomCameras == null || roomCameras.Length != CafeWorld.CameraRooms.Length || sound == null)
             {
                 Debug.LogError("NightGame: assign tuning, world, view, cameras and sound in the scene Inspector.", this);
@@ -70,12 +71,13 @@ namespace NightCafe
             view.Bind(this);
             clatter = MakeClatter();
             BeginShift();
+            BeginDialogue();
             RegisterStorages();
             if (Day == 1) audioCues?.Play(audioCues.bell, .55f);
             World.Player.RegisterGroundObjects(World.transform);
             if (Routes != null) World.Player.RegisterGroundObjects(Routes.routeObjects.transform);
             RefreshInventory();
-            Toast("감시실 책상 서랍에서 손전등을 챙기고 CCTV를 확인하자.", 7);
+            Toast("감시실을 나가기 전에 CCTV를 확인하고 책상 서랍에서 손전등을 챙기세요.", 7);
             if (Day == 1 && Array.IndexOf(Environment.GetCommandLineArgs(), "-foundationSmokeTest") >= 0)
                 new GameObject("Foundation Smoke Test").AddComponent<FoundationSmokeTest>().game = this;
         }
@@ -117,7 +119,14 @@ namespace NightCafe
             }
             else if (nearest != null) { nearest.Highlight(false); nearest = null; }
             if (laterShift == null) AnimateWorld();
-            else nightContent.Refresh(laterShift, World.Player.PlanPosition, overlay == Overlay.Cctv);
+            else
+            {
+                Vector2 player = World.Player.PlanPosition;
+                nightContent.Refresh(laterShift, player, overlay == Overlay.Cctv);
+                if (!InputBlocked && Day == 3 && laterShift.Warehouse && !laterShift.BoardErased &&
+                    CafeWorld.RoomLayer(player) == 11 && nightContent.ChalkIdle)
+                    Speak(DialogueCue.Day3ChalkStopped);
+            }
             RefreshLocation();
             RefreshPrompt();
             RefreshInventory();
@@ -127,6 +136,7 @@ namespace NightCafe
         {
             UpdateSight();
             if (Session == null) return;
+            RefreshDialogue();
             RefreshStorageLabels();
             float remaining = Day switch
             {
@@ -332,13 +342,14 @@ namespace NightCafe
                 if (Session.Phase == ShiftPhase.Resolved)
                 {
                     floodAtResolution = Mathf.Clamp01(1 - Session.Remaining / tuning.incidentSeconds);
-                    Toast("흐름이 멈췄다. 커피가 카페모카로 변하고 가루처럼 흩어진다…", 5);
+                    Speak(DialogueCue.Day1Resolved);
                 }
                 else if (correct) Toast("재료가 섞였다. 흐름은 아직 멈추지 않았다.", 4);
                 else
                 {
                     sound.PlayOneShot(clatter);
-                    Toast($"잘못된 재료다. 남은 시간 −{tuning.mistakePenaltySeconds:0}초. 카운터에서 재료를 다시 챙기자.", 5);
+                    Speak(DialogueCue.Day1WrongPour, repeat: true);
+                    Toast($"남은 시간 −{tuning.mistakePenaltySeconds:0}초 · 카운터에서 재료를 다시 챙기세요.", 5);
                 }
             }
             pouring = false;
@@ -391,9 +402,13 @@ namespace NightCafe
                     OpenRulePages("전 알바생의 노트",
                         "문구가 드러난 동안 뒤를 한 번에 돌아보지 마십시오.\n방향을 바꿀 때는 옆을 먼저 보십시오.",
                         "붉은 흔적은 따뜻하게 불린 뒤 닦으십시오.");
-                else OpenRulePages("전 알바생의 노트",
-                    "빈자리에 손님이 보이면 의자를 빼 주십시오.\n홀 연결 복도는 CCTV 지도에서 확인할 수 있습니다.",
-                    "분필이 혼자 움직이더라도 칠판의 글씨를 지우지 마십시오.\n두 문장 모두 지웠다가 덧쓴 자국이 남아 있다.");
+                else
+                {
+                    OpenRulePages("전 알바생의 노트",
+                        "빈자리에 손님이 보이면 의자를 빼 주십시오.\n홀 연결 복도는 CCTV 지도에서 확인할 수 있습니다.",
+                        "분필이 혼자 움직이더라도 칠판의 글씨를 지우지 마십시오.\n두 문장 모두 지웠다가 덧쓴 자국이 남아 있다.");
+                    Speak(DialogueCue.Day3OverwrittenRule);
+                }
                 return;
             }
             OpenOverlay(Overlay.Rules, view.rules);
@@ -513,6 +528,7 @@ namespace NightCafe
                 return;
             }
             StopAllCoroutines(); pouring = false;
+            subtitleRemaining = 0;
             DiscardStoredIngredients();
             failureStarted=-1;World.Player.transform.localScale=Vector3.one;
             World.Player.Reach(0);

@@ -11,7 +11,7 @@ namespace NightCafe
             {
                 case StoryAction.Leak:
                     if (!Fourth.LeakObserved) { Toast("먼저 감시실에서 로비 카메라를 확인하자."); return; }
-                    if (Fourth.StartFirst()) StartCoroutine(DropHunter("긁는 소리가 멎었다. 물방울도 멈췄다.\n천장 덮개가 뒤틀리고 무언가 떨어졌다."));
+                    StartLeakEncounter();
                     break;
                 case StoryAction.Extinguisher:
                     bool hadExtinguisher = Fourth.HasExtinguisher;
@@ -37,7 +37,8 @@ namespace NightCafe
                         story.trap.position = item.transform.position; SetLayer(story.trap, item.taskIndex);
                         if (story.installedTrap != null)
                             story.installedTrap.sprite = story.installedTrapSprites[item.taskIndex - 9];
-                        Toast("그물을 고정했다. 감시실 CCTV에서 낙하자의 위치를 찾아야 한다.", 6);
+                        Speak(DialogueCue.Day4TrapSet, repeat: true);
+                        Toast("감시실 CCTV에서 낙하자의 위치를 확인하세요.", 6);
                         int room = item.taskIndex == 9 ? 10 : 9;
                         story.hunter.position = CafeWorld.RoomCenter(room); SetLayer(story.hunter, room);
                         story.hunter.gameObject.SetActive(true);
@@ -51,7 +52,7 @@ namespace NightCafe
             if (Fourth.Stage == HuntStage.Leak && Fourth.LeakObserved && room == 9 &&
                 Vector2.Distance(player, story.Find(StoryAction.Leak).transform.position) < 1.35f)
             {
-                if (Fourth.StartFirst()) StartCoroutine(DropHunter("누수가 멎는 순간 천장에서 낙하자가 떨어졌다."));
+                StartLeakEncounter();
                 return;
             }
             if (HasInInventory(InventoryItem.Net) && HasInInventory(InventoryItem.Anchor) && Fourth.StartSecond(room))
@@ -91,7 +92,9 @@ namespace NightCafe
                 if (Fourth.Stage == HuntStage.ThirdChase && Fourth.Capture(CafeWorld.RoomLayer(story.hunter.position), Vector2.Distance(story.hunter.position, story.trap.position)))
                 {
                     story.closedNet.transform.position = story.trap.position; SetLayer(story.closedNet.transform, Fourth.TrapRoom);
-                    story.closedNet.SetActive(true); Toast("그물이 자동으로 닫혔다. 감시실로 돌아가자.", 6);
+                    story.closedNet.SetActive(true);
+                    Speak(DialogueCue.Day4Captured);
+                    Toast("감시실로 돌아가세요.", 6);
                 }
             }
             if (room == 8) Fourth.Return();
@@ -110,15 +113,22 @@ namespace NightCafe
             story.powder.transform.position = story.hunter.position; SetLayer(story.powder.transform, CafeWorld.RoomLayer(World.Player.PlanPosition));
             powderUntil = Time.time + 1.2f; story.powder.SetActive(true); story.hunter.gameObject.SetActive(false);
             sound.PlayOneShot(clatter, 0.35f);
+            Speak(DialogueCue.Day4SpraySuccess, repeat: true);
             if (Fourth.Stage != HuntStage.ReadNotes)
             {
-                Toast("분말을 뒤집어쓴 낙하자가 천장으로 물러났다. 지금은 안전하다.", 6);
+                Toast("노란 표식에 포획 장비를 설치할 수 있습니다.", 6);
                 return;
             }
             string noteHint = ownsRuleBook
-                ? "인벤토리에서 전임자의 노트를 선택하고 E를 눌러 다시 읽자."
-                : "감시실에서 전임자의 노트를 챙기자.";
-            Toast("낙하자가 천장으로 물러났다. " + noteHint, 6);
+                ? "인벤토리에서 전임자의 노트를 선택하고 E로 읽으세요."
+                : "감시실에서 전임자의 노트를 챙기세요.";
+            Toast(noteHint, 6);
+        }
+        private void StartLeakEncounter()
+        {
+            if (!Fourth.StartFirst()) return;
+            Speak(DialogueCue.Day4Leak);
+            StartCoroutine(DropHunter(""));
         }
         private IEnumerator DropHunter(string message)
         {

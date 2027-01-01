@@ -85,9 +85,12 @@ namespace NightCafe
 
         private void UpdateLaterShiftAt(Vector2 position)
         {
-            if (Day == 3 && CafeWorld.RoomLayer(position) == 10 && laterShift.EnterSite())
+            int room = CafeWorld.RoomLayer(position);
+            if (Day == 3 && room == 10 && laterShift.EnterSite())
                 Toast("빈 의자에서 그림자가 몸을 일으켰다.");
-            if (CafeWorld.RoomLayer(position) == 8) laterShift.ReturnToSecurity();
+            if (Day == 3 && room == 11 && laterShift.Warehouse && laterShift.Phase == ShiftPhase.Incident)
+                Speak(DialogueCue.Day3WarehouseEntry);
+            if (room == 8) laterShift.ReturnToSecurity();
         }
 
         public Vector2 FilterDirection(Vector2 input, Vector2 facing)
@@ -105,7 +108,9 @@ namespace NightCafe
         private void UseNightTask(CafeInteractable item, bool alternate = false)
         {
             if (laterShift == null) return;
-            if (Day == 2 && item.nightAction == NightAction.Menu && laterShift.EnterSite())
+            bool cleaningBoard = Day == 2 && item.nightAction == NightAction.Menu;
+            bool startsTurningRule = cleaningBoard && laterShift.EnterSite();
+            if (startsTurningRule)
             {
                 World.Player.SnapFacingToCardinal();
                 sound.PlayOneShot(scratch, 0.8f);
@@ -117,6 +122,8 @@ namespace NightCafe
             bool hadCloth = laterShift.HasCloth, hadEraser = laterShift.HasEraser;
             var previousWater = laterShift.Water;
             bool wasStacked = item.nightAction == NightAction.Chair && laterShift.Stacked[item.taskIndex];
+            bool dryWipe = cleaningBoard && laterShift.MenuInspected && laterShift.RestrictTurning &&
+                HeldItem == InventoryItem.Cloth && hadCloth && !laterShift.WetCloth;
             string message = laterShift.Act(item.nightAction, item.taskIndex, alternate, nightContent.ChalkIdle, HeldItem);
             if ((!hadCloth && laterShift.HasCloth) || (!hadEraser && laterShift.HasEraser) ||
                 (previousWater == WaterState.None && laterShift.Water == WaterState.Empty))
@@ -125,8 +132,16 @@ namespace NightCafe
             {
                 item.Highlight(false);
                 nightContent.PlaceChair(item.taskIndex);
+                if (!laterShift.Warehouse) Speak(DialogueCue.Day3ChairStacked);
             }
-            if (message.Length != 0) Toast(message);
+            if (startsTurningRule) Speak(DialogueCue.Day2TurningRestricted);
+            else if (dryWipe) Speak(DialogueCue.Day2DryCloth, repeat: true);
+            else if (cleaningBoard && laterShift.Phase == ShiftPhase.Resolved)
+            {
+                Speak(DialogueCue.Day2Resolved);
+                Toast("감시실로 돌아가세요.");
+            }
+            else if (message.Length != 0) Toast(message);
         }
 
         private bool TryRoute(CafeInteractable item)
