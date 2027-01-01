@@ -24,6 +24,9 @@ public static class UpdatedDesignValidation
         Check(!day.TryPour() && !day.Inventory[0] && day.Inventory[(int)Ingredient.Almond] && day.SelectedSlot == -1,
             "A wrong pour uses only the selected ingredient");
         Check(day.RecipeStep == 0 && day.Mistakes == 1, "Wrong ingredient resets recipe progress");
+        Check(day.Remaining == 160, "Wrong ingredient immediately deducts twenty seconds");
+        day.Tick(1);
+        Check(day.Remaining == 159, "The timer resumes its normal rate after the deduction");
         day.Collect(Ingredient.Chocolate); day.HoldIngredient(1);
         Check(day.TryPour() && day.RecipeStep == 1 && !day.Inventory[1], "Chocolate is consumed at the first recipe step");
         Check(day.Collect(Ingredient.Milk), "A consumed ingredient can be picked up again");

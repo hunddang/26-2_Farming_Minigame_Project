@@ -34,11 +34,13 @@ namespace NightCafe
             {
                 bool available = storage.day == 0 || storage.day == Day;
                 storage.gameObject.SetActive(available);
+                storage.nearbyLabel.SetActive(false);
                 if (available) World.Interactables.Add(storage.Interaction);
                 foreach (var entry in storage.stock)
                 {
                     storageSources.Add(entry.source);
-                    foreach (var visual in entry.source.GetComponentsInChildren<SpriteRenderer>(true)) visual.enabled = false;
+                    if (entry.item != InventoryItem.Recipe)
+                        foreach (var visual in entry.source.GetComponentsInChildren<SpriteRenderer>(true)) visual.enabled = false;
                 }
             }
         }
@@ -52,6 +54,7 @@ namespace NightCafe
             foreach (var storage in storages)
             {
                 bool nearby = show && storage.isActiveAndEnabled && storage.gameObject.layer == room
+                    && storage.Interaction.AllowsInteractionFrom(player)
                     && Vector2.Distance(storage.Interaction.InteractionPoint, player) < tuning.interactionDistance + .45f;
                 if (storage.nearbyLabel.activeSelf != nearby) storage.nearbyLabel.SetActive(nearby);
             }
@@ -144,6 +147,7 @@ namespace NightCafe
                 return;
             }
             if (!swapHeldBadge) inventory[slot] = entry.item;
+            if (entry.item == InventoryItem.Recipe && entry.source != null) entry.source.gameObject.SetActive(false);
             audioCues?.PlayPickup();
             RefreshStorageStock();
             RefreshInventory();

@@ -39,16 +39,13 @@ namespace NightCafe
             {
                 if (keys == null) return true;
                 if (keys.tabKey.wasPressedThisFrame) CloseInventory();
-                else if (keys.escapeKey.wasPressedThisFrame)
-                {
-                    if (!view.inventory.CancelSelection()) CloseInventory();
-                }
+                else if (keys.backspaceKey.wasPressedThisFrame) view.inventory.CancelSelection();
                 else view.inventory.HandleInput(keys);
                 return true;
             }
 
-            if (keys == null || !keys.tabKey.wasPressedThisFrame || pouring || storyBusy ||
-                Phase == ShiftPhase.Failed || Phase == ShiftPhase.Complete || overlay == Overlay.Pause)
+            if (keys == null || !keys.tabKey.wasPressedThisFrame || overlay != Overlay.None || pouring || storyBusy ||
+                Phase == ShiftPhase.Failed || Phase == ShiftPhase.Complete)
                 return false;
 
             OpenInventory();
@@ -248,6 +245,7 @@ namespace NightCafe
 
         internal string InventoryName(InventoryItem item) => item switch
         {
+            InventoryItem.Milk when Session.MilkHeated => "데운 우유",
             InventoryItem.Milk or InventoryItem.Chocolate or InventoryItem.Almond or InventoryItem.Tapioca or InventoryItem.Cream
                 => GameTuning.IngredientName((Ingredient)(item - InventoryItem.Milk)),
             InventoryItem.Recipe => "카페모카 레시피",

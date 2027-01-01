@@ -51,14 +51,14 @@ namespace NightCafe
             world.Flood.gameObject.SetActive(false);
             world.Cup.gameObject.SetActive(false);
             foreach (var drop in world.CoffeeDrops) drop.gameObject.SetActive(false);
-            foreach (var item in world.Interactables)
-                if (item.kind == InteractionKind.Ingredient || item.kind == InteractionKind.Recipe)
-                    item.gameObject.SetActive(false);
-
             menuNight.SetActive(shift.Day == 2);
             shadowNight.SetActive(shift.Day == 3);
             world.Interactables.AddRange(shift.Day == 2 ? menuTasks : shadowTasks);
-            if (shift.Day == 2) return;
+            if (shift.Day == 2)
+            {
+                Refresh(shift, world.Player.PlanPosition, false);
+                return;
+            }
 
             foreach (var seat in seats) world.Interactables.Add(seat.chair);
 
@@ -69,13 +69,6 @@ namespace NightCafe
             chalkDisplay = chalk.GetComponent<SpriteRenderer>();
             chalkboardHome = chalkboard.localPosition;
             writingBegan = Time.time;
-        }
-
-        public bool AtFirstSite(LaterShift shift, Vector2 position)
-        {
-            if (shift.Day == 3) return CafeWorld.RoomLayer(position) == 10;
-            return CafeWorld.RoomLayer(position) == 9 &&
-                Vector2.Distance(position, (Vector2)menuBoard.transform.position) < 3.8f;
         }
 
         public void PlaceChair(int index)
@@ -105,14 +98,13 @@ namespace NightCafe
                 bool cleared = shift.Phase == ShiftPhase.Resolved || shift.Phase == ShiftPhase.Complete;
                 cupPickup.SetActive(!cleared && !shift.WetCloth && shift.Water == WaterState.None);
                 clothPickup.SetActive(!cleared && !shift.HasCloth);
-                bool blurred = !cleared && (remoteMenu || shift.Phase == ShiftPhase.Surveillance);
-                menuSmear.SetActive(blurred);
-                menuWriting.gameObject.SetActive(!cleared && !blurred);
+                bool revealed = !cleared && !remoteMenu && shift.MenuInspected;
+                menuSmear.SetActive(!cleared && remoteMenu);
+                menuWriting.gameObject.SetActive(revealed);
                 if (menuAnomaly != null)
                 {
-                    menuSurface.enabled = cleared;
-                    menuAnomaly.enabled = !cleared;
-                    menuAnomaly.color = new Color(1, 1, 1, blurred ? .47f : 1f);
+                    menuSurface.enabled = !revealed;
+                    menuAnomaly.enabled = revealed;
                 }
                 Color stain = new Color(0.91f, 0.24f, 0.17f);
                 stain.a = Mathf.Lerp(0.5f, 1f, shift.WipesLeft / 4f);

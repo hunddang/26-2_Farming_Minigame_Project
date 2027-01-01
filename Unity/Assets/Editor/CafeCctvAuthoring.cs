@@ -3,7 +3,8 @@ using UnityEngine;
 
 internal static class CafeCctvAuthoring
 {
-    internal const string Controls = "방향키  카메라 전환     ·     Esc  닫기";
+    internal const string Controls = "방향키  카메라 전환     ·     E  닫기";
+    internal const string NoteText = "<b>" + NightGame.DeskNote + "</b>\n\n" + NightGame.DeskControls;
 
     public static void Build(Transform body, NightGameView view)
     {
@@ -42,7 +43,7 @@ internal static class CafeCctvAuthoring
         note.rectTransform.localRotation = Quaternion.Euler(0, 0, -1.6f);
         FlatPanel(note.transform, "Tape", 194, -8, 150, 16, new Color32(240, 230, 187, 220));
         CafeUiAuthoring.Label(note.transform, "사장이 남긴 포스트잇", 25, 19, 480, 39, 24, CafeUi.Ink);
-        CafeUiAuthoring.Label(note.transform, NightGame.DeskNote, 25, 62, 490, 180, 20, CafeUi.Ink);
+        CafeUiAuthoring.Label(note.transform, NoteText, 25, 62, 490, 180, 20, CafeUi.Ink);
 
         CafeUiAuthoring.Label(body, "감시실 단말기  /  외부에서는 열람할 수 없습니다.", 40, 755, 1090, 52, 22, CafeUi.Muted);
     }

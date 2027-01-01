@@ -46,7 +46,7 @@ public static class NightCampaignAuthoring
         var grid = CafeUiAuthoring.Rect(view.readingBody.transform.parent, "Waste disposal puzzle", 64, 190, 932, 565);
         content.detourGrid = grid.gameObject;
         CafeUiAuthoring.Label(grid, "봉투를 밀어 처리 칸에 놓으세요.", 0, 0, 932, 36, 27);
-        CafeUiAuthoring.Label(grid, "방향키 이동     R 초기화     Esc 닫기", 0, 43, 932, 36, 22, CafeUi.Muted);
+        CafeUiAuthoring.Label(grid, "방향키 이동     R 초기화     E 닫기", 0, 43, 932, 36, 22, CafeUi.Muted);
         content.detourTiles = new Image[DetourPuzzle.Width * DetourPuzzle.Height];
         content.detourSymbols = new Text[content.detourTiles.Length];
         const int pitch = 60, tileSize = 56;

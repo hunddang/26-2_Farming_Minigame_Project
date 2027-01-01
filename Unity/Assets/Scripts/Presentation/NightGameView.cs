@@ -7,7 +7,7 @@ namespace NightCafe
     public sealed class NightGameView : MonoBehaviour
     {
         [Header("HUD")]
-        public Text prompt, toast;
+        public Text prompt, toast, shiftTimer;
         public Image floodWarning;
         public InventoryView inventory;
         public Text completeHeader, completeTitle, failureHeader, failureTitle, failureBody;
@@ -19,10 +19,24 @@ namespace NightCafe
         public RawImage feedImage;
         public Button[] cameraButtons, pauseButtons, failureButtons, completeButtons;
 
+        private int displayedSeconds;
+        private bool showingDiscovery;
+
+        internal void ShowShiftTimer(float remaining, bool discovery)
+        {
+            int seconds = Mathf.CeilToInt(remaining);
+            var panel = shiftTimer.transform.parent.gameObject;
+            if (panel.activeSelf != (seconds > 0)) panel.SetActive(seconds > 0);
+            if (seconds <= 0 || (displayedSeconds == seconds && showingDiscovery == discovery)) return;
+            displayedSeconds = seconds;
+            showingDiscovery = discovery;
+            shiftTimer.text = $"{(discovery ? "현장 확인" : "남은 시간")}  {seconds / 60:00}:{seconds % 60:00}";
+        }
+
         public void Bind(NightGame game)
         {
             inventory.Bind(game);
-            pauseButtons[0].onClick.AddListener(game.CloseOverlay);
+            pauseButtons[0].onClick.AddListener(game.Resume);
             pauseButtons[1].onClick.AddListener(game.ReturnToLobby);
             pauseButtons[2].onClick.AddListener(NightGame.Quit);
             failureButtons[0].onClick.AddListener(game.Retry);

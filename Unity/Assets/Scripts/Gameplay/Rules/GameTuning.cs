@@ -26,7 +26,6 @@ namespace NightCafe
         public string victimNumber = "A-017";
         [Min(0)] public float mistakePenaltySeconds = 20;
         [Min(0)] public float surgeSeconds = 5;
-        [Min(1)] public float surgeMultiplier = 2;
         [Min(1)] public float moveSpeed = 4;
         [Min(1)] public float runMultiplier = 1.6f;
         [Min(0.5f)] public float interactionDistance = 1.9f;

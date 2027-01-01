@@ -45,8 +45,7 @@ namespace NightCafe
             }
             else if (Phase == ShiftPhase.Incident)
             {
-                float boosted = Math.Min(seconds, SurgeRemaining);
-                Remaining = Math.Max(0, Remaining - seconds - boosted * (Tuning.surgeMultiplier - 1));
+                Remaining = Math.Max(0, Remaining - seconds);
                 SurgeRemaining = Math.Max(0, SurgeRemaining - seconds);
                 if (Remaining <= 0) Phase = ShiftPhase.Failed;
             }
@@ -110,6 +109,11 @@ namespace NightCafe
             Remaining = Tuning.incidentSeconds;
             SurgeRemaining = CleanupRemaining = 0;
             RecipeStep = Mistakes = 0;
+            ClearIngredients();
+        }
+
+        internal void ClearIngredients()
+        {
             SelectedSlot = -1;
             MilkHeated = false;
             Array.Clear(Inventory, 0, Inventory.Length);

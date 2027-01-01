@@ -17,12 +17,14 @@ namespace NightCafe
         public bool securityDoor;
         [SerializeField] private SpriteRenderer marker;
         [SerializeField] private Color original = Color.white;
+        [SerializeField] private Vector2 accessOffset, accessTileSize;
 
         public Vector2 InteractionPoint
         {
             get
             {
                 Vector2 point = transform.position;
+                if (accessTileSize.x > 0) return point + accessOffset;
                 int room = gameObject.layer;
                 if (room >= CafeWorld.SecurityRoomLayer && room - CafeWorld.SecurityRoomLayer < CafeWorld.Sizes.Length)
                 {
@@ -32,6 +34,20 @@ namespace NightCafe
                 }
                 return point;
             }
+        }
+
+        public void ConfigureAccessTile(Vector2 center, Vector2 size)
+        {
+            accessOffset = center - (Vector2)transform.position;
+            accessTileSize = size;
+        }
+
+        public bool AllowsInteractionFrom(Vector2 position)
+        {
+            if (accessTileSize.x <= 0) return true;
+            Vector2 delta = position - InteractionPoint;
+            return CafeWorld.RoomLayer(position) == gameObject.layer &&
+                Mathf.Abs(delta.x) < accessTileSize.x * .5f && Mathf.Abs(delta.y) < accessTileSize.y * .5f;
         }
 
         private void Awake()

@@ -35,7 +35,9 @@ public static class CafeStorageAuthoring
         finally { PrefabUtility.UnloadPrefabContents(prefab); }
 
         var scene = EditorSceneManager.OpenScene(InGame);
-        Apply(UnityEngine.Object.FindFirstObjectByType<NightGame>());
+        var game = UnityEngine.Object.FindFirstObjectByType<NightGame>();
+        Apply(game);
+        CafeInteractionLayout.Apply(game);
         EditorSceneManager.SaveScene(scene);
         AssetDatabase.SaveAssets();
         NightCafeBuild.ValidateRules();
@@ -75,8 +77,7 @@ public static class CafeStorageAuthoring
             Place(root, "재료 선반", IngredientSource(Ingredient.Almond), Furniture + "shelf-front.png", 1.65f, 1,
                 Stock(InventoryItem.Chocolate, IngredientSource(Ingredient.Chocolate)),
                 Stock(InventoryItem.Almond, IngredientSource(Ingredient.Almond)),
-                Stock(InventoryItem.Tapioca, IngredientSource(Ingredient.Tapioca))),
-            Place(root, "홀 서비스 선반", recipe, Supplied + "05-counter/interactives/mocha-ingredients-and-recipe.png", 1.25f, 1,
+                Stock(InventoryItem.Tapioca, IngredientSource(Ingredient.Tapioca)),
                 Stock(InventoryItem.Recipe, recipe)),
             Place(root, "컵·행주 선반", cup, Supplied + "05-counter/interactives/cup-rack-and-cloth.png", 1.45f, 2,
                 Stock(InventoryItem.WaterCup, cup), Stock(InventoryItem.Cloth, tasks.clothPickup.GetComponent<CafeInteractable>())),

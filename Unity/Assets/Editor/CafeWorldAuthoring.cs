@@ -62,7 +62,7 @@ namespace NightCafe
                 Furniture("Chair", pos + Vector2.right * 1.05f, new Vector2(.8f, .78f), Teal);
             }
             Cup = Item(InteractionKind.Cup, "공중에 뜬 에스프레소", At(10, 9.5f, 3.75f), Vector2.one * .65f, CafeUi.Paper).transform;
-            Item(InteractionKind.Recipe, "카페모카 레시피", At(10, 2.45f, 6.5f), new Vector2(.7f, .9f), CafeUi.Paper);
+            Item(InteractionKind.Recipe, "카페모카 레시피", At(13, 9.8f, .45f), new Vector2(.46f, .53f), CafeUi.Paper);
             Flood = Shape("Coffee flood", CafeWorld.RoomCenter(10), CafeWorld.Sizes[2], new Color(.25f, .1f, .03f, 0), 3, false, Root);
             Flood.gameObject.layer = 10;
             for (int i = 0; i < CoffeeDrops.Length; i++)
@@ -147,7 +147,6 @@ namespace NightCafe
             var item = visual.gameObject.AddComponent<CafeInteractable>();
             item.kind = kind; item.title = title; item.ConfigureMarker(visual);
             Interactables.Add(item);
-            if (kind == InteractionKind.Ingredient) Label(title, pos + new Vector2(0, -0.7f), 18, true);
             return item;
         }
         private void Door(string title, Vector2 pos, Vector2 size, bool security = false)
@@ -162,16 +161,5 @@ namespace NightCafe
             Shape("Planter", pos, Vector2.one * 0.8f, Wood, 2, true, Root).gameObject.layer = RoomLayer(pos);
             Shape("Plant", pos, Vector2.one * 1.2f, new Color32(65, 100, 78, 255), 3, true, Root).gameObject.layer = RoomLayer(pos);
         }
-        private void Label(string text, Vector2 pos, int size, bool roomOnly = false)
-        {
-            var go = new GameObject(text + " label", typeof(Canvas));
-            go.transform.SetParent(Root, false); go.transform.position = pos;
-            go.transform.localScale = Vector3.one * 0.018f;
-            var canvas = go.GetComponent<Canvas>(); canvas.renderMode = RenderMode.WorldSpace; canvas.sortingOrder = 6;
-            var label = CafeUiAuthoring.Label(go.transform, text, -180, -20, 360, 60, size, CafeUi.Muted, TextAnchor.MiddleCenter);
-            if (roomOnly) { go.layer = RoomLayer(pos); label.gameObject.layer = go.layer; }
-            label.GetComponent<RectTransform>().localRotation = Quaternion.identity;
-        }
-
     }
 }

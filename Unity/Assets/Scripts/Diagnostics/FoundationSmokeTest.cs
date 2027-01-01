@@ -50,6 +50,11 @@ namespace NightCafe
         private CafeInteractable Task(NightAction action)=>game.World.Interactables.First(i=>i.nightAction==action && i.isActiveAndEnabled);
         private CafeInteractable Story(StoryAction action,int index=0)=>game.World.Interactables.First(i=>i.storyAction==action && i.taskIndex==index && i.isActiveAndEnabled);
         private void Use(StoryAction action,int index=0)=>game.Interact(Story(action,index));
+        private void UseFromAccessTile(CafeInteractable item)
+        {
+            game.World.Player.Teleport(item.InteractionPoint);
+            game.Interact(item);
+        }
         private IEnumerator Tap(Key key)
         {
             InputSystem.QueueStateEvent(keyboard,new KeyboardState(key));yield return null;yield return null;
@@ -117,7 +122,7 @@ namespace NightCafe
             yield return Tap(Key.DownArrow);
             yield return Tap(Key.E);
             yield return FocusSlot(destination);
-            yield return Tap(cancel ? Key.Escape : Key.E);
+            yield return Tap(cancel ? Key.Backspace : Key.E);
         }
         private IEnumerator Equip(InventoryItem item)
         {
@@ -154,14 +159,14 @@ namespace NightCafe
             Check(game.view.rules.activeSelf, "The notebook can be read while using storage");
             yield return Tap(Key.Space);
             Check(game.view.rules.activeSelf, "Space leaves the rulebook open");
-            yield return Tap(Key.Escape);
+            yield return Tap(Key.E);
             Check(!game.view.rules.activeSelf && game.view.inventory.storagePanel.activeInHierarchy,
-                "Escape closes the rulebook and reopens the same drawer");
-            yield return Tap(Key.Escape);
+                "E closes the rulebook and reopens the same drawer");
+            yield return Tap(Key.Tab);
             yield return ReadDocument(InventoryItem.RuleBook);
-            yield return Tap(Key.Escape);
-            Check(game.view.inventory.gameObject.activeSelf, "Escape returns from the document to the inventory");
-            yield return Tap(Key.Escape);
+            yield return Tap(Key.E);
+            Check(game.view.inventory.gameObject.activeSelf, "E returns from the document to the inventory");
+            yield return Tap(Key.Tab);
         }
         private IEnumerator CheckFlashlightEquipment()
         {
@@ -175,7 +180,7 @@ namespace NightCafe
             yield return Tap(Key.RightArrow);
             yield return Tap(Key.E);
             Check(FindSlot(InventoryItem.Flashlight) >= 0 && !game.World.Player.FlashlightOn, "Taking the flashlight puts it in the bag");
-            yield return Tap(Key.Escape);
+            yield return Tap(Key.Tab);
             yield return Tap(Key.Tab);
             int slot = FindSlot(InventoryItem.Flashlight);
             Check(slot >= 0, "The flashlight has a grid slot");
@@ -220,10 +225,10 @@ namespace NightCafe
             Check(!game.story.darkness.enabled && game.World.Player.FlashlightOn, "Security lighting stays bright with the flashlight equipped");
         }
 
-        private IEnumerator OpenStorage(string title, Vector2? approach = null)
+        private IEnumerator OpenStorage(string title)
         {
             var target = Storage(title);
-            game.World.Player.Teleport(target.InteractionPoint + (approach ?? Vector2.down * .7f));
+            game.World.Player.Teleport(target.InteractionPoint);
             yield return null;
             yield return null;
             Check(game.CurrentTarget == target && target.GetComponent<CafeStorage>().nearbyLabel.activeInHierarchy,
@@ -236,7 +241,7 @@ namespace NightCafe
 
         private IEnumerator CollectFromStorage(string title, int count = 1, int column = 0)
         {
-            game.Interact(Storage(title));
+            UseFromAccessTile(Storage(title));
             for (int i = 0; i < column; i++) yield return Tap(Key.RightArrow);
             for (int i = 0; i < count; i++) yield return Tap(Key.E);
             yield return Tap(Key.Tab);
@@ -244,7 +249,7 @@ namespace NightCafe
 
         private IEnumerator CheckStorageTransfer()
         {
-            yield return OpenStorage("카운터 냉장고", Vector2.right * .65f);
+            yield return OpenStorage("카운터 냉장고");
             yield return Tap(Key.E);
             int slot = FindSlot(InventoryItem.Milk);
             Check(slot >= 0 && game.StorageItemAt(0) == InventoryItem.Cream && game.HeldItem == InventoryItem.None,
@@ -261,9 +266,9 @@ namespace NightCafe
             Check(!game.HasInInventory(InventoryItem.Milk) && game.StorageItemAt(1) == InventoryItem.Milk,
                 "Depositing moves the milk from the bag to the fridge");
             yield return Tap(Key.Tab);
-            game.Interact(Task(NightAction.Microwave));
+            UseFromAccessTile(Task(NightAction.Microwave));
             Check(!game.Session.MilkHeated && !game.InputBlocked, "Milk stored in the fridge cannot be heated at the microwave");
-            yield return OpenStorage("카운터 냉장고", Vector2.right * .65f);
+            yield return OpenStorage("카운터 냉장고");
             yield return Tap(Key.RightArrow);
             yield return Tap(Key.E);
             Check(Enumerable.Range(0, NightGame.InventoryCapacity).Count(i => game.InventoryItemAt(i) == InventoryItem.Milk) == 1 &&
@@ -282,6 +287,12 @@ namespace NightCafe
                 clock() == remaining && Time.time == time && game.World.Player.PlanPosition == position &&
                 game.World.Cup.position == cup, $"Night {game.Day} inventory freezes time, world movement and audio");
             yield return Tap(Key.Escape);
+            Check(game.view.pause.activeSelf && game.view.inventory.gameObject.activeSelf && clock() == remaining,
+                "Escape pauses over inventory without closing it");
+            yield return Tap(Key.Escape);
+            Check(!game.view.pause.activeSelf && game.view.inventory.gameObject.activeSelf && clock() == remaining,
+                "Resuming keeps the inventory open and frozen");
+            yield return Tap(Key.Tab);
             yield return new WaitForSeconds(.1f);
             Check(!game.view.inventory.gameObject.activeSelf && Time.timeScale == 1 && !AudioListener.pause &&
                 clock() < remaining, $"Night {game.Day} resumes after closing inventory");
@@ -575,16 +586,11 @@ namespace NightCafe
             Check(!routes.routeObjects.GetComponentsInChildren<SpriteRenderer>(true)
                 .Any(sprite => sprite.name is "Floor Marker" or "Hazard Stripe"), "Both shortcut entrances and exits have no dashed marks");
 
-            var player = game.World.Player;
-            Vector2 before = player.PlanPosition;
-            var cabinet = game.World.transform.Find("Counter/Furniture/Sink unit");
-            var art = cabinet.GetComponent<SpriteRenderer>();
-            var footprint = cabinet.GetComponent<BoxCollider2D>().bounds;
-            player.Teleport(new Vector2(footprint.center.x, footprint.max.y + .4f));
-            yield return null; yield return null;
-            Check(player.GetComponentInChildren<SpriteRenderer>().sortingOrder > art.sortingOrder,
-                "The cook stays visible above the counter cabinet");
-            player.Teleport(before);
+            var sink = game.World.transform.Find("Counter/Furniture/Sink unit");
+            var footprint = sink.GetComponent<BoxCollider2D>();
+            var art = sink.GetComponent<SpriteRenderer>();
+            Check(footprint.OverlapPoint(sink.position) && footprint.size == art.size && footprint.offset == Vector2.zero,
+                "The whole sink blocks movement across its occupied cells");
             yield return null;
         }
         private IEnumerator Start()
@@ -609,9 +615,28 @@ namespace NightCafe
             Check(game.view.inventory.cells.Length == 8 && game.mapCamera.rect == new Rect(0,0,1,1) &&
                 game.view.transform.Find("Header") == null && game.view.transform.Find("Shift Record") == null &&
                 game.view.transform.Find("Inventory") == null, "Full-screen play area and eight slots replace the marked HUD");
+            var roomRoutes = FindFirstObjectByType<NightRoutes>();
+            var securityExit = roomRoutes.portals.First(portal => portal.item.gameObject.layer == 8).item;
+            UseFromAccessTile(securityExit);
+            yield return null;
+            Check(game.view.toast.text == "CCTV를 확인하자." && CafeWorld.RoomLayer(game.World.Player.PlanPosition) == 8,
+                "Security departure requires checking CCTV");
+            var monitor = Item(InteractionKind.Camera);
+            game.World.Player.Teleport(monitor.InteractionPoint + Vector2.down * .65f);
+            game.Interact(monitor);
+            Check(!game.view.cctv.activeSelf, "The CCTV cannot be used from a neighboring tile");
+            UseFromAccessTile(monitor);
+            yield return Tap(Key.E);
+            UseFromAccessTile(securityExit);
+            yield return null;
+            Check(game.view.toast.text == "손전등을 챙겨 나가자." && CafeWorld.RoomLayer(game.World.Player.PlanPosition) == 8,
+                "Security departure also requires carrying the flashlight");
             yield return CheckFlashlightEquipment();
             yield return CheckNotebook();
-            var roomRoutes = FindFirstObjectByType<NightRoutes>();
+            UseFromAccessTile(securityExit);
+            Check(CafeWorld.RoomLayer(game.World.Player.PlanPosition) == 9,
+                "Security departure succeeds after checking CCTV and taking the flashlight");
+            game.World.Player.Teleport(CafeWorld.SecuritySpawn);
             yield return CheckCorridorCollision(roomRoutes);
             yield return CheckFurnitureSorting(roomRoutes);
             yield return CheckParkingAndCounter(roomRoutes);
@@ -620,7 +645,7 @@ namespace NightCafe
                 .Concat(roomRoutes.routeObjects.GetComponentsInChildren<UnityEngine.UI.Text>(true))
                 .Any(label => CafeWorld.RoomNames.Contains(label.text)), "Rooms and shortcuts show no world-space room captions");
             CheckReachability();
-            game.World.Player.Teleport(new Vector2(-15,6.5f));yield return new WaitForSeconds(0.1f);
+            game.World.Player.Teleport(monitor.InteractionPoint);yield return new WaitForSeconds(0.1f);
             Check(game.CurrentTarget!=null && game.CurrentTarget.kind==InteractionKind.Camera,"Security CCTV can be reached");
             yield return Tap(Key.E);yield return new WaitForSeconds(0.1f);
             Check(game.ActiveRoomCamera == game.roomCameras[CafeWorld.CameraChannel(8)], "CCTV opens on the security room");
@@ -660,7 +685,7 @@ namespace NightCafe
             yield return new WaitForSeconds(0.15f);
             Check(cupRenderer.sprite != firstCupFrame && Array.IndexOf(game.World.CupFrames, cupRenderer.sprite) >= 0,
                 "The real CCTV renders the floating cup flipbook before the incident");
-            yield return Shot("02-cafe-cctv");game.CloseOverlay();
+            yield return Shot("02-cafe-cctv");yield return Tap(Key.E);
             Check(game.roomCameras.All(camera => !camera.enabled) && !game.feedCamera.enabled && game.view.feedImage.texture==null,
                 "CCTV closes without remote observation");
             yield return null;
@@ -669,6 +694,8 @@ namespace NightCafe
             game.CloseOverlay();
             game.World.Player.Teleport(CafeWorld.IncidentSpawn);yield return null;yield return null;
             Check(game.Session.Phase==ShiftPhase.Incident,"Hall entry begins the espresso incident");
+            Check(game.view.shiftTimer.transform.parent.gameObject.activeInHierarchy && game.view.shiftTimer.text.Contains("남은 시간"),
+                "The incident timer is visible in the field");
             yield return CheckPauseMenu();
             yield return CheckInventoryPause(() => game.Session.Remaining);
             yield return CheckStorageTransfer();
@@ -690,16 +717,17 @@ namespace NightCafe
             game.Interact(Item(InteractionKind.Cup));yield return new WaitForSeconds(0.9f);
             Check(game.Session.Mistakes == 1 && IngredientConsumed(Ingredient.Milk),
                 "An ingredient poured in the wrong order disappears from the hand and the bag");
-            yield return CollectFromStorage("홀 서비스 선반");
+            yield return CollectFromStorage("재료 선반", column: 3);
+            Check(game.World.Interactables.Single(item => item.kind == InteractionKind.Recipe).gameObject.activeSelf == false,
+                "Taking the recipe removes the paper from the counter");
             yield return ReadDocument(InventoryItem.Recipe);
             float before=game.Session.Remaining;
             yield return new WaitForSeconds(0.15f);Check(game.Session.Remaining<before,"Document reading consumes the incident timer");game.CloseOverlay();
             game.World.Player.Teleport(new Vector2(8.5f,10.2f));yield return new WaitForSeconds(0.1f);
             yield return CollectFromStorage("카운터 냉장고");
             Check(game.Session.Inventory[(int)Ingredient.Milk] && !game.Session.MilkHeated, "The used milk can be replaced at the counter");
-            game.Interact(Task(NightAction.Microwave));yield return new WaitForSeconds(game.Tuning.heatMilkSeconds+0.15f);
-            Check(game.Session.MilkHeated,"Milk is heated at the microwave");
-            game.World.Player.Teleport(new Vector2(3,-6.3f));
+            UseFromAccessTile(Task(NightAction.Microwave));yield return new WaitForSeconds(game.Tuning.heatMilkSeconds+0.15f);
+            Check(game.Session.MilkHeated && game.InventoryName(InventoryItem.Milk) == "데운 우유", "Heated milk has its own display name");
             yield return CollectFromStorage("재료 선반");
             yield return Tap(Key.Tab);
             int milkSlot = FindSlot(InventoryItem.Milk);
@@ -718,7 +746,7 @@ namespace NightCafe
                     "Confirming an empty destination moves the selected item");
                 yield return MoveSlot(7, 6, cancel: true);
                 Check(game.InventoryItemAt(7) == InventoryItem.Chocolate && !game.view.inventory.actionPopup.activeSelf,
-                    "Escape cancels an inventory move");
+                    "Backspace cancels an inventory move");
                 yield return UseSlot(7);
                 Check(game.HeldItem == InventoryItem.Chocolate && game.InventoryItemAt(7) == InventoryItem.None &&
                     game.view.inventory.hand.icon.enabled && game.EquippedItem == InventoryItem.Flashlight,
@@ -730,6 +758,7 @@ namespace NightCafe
             }
             yield return Shot("02c-inventory");
             yield return Tap(Key.Tab);
+            game.World.Player.Teleport(new Vector2(3,-6.3f));
             game.Interact(Item(InteractionKind.Cup));yield return new WaitForSeconds(0.9f);
             Check(game.Session.RecipeStep == 1 && IngredientConsumed(Ingredient.Chocolate),
                 "Chocolate advances the recipe and disappears from the hand and the bag");
@@ -741,15 +770,27 @@ namespace NightCafe
             yield return Shot("03-mocha-cleanup");yield return new WaitForSeconds(game.Tuning.cleanupSeconds+0.2f);
             game.World.Player.Teleport(CafeWorld.SecuritySpawn);yield return new WaitForSeconds(0.15f);
             Check(game.Phase==ShiftPhase.Complete,"Night one ends on return");yield return Next(2);
+            Check(!game.World.GetComponentsInChildren<UnityEngine.UI.Text>()
+                .Any(label => Enumerable.Range(0, 5).Any(index => label.text == GameTuning.IngredientName((Ingredient)index))) &&
+                !game.view.inventory.hand.icon.enabled, "Night two starts with no night-one ingredient labels or held ingredient");
             yield return CheckLobbyContinue();
             if (game == null || game.Day != 2) yield break;
             yield return CollectFromStorage("감시실 책상 서랍", count: 2);
             yield return Equip(InventoryItem.Flashlight);
             yield return Tap(Key.F);
 
-            game.Interact(Item(InteractionKind.Camera));game.SelectCamera(CafeWorld.CameraChannel(9));yield return Shot("04-menu-cctv");game.CloseOverlay();
-            game.World.Player.Teleport(new Vector2(-11,-5.6f));yield return new WaitForSeconds(0.15f);
-            Check(game.Later.RestrictTurning,"Menu proximity starts the cardinal turning rule");
+            var boardContent = FindFirstObjectByType<NightContent>();
+            UseFromAccessTile(Item(InteractionKind.Camera));game.SelectCamera(CafeWorld.CameraChannel(9));yield return Shot("04-menu-cctv");
+            Check(boardContent.menuSmear.activeInHierarchy && !boardContent.menuWriting.gameObject.activeInHierarchy && !boardContent.menuAnomaly.enabled,
+                "Lobby CCTV shows only the unreadable red marks");
+            yield return Tap(Key.E);
+            game.World.Player.Teleport(boardContent.menuBoard.InteractionPoint);
+            yield return new WaitForSeconds(0.15f);
+            Check(game.World.Player.FlashlightOn && !game.Later.RestrictTurning && !boardContent.menuWriting.gameObject.activeInHierarchy,
+                "Proximity with a lit flashlight leaves the lobby board and movement unchanged");
+            yield return Tap(Key.E);
+            Check(game.Later.RestrictTurning && boardContent.menuWriting.gameObject.activeInHierarchy,
+                "E at the board reveals the text and starts the turning restriction");
             location=game.World.Player.PlanPosition;
             InputSystem.QueueStateEvent(keyboard,new KeyboardState(Key.W,Key.S));yield return new WaitForSeconds(0.15f);
             InputSystem.QueueStateEvent(keyboard,new KeyboardState());
@@ -765,16 +806,18 @@ namespace NightCafe
             Check(wallBoard != null && noticeBoard.transform.position == wallBoard.position &&
                 noticeBoard.transform.Find("Frame") == null && noticeBoard.transform.Find("Slate") == null,
                 "The night-two interaction uses the wall board and has no separate slate");
-            game.World.Player.Teleport(noticeBoard.InteractionPoint + Vector2.down * .85f);
+            game.World.Player.Teleport(noticeBoard.InteractionPoint);
             yield return new WaitForSeconds(.1f);
             Check(game.CurrentTarget == noticeBoard, "The wall board can be reached with E from the lobby floor");
             yield return Tap(Key.E);
 
             yield return CollectFromStorage("컵·행주 선반", count: 2);
             yield return Equip(InventoryItem.Cloth);
+            game.World.Player.Teleport(noticeBoard.InteractionPoint);
+            yield return null;
             yield return Tap(Key.E);
             Check(game.Later.WipesLeft == 3, "Holding a dry cloth adds work when wiping");
-            game.Interact(Task(NightAction.Sink));
+            UseFromAccessTile(Task(NightAction.Sink));
             yield return Tap(Key.Tab);
             yield return UnequipSlot(false);
             int cup = FindSlot(InventoryItem.WaterCup);
@@ -787,12 +830,10 @@ namespace NightCafe
                     game.InventoryItemAt(cup) == InventoryItem.Cloth, "Dropping a cold cup on the cloth swaps the slots");
             }
             yield return Tap(Key.Tab);
-            game.Interact(Task(NightAction.Warmer));
-            yield return Tap(Key.E);
+            UseFromAccessTile(Task(NightAction.Warmer));
             Check(!game.Later.WetCloth && game.Later.WipesLeft == 3, "Interacting outside inventory does not combine supplies");
 
-            var boardApproach = game.World.Player.PlanPosition;
-            yield return OpenStorage("컵·행주 선반", Vector2.right * .65f);
+            yield return OpenStorage("컵·행주 선반");
             cup = FindSlot(InventoryItem.WaterCup);
             cloth = FindSlot(InventoryItem.Cloth);
             if (cup >= 0 && cloth >= 0) yield return MoveSlot(cloth, cup);
@@ -801,7 +842,7 @@ namespace NightCafe
                 game.view.inventory.cells[cup].icon.enabled,
                 "The hot water and cloth combine while storage is open");
             yield return Tap(Key.Tab);
-            game.World.Player.Teleport(boardApproach);
+            game.World.Player.Teleport(noticeBoard.InteractionPoint);
             yield return null;
             yield return null;
             yield return Tap(Key.E);
@@ -813,7 +854,7 @@ namespace NightCafe
             game.World.Player.Teleport(CafeWorld.SecuritySpawn);yield return new WaitForSeconds(0.15f);yield return Next(3);
 
             var routes=FindFirstObjectByType<NightRoutes>();var content=FindFirstObjectByType<NightContent>();
-            game.Interact(Item(InteractionKind.Camera));game.SelectCamera(CafeWorld.CameraChannel(14));yield return Shot("05-tentacle-cctv");game.CloseOverlay();
+            UseFromAccessTile(Item(InteractionKind.Camera));game.SelectCamera(CafeWorld.CameraChannel(14));yield return Shot("05-tentacle-cctv");game.CloseOverlay();
             game.World.Player.Teleport(routes.portals[11].ArrivalPosition);yield return new WaitForSeconds(0.1f);
             Check(game.CurrentTarget == routes.hallDoor, "The marked tentacle shortcut can be selected from the lobby");
             yield return Tap(Key.E);
@@ -845,6 +886,9 @@ namespace NightCafe
             game.World.Player.Teleport(new Vector2(24.2f,4.1f));game.Interact(routes.detourDoor);
             before=game.Later.Remaining;yield return new WaitForSeconds(0.15f);
             Check(game.Later.Remaining<before && content.detourGrid.activeSelf,"Detour puzzle uses the same running night timer");
+            yield return Tap(Key.E);
+            Check(!content.detourGrid.activeInHierarchy && !game.InputBlocked, "E exits the detour puzzle");
+            game.Interact(routes.detourDoor);
             yield return Shot("06-upper-detour");
             var solution = FindDetourSolution(routes.Puzzle);
             Check(solution != null && solution.Length >= 24, "The selected detour layout requires at least 24 directional moves");
@@ -869,7 +913,7 @@ namespace NightCafe
         {
             Check(game.Fourth!=null && game.Day==4,"Campaign advances into the fourth night");
             CheckReachability();
-            game.Interact(Item(InteractionKind.Camera));game.SelectCamera(CafeWorld.CameraChannel(9));yield return Shot("09-fourth-leak-cctv");game.CloseOverlay();
+            UseFromAccessTile(Item(InteractionKind.Camera));game.SelectCamera(CafeWorld.CameraChannel(9));yield return Shot("09-fourth-leak-cctv");game.CloseOverlay();
             Check(game.Fourth.LeakObserved,"Lobby CCTV marks the leak as observed");
             game.World.Player.Teleport(new Vector2(-12,-7.1f));yield return new WaitForSeconds(0.1f);yield return Ready();
             Check(game.Fourth.Stage==HuntStage.FirstChase,"Observed leak triggers the first drop only once");
@@ -880,7 +924,7 @@ namespace NightCafe
             Check(game.CurrentTarget == extinguisher, "The extinguisher is the nearest interaction during the first chase");
             yield return Tap(Key.E);
             yield return Tap(Key.E);
-            yield return Tap(Key.Escape);
+            yield return Tap(Key.Tab);
             Check(game.Fourth.HasExtinguisher && game.Fourth.Stage == HuntStage.FirstChase,
                 "E picks up the extinguisher during the chase even with the hunter in front");
             game.story.hunter.position=game.World.Player.PlanPosition+game.World.Player.Facing*2;
@@ -890,9 +934,9 @@ namespace NightCafe
             yield return Tap(Key.Space);
             Check(game.view.reading.activeSelf, "Space leaves the fourth-night document open");
             yield return Shot("10-fourth-note");
-            yield return Tap(Key.Escape);
-            Check(!game.view.reading.activeSelf && game.view.inventory.gameObject.activeSelf, "Escape returns to inventory after reading the fourth-night document");
-            yield return Tap(Key.Escape);
+            yield return Tap(Key.E);
+            Check(!game.view.reading.activeSelf && game.view.inventory.gameObject.activeSelf, "E returns to inventory after reading the fourth-night document");
+            yield return Tap(Key.Tab);
             Check(game.Fourth.NotesRead,"The same notebook opens the equipment stage");
             game.World.Player.Teleport(new Vector2(18,7));
             yield return CollectFromStorage("포획 장비 선반", count: 2);
@@ -905,7 +949,7 @@ namespace NightCafe
             game.World.Player.Teleport(new Vector2(3,-9));Use(StoryAction.Trap,10);yield return null;
             Check(game.Fourth.TrapRoom==10 && game.Fourth.Stage==HuntStage.Search,"A selected hall marker installs the trap");
             yield return Shot("11-fourth-trap");
-            game.World.Player.Teleport(CafeWorld.SecuritySpawn);game.Interact(Item(InteractionKind.Camera));game.SelectCamera(CafeWorld.CameraChannel(9));
+            UseFromAccessTile(Item(InteractionKind.Camera));game.SelectCamera(CafeWorld.CameraChannel(9));
             Check(game.Fourth.SearchRoom==9,"CCTV locates and pins the hunter in the lobby");
             yield return Shot("12-fourth-search");game.CloseOverlay();
             game.World.Player.Teleport(new Vector2(-14,-10));yield return new WaitForSeconds(0.15f);
@@ -928,7 +972,7 @@ namespace NightCafe
         private IEnumerator TestFifth()
         {
             Check(game.Fifth!=null && game.Day==5,"Campaign advances into the fifth night");
-            game.Interact(Item(InteractionKind.Camera));
+            UseFromAccessTile(Item(InteractionKind.Camera));
             Check(game.ActiveRoomCamera == game.roomCameras[CafeWorld.CameraChannel(8)] && !game.story.feedEffect.activeSelf,
                 "Even during the fifth-night outage, CCTV opens on the live security room");
             game.SelectCamera(CafeWorld.CameraChannel(10));yield return Shot("14-fifth-blackout");
@@ -941,7 +985,7 @@ namespace NightCafe
             if (game.audioCues != null)
                 Check(game.audioCues.GetComponents<AudioSource>().All(s => s.clip != game.audioCues.glitch || !s.isPlaying),
                     "Closing CCTV stops the static");
-            game.Interact(Item(InteractionKind.Camera));
+            UseFromAccessTile(Item(InteractionKind.Camera));
             yield return Tap(Key.RightArrow);
             Check(!game.story.feedEffect.activeSelf && game.ActiveRoomCamera == game.roomCameras[CafeWorld.CameraChannel(9)],
                 "The four-channel outage leaves the other room cameras live");
@@ -969,7 +1013,7 @@ namespace NightCafe
             yield return ReadDocument(InventoryItem.Accident);
             yield return Shot("15-original-accident");
             game.CloseOverlay();
-            game.Interact(Item(InteractionKind.Camera));game.SelectCamera(3);yield return Shot("16-identity-cctv");game.CloseOverlay();
+            UseFromAccessTile(Item(InteractionKind.Camera));game.SelectCamera(3);yield return Shot("16-identity-cctv");game.CloseOverlay();
             Check(game.Fifth.CanLeaveSecurity,"Roster, accident record and identity CCTV unlock security");
             game.World.Player.Teleport(new Vector2(18,-7));Use(StoryAction.Identity);game.CloseOverlay();
             yield return CollectFromStorage("직원 명찰 보관함", column: 1);
@@ -1087,7 +1131,7 @@ namespace NightCafe
                     bool accessible=reached.Any(node=>
                     {
                         Vector2 point=Point(node);
-                        return Vector2.Distance(point,target)<game.Tuning.interactionDistance && Physics2D.LinecastAll(point,target)
+                        return item.AllowsInteractionFrom(point) && Vector2.Distance(point,target)<game.Tuning.interactionDistance && Physics2D.LinecastAll(point,target)
                             .All(hit=>hit.collider.isTrigger || hit.collider.gameObject==game.World.Player.gameObject || hit.collider.gameObject==item.gameObject);
                     });
                     Check(accessible,"Reachable interaction in "+CafeWorld.RoomNames[room-8]+": "+item.title);

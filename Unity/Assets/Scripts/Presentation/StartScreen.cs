@@ -60,15 +60,17 @@ namespace NightCafe
             yield return Tap(Key.DownArrow);
             yield return Tap(Key.RightArrow);
             bool opened = helpPanel.activeSelf;
+            yield return Tap(Key.Escape);
+            bool escapeLeavesHelpOpen = helpPanel.activeSelf;
             yield return Tap(Key.LeftArrow);
             bool closed = !helpPanel.activeSelf;
             bool mouseEnabled = GetComponent<GraphicRaycaster>() != null &&
                 UnityEngine.EventSystems.EventSystem.current != null &&
                 buttons[0].targetGraphic.raycastTarget && closeHelpButton.targetGraphic.raycastTarget;
-            if (!opened || !closed || !mouseEnabled || CanContinue)
+            if (!opened || !escapeLeavesHelpOpen || !closed || !mouseEnabled || CanContinue)
             {
                 File.WriteAllText(FoundationSmokeTest.OutputPath("player-smoke-test.txt"),
-                    $"Start scene input failed: help opened with arrows={opened}, closed with Left={closed}, mouse options={mouseEnabled}, Continue={CanContinue}.");
+                    $"Start scene input failed: help opened with arrows={opened}, stayed open with Escape={escapeLeavesHelpOpen}, closed with Left={closed}, mouse options={mouseEnabled}, Continue={CanContinue}.");
                 yield break;
             }
             if (!Application.isBatchMode) ScreenCapture.CaptureScreenshot(FoundationSmokeTest.OutputPath("01-start.png"));
@@ -87,7 +89,7 @@ namespace NightCafe
             if (keys == null || loading) return;
             if (helpPanel.activeSelf)
             {
-                if (keys.escapeKey.wasPressedThisFrame || keys.leftArrowKey.wasPressedThisFrame) CloseHelp();
+                if (keys.leftArrowKey.wasPressedThisFrame) CloseHelp();
                 return;
             }
             int direction = CafeUi.Arrow(keys).y;

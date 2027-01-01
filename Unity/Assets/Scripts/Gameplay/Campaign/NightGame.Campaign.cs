@@ -48,6 +48,13 @@ namespace NightCafe
                 Day < CampaignProgress.LastDay && nightContent != null ? "다음 밤 시작" : "시작 화면으로";
             if (Routes != null) Routes.Activate(World,Day);
             InitializeSight();
+            if (story != null && story.wallClock != null) story.wallClock.transform.parent.gameObject.SetActive(Day == 5);
+            if (Day > 1)
+                foreach (var item in World.Interactables)
+                {
+                    if (item.kind is InteractionKind.Ingredient or InteractionKind.Recipe) item.gameObject.SetActive(false);
+                    if (item.nightAction == NightAction.Microwave) item.enabled = false;
+                }
             if (World.FlashlightPickup != null) World.FlashlightPickup.gameObject.SetActive(!ownsFlashlight);
             if (ownsRuleBook)
                 foreach (var item in World.Interactables)
@@ -78,16 +85,8 @@ namespace NightCafe
 
         private void UpdateLaterShiftAt(Vector2 position)
         {
-            if (nightContent.AtFirstSite(laterShift, position) && laterShift.EnterSite())
-            {
-                if (Day == 2)
-                {
-                    World.Player.SnapFacingToCardinal();
-                    sound.PlayOneShot(scratch, 0.8f);
-                    Toast("게시판에 붉은 글씨가 드러났다. 뒤를 한 번에 돌아보지 마라.", 6);
-                }
-                else Toast("빈 의자에서 그림자가 몸을 일으켰다.");
-            }
+            if (Day == 3 && CafeWorld.RoomLayer(position) == 10 && laterShift.EnterSite())
+                Toast("빈 의자에서 그림자가 몸을 일으켰다.");
             if (CafeWorld.RoomLayer(position) == 8) laterShift.ReturnToSecurity();
         }
 
@@ -106,6 +105,11 @@ namespace NightCafe
         private void UseNightTask(CafeInteractable item, bool alternate = false)
         {
             if (laterShift == null) return;
+            if (Day == 2 && item.nightAction == NightAction.Menu && laterShift.EnterSite())
+            {
+                World.Player.SnapFacingToCardinal();
+                sound.PlayOneShot(scratch, 0.8f);
+            }
             if ((item.nightAction is NightAction.Sink or NightAction.Warmer) && !HasInInventory(InventoryItem.WaterCup))
             { Toast("선반에서 컵을 꺼내야 한다."); return; }
             if (item.nightAction == NightAction.Board && !laterShift.BoardErased && !HasInInventory(InventoryItem.Eraser))
@@ -128,6 +132,11 @@ namespace NightCafe
         private bool TryRoute(CafeInteractable item)
         {
             if (Routes == null) return false;
+            if (item.nightAction == NightAction.Travel && item.gameObject.layer == CafeWorld.SecurityRoomLayer)
+            {
+                if (!cctvChecked) { Toast("CCTV를 확인하자."); return true; }
+                if (!HasInInventory(InventoryItem.Flashlight)) { Toast("손전등을 챙겨 나가자."); return true; }
+            }
             if (Day >= 4 && BeforeStoryTravel(item)) return true;
             if (Routes.IsDetourDoor(item) && !item.isOpen)
             {

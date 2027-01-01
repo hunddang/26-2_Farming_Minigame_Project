@@ -30,7 +30,6 @@ MonoBehaviour:
   victimNumber: A-017
   mistakePenaltySeconds: 20
   surgeSeconds: 5
-  surgeMultiplier: 2
   moveSpeed: 4
   runMultiplier: 1.6
   interactionDistance: 1.9

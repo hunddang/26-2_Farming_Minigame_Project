@@ -16,8 +16,8 @@ public static class CafeSceneAuthoring
     private const string PlayerArt = Art + "Player/";
     private const string Prefabs = "Assets/Prefabs/";
     internal const string StartControls = "↑↓ 선택    → 실행";
-    internal const string StartHelp = "WASD     이동\n방향키     CCTV · 퍼즐 · 메뉴 선택\nE     조사 · 획득 · 선택 확정\nTab     인벤토리 열기 / 닫기\nE     아이템 메뉴에서 장착 · 읽기 · 이동 · 해제\nShift     달리기      F     장비한 손전등 전원\nR     우회문 퍼즐 초기화\nEsc     닫기 · 뒤로가기 · 일시정지";
-    internal const string StartBack = "돌아가기  [← / Esc]";
+    internal const string StartHelp = "WASD     이동\n방향키     CCTV · 퍼즐 · 메뉴 선택\nE     조사 · 확정 · 문서/CCTV/우회문 닫기\nTab     인벤토리 열기 / 닫기\nBackspace     아이템 선택 및 입력 취소\nShift     달리기      F     장비한 손전등 전원\nR     우회문 퍼즐 초기화\nEsc     일시정지 / 이어하기";
+    internal const string StartBack = "돌아가기  [←]";
     public static Sprite Sprite(string name) => AssetDatabase.LoadAssetAtPath<Sprite>(Art + name + ".png");
 
     [MenuItem("Night Cafe/Rebuild Authored Scenes")]
@@ -87,6 +87,7 @@ public static class CafeSceneAuthoring
         CafeMapArt.ApplyRoutes(UnityEngine.Object.FindFirstObjectByType<NightRoutes>());
         SuppliedArtAuthoring.Apply(game);
         CafeStorageAuthoring.Apply(game);
+        CafeInteractionLayout.Apply(game);
         EditorSceneManager.SaveScene(scene, "Assets/Scenes/InGame.unity");
         EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene("Assets/Scenes/Lobby.unity", true), new EditorBuildSettingsScene("Assets/Scenes/InGame.unity", true) };
         AssetDatabase.SaveAssets();
@@ -414,13 +415,25 @@ public static class CafeSceneAuthoring
         view.rules = BuildRules(overlays, view);
         view.reading = BuildReading(overlays, view);
         view.cctv = BuildCCTV(overlays, view);
-        view.pause = BuildPause(overlays, view);
+        view.pause = BuildPause(root, view);
         view.failure = BuildResult(overlays, view, false);
         view.complete = BuildResult(overlays, view, true);
         StyleUi(root);
         CafeInventoryAuthoring.Build(view);
+        ConfigureShiftTimer(view);
         SavePrefab(canvas.gameObject, "NightGameUI");
         return view;
+    }
+
+    internal static void ConfigureShiftTimer(NightGameView view)
+    {
+        var plate = CafeUiAuthoring.Panel(view.transform, "Shift Timer", 0, 9, 272, 42, CafeUi.Ink);
+        plate.rectTransform.anchorMin = plate.rectTransform.anchorMax = plate.rectTransform.pivot = new Vector2(.5f, 1);
+        var canvas = plate.gameObject.AddComponent<Canvas>();
+        canvas.overrideSorting = true;
+        canvas.sortingOrder = 30;
+        view.shiftTimer = CafeUiAuthoring.Label(plate.transform, "", 0, 0, 272, 42, 24, CafeUi.Paper, TextAnchor.MiddleCenter);
+        plate.gameObject.SetActive(false);
     }
 
         private static GameObject BuildRules(Transform root, NightGameView view)
@@ -434,8 +447,8 @@ public static class CafeSceneAuthoring
             CafeUiAuthoring.Label(body, "02", 64, 380, 100, 50, 28, CafeUi.Amber);
             CafeUiAuthoring.Label(body, "카페모카는 너무 끈적해서 목이 막힌다.", 150, 380, 800, 70, 30);
             CafeUiAuthoring.Label(body, "관찰한 것을 기억할 것.\n레시피는 카페에 보관한다.", 64, 520, 900, 100, 23, CafeUi.Muted);
-            CafeUiAuthoring.Label(body, "Tab 인벤토리   ·   읽는 동안에도 사건은 계속됩니다.", 64, 676, 680, 40, 21, CafeUi.Amber);
-            CafeUiAuthoring.Label(body, "Esc 덮기", 580, 714, 416, 60, 21, CafeUi.Muted, TextAnchor.MiddleRight);
+            CafeUiAuthoring.Label(body, "읽는 동안에도 사건은 계속됩니다.", 64, 676, 680, 40, 21, CafeUi.Amber);
+            CafeUiAuthoring.Label(body, "E 덮기", 580, 714, 416, 60, 21, CafeUi.Muted, TextAnchor.MiddleRight);
 
             panel.SetActive(false);
             return panel;
@@ -446,7 +459,7 @@ public static class CafeSceneAuthoring
             CafeUiAuthoring.Label(body, "현장 기록", 64, 40, 900, 40, 21, CafeUi.Amber);
             view.readingTitle = CafeUiAuthoring.Label(body, "문서 제목", 64, 100, 932, 65, 38);
             view.readingBody = CafeUiAuthoring.Label(body, "문서 내용", 64, 200, 932, 550, 25);
-            CafeUiAuthoring.Label(body, "Esc 닫기", 650, 770, 346, 60, 21, CafeUi.Muted, TextAnchor.MiddleRight);
+            CafeUiAuthoring.Label(body, "E 닫기", 650, 770, 346, 60, 21, CafeUi.Muted, TextAnchor.MiddleRight);
 
             panel.SetActive(false);
             return panel;
@@ -489,7 +502,7 @@ public static class CafeSceneAuthoring
 
             if (success) { view.completeButtons = menuButtons; view.completeBody = resultBody; }
             else view.failureButtons = menuButtons;
-            CafeUiAuthoring.Label(body, "↑↓ 선택 · E 확인 · Esc 시작 화면", 60, 695, 840, 36, 20, CafeUi.Muted);
+            CafeUiAuthoring.Label(body, "↑↓ 선택 · E 확인", 60, 695, 840, 36, 20, CafeUi.Muted);
 
             panel.SetActive(false);
             return panel;

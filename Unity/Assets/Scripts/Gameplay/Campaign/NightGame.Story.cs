@@ -77,9 +77,6 @@ namespace NightCafe
         {
             World.Flood.gameObject.SetActive(false); World.Cup.gameObject.SetActive(false);
             foreach (var drop in World.CoffeeDrops) drop.gameObject.SetActive(false);
-            foreach (var item in World.Interactables)
-                if (item.kind == InteractionKind.Ingredient || item.kind == InteractionKind.Recipe || item.nightAction == NightAction.Microwave)
-                    item.gameObject.SetActive(false);
             story.huntObjects.SetActive(Day == 4); story.finalObjects.SetActive(Day == 5);
             story.spirit.gameObject.SetActive(false); story.memoryActor.gameObject.SetActive(false);
             story.trap.gameObject.SetActive(false); story.closedNet.SetActive(false); story.powder.SetActive(false);
@@ -102,19 +99,16 @@ namespace NightCafe
         private void UpdateAdvanced()
         {
             pulseClock += Time.deltaTime;
-            if (overlay != Overlay.Pause)
+            if (Day == 4) Fourth.Tick(Time.deltaTime); else Fifth.Tick(Time.deltaTime);
+            if (!storyBusy && (Phase == ShiftPhase.Incident || Phase == ShiftPhase.Resolved))
             {
-                if (Day == 4) Fourth.Tick(Time.deltaTime); else Fifth.Tick(Time.deltaTime);
-                if (!storyBusy && (Phase == ShiftPhase.Incident || Phase == ShiftPhase.Resolved))
-                {
-                    string warning = Routes.Tick(World.Player,
-                        reason => { if (Day == 4) Fourth.Fail(reason); else Fifth.Capture(reason); },
-                        suppressAttacks: Phase == ShiftPhase.Resolved || Fifth?.Identified == true,
-                        tentaclesReleased: Fifth?.TentaclesReleased == true,
-                        smokeCleared: Fifth?.SmokeCleared == true,
-                        tentacleHit: Day == 5 ? (Action)(() => { Fifth.Wrong("전선에 몸이 닿았다."); RefreshCracks(); }) : null);
-                    if (warning.Length > 0) Toast(warning);
-                }
+                string warning = Routes.Tick(World.Player,
+                    reason => { if (Day == 4) Fourth.Fail(reason); else Fifth.Capture(reason); },
+                    suppressAttacks: Phase == ShiftPhase.Resolved || Fifth?.Identified == true,
+                    tentaclesReleased: Fifth?.TentaclesReleased == true,
+                    smokeCleared: Fifth?.SmokeCleared == true,
+                    tentacleHit: Day == 5 ? (Action)(() => { Fifth.Wrong("전선에 몸이 닿았다."); RefreshCracks(); }) : null);
+                if (warning.Length > 0) Toast(warning);
             }
             if (Phase == ShiftPhase.Failed && !endingStarted)
             {

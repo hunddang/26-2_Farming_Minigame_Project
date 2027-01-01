@@ -242,7 +242,7 @@ namespace NightCafe
                 }
             }
             controls.text = moveSource >= 0
-                ? (game.CanCombineInventoryItems(moveSource, selected) ? "E 조합" : "E 놓기") + "   ·   방향키 이동   ·   Esc 취소"
+                ? (game.CanCombineInventoryItems(moveSource, selected) ? "E 조합" : "E 놓기") + "   ·   방향키 이동   ·   Backspace 취소"
                 : "방향키 선택 · E 메뉴 · ↓ 손/장비 칸";
         }
 

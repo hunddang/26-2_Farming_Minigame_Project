@@ -33,7 +33,9 @@ internal static class SuppliedArtAuthoring
         if (EditorApplication.isPlaying) throw new InvalidOperationException("Exit Play Mode before applying the art.");
         if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
         var scene = EditorSceneManager.OpenScene("Assets/Scenes/InGame.unity");
-        Apply(UnityEngine.Object.FindFirstObjectByType<NightGame>());
+        var game = UnityEngine.Object.FindFirstObjectByType<NightGame>();
+        Apply(game);
+        CafeInteractionLayout.Apply(game);
         EditorSceneManager.SaveScene(scene);
         AssetDatabase.SaveAssets();
         Debug.Log($"NIGHT_CAFE_ASSETS_PASS: {Usage.Count} visual source paths mapped.");

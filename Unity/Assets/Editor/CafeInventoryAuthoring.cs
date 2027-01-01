@@ -25,7 +25,7 @@ internal static class CafeInventoryAuthoring
         panel.rectTransform.anchorMin = panel.rectTransform.anchorMax = panel.rectTransform.pivot = Vector2.one * .5f;
         panel.rectTransform.anchoredPosition = Vector2.zero;
         CafeUiAuthoring.Label(panel.transform, "인벤토리", 30, 21, 420, 42, 30);
-        CafeUiAuthoring.Label(panel.transform, "Tab / Esc", 446, 26, 148, 33, 21, CafeUi.Muted, TextAnchor.MiddleRight);
+        CafeUiAuthoring.Label(panel.transform, "Tab 닫기", 446, 26, 148, 33, 21, CafeUi.Muted, TextAnchor.MiddleRight);
 
         inventory.cells = Grid(panel.transform);
 
@@ -55,7 +55,7 @@ internal static class CafeInventoryAuthoring
         panel.rectTransform.anchoredPosition = Vector2.up * 221;
         inventory.storagePanel = panel.gameObject;
         inventory.storageTitle = CafeUiAuthoring.Label(panel.transform, "보관함", 30, 21, 420, 42, 30);
-        CafeUiAuthoring.Label(panel.transform, "Tab / Esc", 446, 26, 148, 33, 21, CafeUi.Muted, TextAnchor.MiddleRight);
+        CafeUiAuthoring.Label(panel.transform, "Tab 닫기", 446, 26, 148, 33, 21, CafeUi.Muted, TextAnchor.MiddleRight);
         inventory.storageCells = Grid(panel.transform);
         CafeUiAuthoring.Label(panel.transform, "방향키 선택 · E 꺼내기 · ↓ 아래 인벤토리",
             24, 350, 576, 28, 19, CafeUi.Muted, TextAnchor.MiddleCenter);
@@ -69,7 +69,7 @@ internal static class CafeInventoryAuthoring
         foreach (RectTransform child in popup)
         {
             child.sizeDelta = new Vector2(268, child.sizeDelta.y);
-            if (child.GetComponent<Text>()?.text == "E 확인 · Esc 뒤로") child.anchoredPosition = new Vector2(20, -184);
+            if (child.GetComponent<Text>()?.text == "E 확인 · Backspace 취소") child.anchoredPosition = new Vector2(20, -184);
         }
         Array.Resize(ref inventory.actionLabels, 3);
         inventory.actionLabels[2] = CafeUiAuthoring.Label(popup, "보관함에 넣기", 20, 132, 268, 39, 22);
@@ -126,7 +126,7 @@ internal static class CafeInventoryAuthoring
             CafeUiAuthoring.Label(popup.transform, "장착", 20, 52, 210, 39, 24),
             CafeUiAuthoring.Label(popup.transform, "이동", 20, 92, 210, 39, 24)
         };
-        CafeUiAuthoring.Label(popup.transform, "E 확인 · Esc 뒤로", 20, 144, 210, 28, 18, CafeUi.Muted);
+        CafeUiAuthoring.Label(popup.transform, "E 확인 · Backspace 취소", 20, 144, 210, 28, 16, CafeUi.Muted);
         popup.gameObject.SetActive(false);
     }
 
